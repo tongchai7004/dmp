@@ -202,10 +202,14 @@
                         <i class="ph ph-folder-user text-xl"></i> งานที่ส่งของฉัน
                     </a>
                     
-                    <!-- For Exec -->
-                    <a href="#all" id="nav-desktop-all" class="exec-only flex items-center gap-3 px-4 py-3 bg-teal-50 dark:bg-slate-800/50 text-primary dark:text-teal-400 rounded-xl transition-colors font-medium">
-                        <i class="ph ph-files text-xl"></i> รายการส่งงานทั้งหมด
+                     <!-- For Exec -->
+                    <a href="#all-plans" id="nav-desktop-all-plans" class="exec-only flex items-center gap-3 px-4 py-3 bg-teal-50 dark:bg-slate-800/50 text-primary dark:text-teal-400 rounded-xl transition-colors font-medium">
+                        <i class="ph ph-books text-xl"></i> รายการส่งแผน
                     </a>
+                    <a href="#all-pa" id="nav-desktop-all-pa" class="exec-only flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200 rounded-xl transition-colors font-medium">
+                        <i class="ph ph-certificate text-xl"></i> รายการส่งบันทึกข้อตกลง (วPA)
+                    </a>
+
                     
                     <!-- For Admin -->
                     <p class="px-4 pt-4 pb-1 text-xs font-semibold text-slate-400 uppercase tracking-wider admin-only hidden">การจัดการ</p>
@@ -213,12 +217,15 @@
                         <i class="ph ph-users text-xl"></i> จัดการสมาชิก
                         <span id="pendingUsersBadge" class="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white leading-none hidden">0</span>
                     </a>
-                    <a href="#groups" id="nav-desktop-groups" class="admin-only hidden flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200 rounded-xl transition-colors font-medium">
-                        <i class="ph ph-books text-xl"></i> จัดการกลุ่มสาระฯ
+                     <a href="#data-management" id="nav-desktop-data-management" class="admin-only hidden flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200 rounded-xl transition-colors font-medium">
+                    <i class="ph ph-database text-xl"></i> จัดการข้อมูล
                     </a>
+
                     <a href="#settings" id="nav-desktop-settings" class="admin-only hidden flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200 rounded-xl transition-colors font-medium">
                         <i class="ph ph-gear text-xl"></i> ตั้งค่าระบบ
                     </a>
+
+
                 </nav>
             </div>
 
@@ -328,30 +335,64 @@
                         <p class="text-slate-500 dark:text-slate-400 text-sm mt-1" id="mobilePageDesc">จัดการเอกสาร</p>
                     </div>
 
-                    <!-- Dashboard Container (Hidden by default) -->
-                    <div id="dashboardContainer" class="max-w-5xl mx-auto space-y-6 hidden">
-                        <!-- Stat Cards -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="statCards">
-                            <!-- Injected by JS -->
-                        </div>
-                        
-                        <!-- Charts Section -->
-                        <div class="grid grid-cols-1 gap-6">
-                            <!-- Chart 1: สถิติสถานะเอกสาร -->
+                     <!-- Dashboard Container (Hidden by default) -->
+                    <div id="dashboardContainer" class="max-w-5xl mx-auto space-y-8 hidden">
+                        <!-- ================= ส่วนที่ 1: สถิติการส่งแผนการสอน ================= -->
+                        <div class="space-y-4">
+
+                            <div class="flex items-center gap-2 px-1">
+                                <div class="w-2.5 h-6 bg-primary rounded-full"></div>
+                                <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                                    <i class="ph ph-books text-primary text-xl"></i> 1. สถิติการส่งแผนการสอน / โครงการสอน
+                                </h3>
+                            </div>
+                            
+                            <!-- Stat Cards แผนการสอน -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="statCardsPlans">
+                                <!-- Injected by JS -->
+                            </div>
+                            
+                            <!-- Chart แผนการสอน -->
                             <div class="bg-white dark:bg-darkCard p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center gap-3 mb-6">
-                                    <div class="bg-teal-100 dark:bg-teal-900/30 text-primary p-2 rounded-xl">
-                                        <i class="ph ph-chart-pie-slice text-2xl"></i>
-                                    </div>
-                                    <h3 class="text-lg font-bold text-slate-800 dark:text-white">สถิติบุคลากรที่ส่งงาน</h3>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                                        <i class="ph ph-chart-pie-slice text-primary text-lg"></i> แผนภูมิการส่งแผนการสอน
+                                    </h4>
                                 </div>
-                                <div class="relative h-64 w-full flex justify-center">
-                                    <canvas id="statusChart"></canvas>
+                                <div class="relative h-60 w-full flex justify-center">
+                                    <canvas id="statusChartPlans"></canvas>
                                 </div>
                             </div>
+                        </div>
 
+                        <!-- ================= ส่วนที่ 2: สถิติการส่งบันทึกข้อตกลง (วPA) ================= -->
+                        <div class="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+                            <div class="flex items-center gap-2 px-1">
+                                <div class="w-2.5 h-6 bg-secondary rounded-full"></div>
+                                <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                                    <i class="ph ph-certificate text-secondary text-xl"></i> 2. สถิติการส่งบันทึกข้อตกลงตาม (วPA)
+                                </h3>
+                            </div>
+                            
+                            <!-- Stat Cards วPA -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="statCardsPA">
+                                <!-- Injected by JS -->
+                            </div>
+                            
+                            <!-- Chart วPA -->
+                            <div class="bg-white dark:bg-darkCard p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                                        <i class="ph ph-chart-pie-slice text-secondary text-lg"></i> แผนภูมิการส่งข้อตกลงในการพัฒนางาน (วPA)
+                                    </h4>
+                                </div>
+                                <div class="relative h-60 w-full flex justify-center">
+                                    <canvas id="statusChartPA"></canvas>
+                                </div>
+                            </div>
                         </div>
                     </div>
+
 
                     <!-- Filter Bar -->
                     <div id="searchFilterBar" class="max-w-5xl mx-auto mb-4 bg-white dark:bg-darkCard p-3 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col md:flex-row gap-3">
@@ -359,12 +400,14 @@
                             <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
                             <input type="text" id="searchInput" onkeyup="filterDocuments()" placeholder="ค้นหาชื่อเอกสาร, ชื่อผู้ส่ง..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 text-slate-800 dark:text-white transition-all text-sm">
                         </div>
-                        <div class="grid grid-cols-2 md:flex gap-2 shrink-0">
+                             <div class="grid grid-cols-2 md:flex gap-2 shrink-0">
                             <select id="filterType" onchange="filterDocuments()" class="flex-1 px-3 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 text-slate-800 dark:text-white text-sm">
                                 <option value="">ทุกประเภท</option>
                                 <option value="แผนการจัดการเรียนรู้">แผนการจัดการเรียนรู้</option>
                                 <option value="โครงการสอนหรือกำหนดการสอน">โครงการสอนหรือกำหนดการสอน</option>
+                                <option value="ข้อตกลงในการพัฒนางาน (วPA)">ข้อตกลงในการพัฒนางาน (วPA)</option>
                             </select>
+
                             <select id="filterStatus" onchange="filterDocuments()" class="flex-1 px-3 py-2.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-primary/50 text-slate-800 dark:text-white text-sm">
                                 <option value="">ทุกสถานะ</option>
                                 <option value="รอตรวจ">รอตรวจ</option>
@@ -482,9 +525,23 @@
                         </div>
                     </div>
 
-                    <!-- Group Management Container (For Admin) -->
-                    <div id="groupManagementContainer" class="max-w-5xl mx-auto hidden space-y-6">
-                        <div class="bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 p-6">
+                                     <!-- Combined Data Management Container (For Admin) -->
+                    <div id="dataManagementContainer" class="max-w-5xl mx-auto hidden space-y-6">
+                        <!-- Navigation Tabs -->
+                        <div class="flex border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-darkCard rounded-2xl p-2 gap-2 shadow-sm">
+                            <button type="button" onclick="switchDataTab('groups')" id="tab-btn-groups" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-teal-50 dark:bg-slate-800 text-primary dark:text-teal-400 shadow-sm">
+                                <i class="ph ph-books text-lg"></i> กลุ่มสาระการเรียนรู้
+                            </button>
+                            <button type="button" onclick="switchDataTab('subjects')" id="tab-btn-subjects" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
+                                <i class="ph ph-graduation-cap text-lg"></i> วิชาเรียน
+                            </button>
+                            <button type="button" onclick="switchDataTab('grades')" id="tab-btn-grades" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
+                                <i class="ph ph-chalkboard-teacher text-lg"></i> ระดับชั้นเรียน
+                            </button>
+                        </div>
+
+                        <!-- 1. ส่วนจัดการกลุ่มสาระฯ -->
+                        <div id="tab-content-groups" class="bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 p-6">
                             <div class="flex justify-between items-center mb-4">
                                 <h3 class="text-lg font-bold flex items-center gap-2 text-primary"><i class="ph ph-books"></i> จัดการกลุ่มสาระการเรียนรู้</h3>
                                 <button onclick="openAddGroupModal()" class="bg-primary hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow-sm transition-colors flex items-center gap-2 active:scale-95">
@@ -505,7 +562,59 @@
                                 </table>
                             </div>
                         </div>
+
+                        <!-- 2. ส่วนจัดการวิชาเรียน -->
+                        <div id="tab-content-subjects" class="hidden bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold flex items-center gap-2 text-primary"><i class="ph ph-graduation-cap"></i> จัดการวิชาเรียน</h3>
+                                <button onclick="openAddSubjectModal()" class="bg-primary hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow-sm transition-colors flex items-center gap-2 active:scale-95">
+                                    <i class="ph ph-plus"></i> เพิ่มวิชาเรียน
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm whitespace-nowrap">
+                                    <thead class="text-xs text-slate-500 bg-slate-50 dark:bg-slate-800/50 uppercase">
+                                        <tr>
+                                            <th class="px-4 py-3 rounded-l-lg w-full">ชื่อวิชาเรียน</th>
+                                            <th class="px-4 py-3 rounded-r-lg text-right">จัดการ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="subjectList" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                        <!-- Data injected by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 3. ส่วนจัดการระดับชั้นเรียน -->
+                        <div id="tab-content-grades" class="hidden bg-white dark:bg-darkCard rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold flex items-center gap-2 text-primary"><i class="ph ph-chalkboard-teacher"></i> จัดการระดับชั้นเรียน</h3>
+                                <button onclick="openAddGradeModal()" class="bg-primary hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-sm font-medium shadow-sm transition-colors flex items-center gap-2 active:scale-95">
+                                    <i class="ph ph-plus"></i> เพิ่มระดับชั้น
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm whitespace-nowrap">
+                                    <thead class="text-xs text-slate-500 bg-slate-50 dark:bg-slate-800/50 uppercase">
+                                        <tr>
+                                            <th class="px-4 py-3 rounded-l-lg w-full">ระดับชั้นเรียน</th>
+                                            <th class="px-4 py-3 rounded-r-lg text-right">จัดการ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="gradeList" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                        <!-- Data injected by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
+
+
+                    <!-- Modal สำหรับแก้ไขผู้ใช้งาน (Admin Only) -->
+
+                    <!-- Modal สำหรับแก้ไขผู้ใช้งาน (Admin Only) -->
+
 
                     <!-- Modal สำหรับแก้ไขผู้ใช้งาน (Admin Only) -->
                     <div id="editUserModal" class="fixed inset-0 bg-slate-900/60 z-[60] hidden flex items-center justify-center p-4 transition-opacity duration-300 opacity-0">
@@ -587,10 +696,15 @@
                 <span class="text-[10px] font-medium">งานของฉัน</span>
             </button>
 
-            <button onclick="window.location.hash='#all'" id="nav-mobile-all" class="exec-only flex flex-col items-center p-2 text-primary transition-colors w-16 hidden">
-                <i class="ph ph-files text-2xl mb-1"></i>
-                <span class="text-[10px] font-medium">งานทั้งหมด</span>
+                        <button onclick="window.location.hash='#all-plans'" id="nav-mobile-all-plans" class="exec-only flex flex-col items-center p-2 text-primary transition-colors w-16 hidden">
+                <i class="ph ph-books text-2xl mb-1"></i>
+                <span class="text-[10px] font-medium">ส่งแผน</span>
             </button>
+            <button onclick="window.location.hash='#all-pa'" id="nav-mobile-all-pa" class="exec-only flex flex-col items-center p-2 text-slate-400 transition-colors w-16 hidden">
+                <i class="ph ph-certificate text-2xl mb-1"></i>
+                <span class="text-[10px] font-medium">ส่ง วPA</span>
+            </button>
+
 
             <!-- Floating Upload Button for Staff -->
             <div class="relative -top-6 staff-only">
@@ -615,51 +729,74 @@
     
     <!-- Upload Modal -->
     <div id="uploadModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-300 opacity-0">
-        <div class="bg-white dark:bg-darkCard rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform translate-y-full sm:translate-y-10 transition-all duration-300" id="uploadModalContent">
-            <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+        <div class="bg-white dark:bg-darkCard rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden transform translate-y-full sm:translate-y-10 transition-all duration-300" id="uploadModalContent">
+            <!-- Header (ล็อกอยู่ด้านบน) -->
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 shrink-0">
                 <h3 class="text-lg font-bold flex items-center gap-2 text-primary dark:text-secondary"><i class="ph ph-upload-simple"></i> ส่งเอกสาร</h3>
                 <button onclick="closeModal('uploadModal')" class="text-slate-400 hover:text-red-500 bg-white dark:bg-slate-700 w-8 h-8 rounded-full flex items-center justify-center transition-colors shadow-sm">
                     <i class="ph ph-x text-lg"></i>
                 </button>
             </div>
-            <div class="p-6">
+            
+            <!-- Body Form (เลื่อน Scroll ได้ และไม่ล้นจอ) -->
+            <div class="p-6 overflow-y-auto hide-scrollbar flex-1">
                 <form id="uploadForm" onsubmit="submitUpload(event)">
-                    <div class="space-y-4 mb-6">
+                    <div class="space-y-3.5 mb-5">
                         <div>
-                            <label class="block text-sm font-medium mb-1 text-slate-700 dark:text-slate-300">ชื่อเอกสาร <span class="text-red-500">*</span></label>
-                            <input type="text" id="docName" required placeholder="เช่น แผนการสอน วิทยาศาสตร์ ม.1" class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1 text-slate-700 dark:text-slate-300">ประเภทเอกสาร <span class="text-red-500">*</span></label>
-                            <select id="docType" required class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 outline-none">
-                                <option value="" disabled selected hidden>เลือกประเภท</option>
-                                <option value="แผนการจัดการเรียนรู้">แผนการจัดการเรียนรู้</option>
-                                <option value="โครงการสอนหรือกำหนดการสอน">โครงการสอนหรือกำหนดการสอน</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1 text-slate-700 dark:text-slate-300">กลุ่มสาระการเรียนรู้</label>
-                            <select id="docGroup" class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 outline-none">
-                                <option value="วิทยาศาสตร์และเทคโนโลยี">วิทยาศาสตร์และเทคโนโลยี</option>
-                                <option value="คณิตศาสตร์">คณิตศาสตร์</option>
-                                <option value="ภาษาไทย">ภาษาไทย</option>
-                                <option value="สังคมศึกษาฯ">สังคมศึกษาฯ</option>
-                                <option value="ภาษาต่างประเทศ">ภาษาต่างประเทศ</option>
-                            </select>
+                            <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">ชื่อเอกสาร <span class="text-red-500">*</span></label>
+                            <input type="text" id="docName" required placeholder="เช่น แผนการสอน วิทยาศาสตร์ ม.1" class="w-full px-3.5 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 outline-none text-sm">
                         </div>
                         
-                        <div class="relative mt-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">ประเภทเอกสาร <span class="text-red-500">*</span></label>
+                                <select id="docType" required onchange="handleDocTypeChange(this, 'docName')" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 outline-none text-sm">
+                                    <option value="" disabled selected hidden>เลือกประเภท</option>
+                                    <option value="แผนการจัดการเรียนรู้">แผนการจัดการเรียนรู้</option>
+                                    <option value="โครงการสอนหรือกำหนดการสอน">โครงการสอนหรือกำหนดการสอน</option>
+                                    <option value="ข้อตกลงในการพัฒนางาน (วPA)">ข้อตกลงในการพัฒนางาน (วPA)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">กลุ่มสาระการเรียนรู้</label>
+                                <select id="docGroup" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 outline-none text-sm">
+                                    <option value="วิทยาศาสตร์และเทคโนโลยี">วิทยาศาสตร์และเทคโนโลยี</option>
+                                    <option value="คณิตศาสตร์">คณิตศาสตร์</option>
+                                    <option value="ภาษาไทย">ภาษาไทย</option>
+                                    <option value="สังคมศึกษาฯ">สังคมศึกษาฯ</option>
+                                    <option value="ภาษาต่างประเทศ">ภาษาต่างประเทศ</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">วิชาเรียน</label>
+                                <select id="docSubject" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 outline-none text-sm">
+                                    <!-- รายชื่อวิชาเรียนจะถูกใส่ผ่าน JS -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">ระดับชั้น</label>
+                                <select id="docGrade" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50 outline-none text-sm">
+                                    <!-- รายชื่อระดับชั้นจะถูกใส่ผ่าน JS -->
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="relative pt-1">
                             <input type="file" id="fileInput" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="updateFileName(this, 'fileNameDisplay')">
-                            <div class="border-2 border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-6 flex flex-col items-center justify-center text-center transition-colors hover:border-primary">
-                                <div class="w-12 h-12 bg-teal-100 text-primary rounded-full flex items-center justify-center mb-2">
-                                    <i class="ph ph-file-arrow-up text-2xl"></i>
+                            <div class="border-2 border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 flex flex-col items-center justify-center text-center transition-colors hover:border-primary">
+                                <div class="w-10 h-10 bg-teal-100 text-primary rounded-full flex items-center justify-center mb-1.5">
+                                    <i class="ph ph-file-arrow-up text-xl"></i>
                                 </div>
-                                <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">แตะเพื่อเลือกไฟล์เอกสาร</p>
-                                <p class="text-xs text-slate-500 mt-1" id="fileNameDisplay">รองรับ PDF, DOC, DOCX</p>
+                                <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">แตะเพื่อเลือกไฟล์เอกสาร</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5" id="fileNameDisplay">รองรับ PDF, DOC, DOCX</p>
                             </div>
                         </div>
                     </div>
-                    <button type="submit" class="w-full bg-primary hover:bg-teal-700 text-white font-medium text-lg py-3.5 rounded-xl shadow-lg active:scale-95 transition-all flex justify-center items-center gap-2 pb-safe">
+                    
+                    <button type="submit" class="w-full bg-primary hover:bg-teal-700 text-white font-medium text-base py-3 rounded-xl shadow-lg active:scale-95 transition-all flex justify-center items-center gap-2 pb-safe">
                         ส่งเอกสาร
                     </button>
                 </form>
@@ -667,53 +804,79 @@
         </div>
     </div>
 
+
     <!-- Edit Modal -->
     <div id="editModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-300 opacity-0">
-        <div class="bg-white dark:bg-darkCard rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform translate-y-full sm:translate-y-10 transition-all duration-300" id="editModalContent">
-            <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+        <div class="bg-white dark:bg-darkCard rounded-t-3xl sm:rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden transform translate-y-full sm:translate-y-10 transition-all duration-300" id="editModalContent">
+            <!-- Header -->
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 shrink-0">
                 <h3 class="text-lg font-bold flex items-center gap-2 text-amber-600 dark:text-amber-500"><i class="ph ph-pencil-simple"></i> แก้ไขข้อมูล</h3>
                 <button onclick="closeModal('editModal')" class="text-slate-400 hover:text-red-500 bg-white dark:bg-slate-700 w-8 h-8 rounded-full flex items-center justify-center transition-colors shadow-sm">
                     <i class="ph ph-x text-lg"></i>
                 </button>
             </div>
-            <div class="p-6">
+            
+            <!-- Body Form -->
+            <div class="p-6 overflow-y-auto hide-scrollbar flex-1">
                 <form id="editForm" onsubmit="submitEdit(event)">
                     <input type="hidden" id="editDocId">
-                    <div class="space-y-4 mb-6">
+                    <div class="space-y-3.5 mb-5">
                         <div>
-                            <label class="block text-sm font-medium mb-1">ชื่อเอกสาร</label>
-                            <input type="text" id="editDocName" required class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 outline-none">
+                            <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">ชื่อเอกสาร</label>
+                            <input type="text" id="editDocName" required class="w-full px-3.5 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none text-sm">
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1">ประเภทเอกสาร</label>
-                            <select id="editDocType" required class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 outline-none">
-                                <option value="แผนการจัดการเรียนรู้">แผนการจัดการเรียนรู้</option>
-                                <option value="โครงการสอนหรือกำหนดการสอน">โครงการสอนหรือกำหนดการสอน</option>
-                            </select>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">ประเภทเอกสาร</label>
+                                <select id="editDocType" required onchange="handleDocTypeChange(this, 'editDocName')" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none text-sm">
+                                    <option value="แผนการจัดการเรียนรู้">แผนการจัดการเรียนรู้</option>
+                                    <option value="โครงการสอนหรือกำหนดการสอน">โครงการสอนหรือกำหนดการสอน</option>
+                                    <option value="ข้อตกลงในการพัฒนางาน (วPA)">ข้อตกลงในการพัฒนางาน (วPA)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">กลุ่มสาระการเรียนรู้</label>
+                                <select id="editDocGroup" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none text-sm">
+                                    <option value="วิทยาศาสตร์และเทคโนโลยี">วิทยาศาสตร์และเทคโนโลยี</option>
+                                    <option value="คณิตศาสตร์">คณิตศาสตร์</option>
+                                    <option value="ภาษาไทย">ภาษาไทย</option>
+                                    <option value="สังคมศึกษาฯ">สังคมศึกษาฯ</option>
+                                    <option value="ภาษาต่างประเทศ">ภาษาต่างประเทศ</option>
+                                </select>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1">กลุ่มสาระการเรียนรู้</label>
-                            <select id="editDocGroup" class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 outline-none">
-                                <option value="วิทยาศาสตร์และเทคโนโลยี">วิทยาศาสตร์และเทคโนโลยี</option>
-                                <option value="คณิตศาสตร์">คณิตศาสตร์</option>
-                                <option value="ภาษาไทย">ภาษาไทย</option>
-                                <option value="สังคมศึกษาฯ">สังคมศึกษาฯ</option>
-                                <option value="ภาษาต่างประเทศ">ภาษาต่างประเทศ</option>
-                            </select>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">วิชาเรียน</label>
+                                <select id="editDocSubject" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none text-sm">
+                                    <!-- รายชื่อวิชาเรียนจะถูกใส่ผ่าน JS -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">ระดับชั้น</label>
+                                <select id="editDocGrade" class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none text-sm">
+                                    <!-- รายชื่อระดับชั้นจะถูกใส่ผ่าน JS -->
+                                </select>
+                            </div>
                         </div>
-                        <div class="relative mt-4 border-t border-slate-100 dark:border-slate-800 pt-5">
-                            <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">อัพโหลดไฟล์ใหม่ (ถ้าต้องการแก้ไขไฟล์)</label>
-                            <input type="file" id="editFileInput" class="w-full text-sm text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-teal-50 file:text-primary hover:file:bg-teal-100 dark:file:bg-slate-700 dark:file:text-white cursor-pointer transition-colors" onchange="updateFileName(this, 'editFileNameDisplay')">
-                            <p class="text-xs text-slate-500 mt-2" id="editFileNameDisplay">ยังไม่ได้เลือกไฟล์ใหม่ (หากไม่เลือกจะใช้ไฟล์เดิม)</p>
+
+                        <div class="relative pt-1 border-t border-slate-100 dark:border-slate-800">
+                            <label class="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">อัพโหลดไฟล์ใหม่ (ถ้าต้องการเปลี่ยนไฟล์)</label>
+                            <input type="file" id="editFileInput" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-primary hover:file:bg-teal-100 dark:file:bg-slate-700 dark:file:text-white cursor-pointer transition-colors" onchange="updateFileName(this, 'editFileNameDisplay')">
+                            <p class="text-[11px] text-slate-500 mt-1" id="editFileNameDisplay">ยังไม่ได้เลือกไฟล์ใหม่ (หากไม่เลือกจะใช้ไฟล์เดิม)</p>
                         </div>
                     </div>
-                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-medium text-lg py-3.5 rounded-xl shadow-lg active:scale-95 transition-all pb-safe">
+
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-medium text-base py-3 rounded-xl shadow-lg active:scale-95 transition-all pb-safe">
                         บันทึกการแก้ไข
                     </button>
                 </form>
             </div>
         </div>
     </div>
+
 
     <!-- Confirm Dialog -->
     <div id="confirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
@@ -969,6 +1132,87 @@
             </div>
         </div>
     </div>
+        <!-- Add/Edit Subject Modal -->
+    <div id="subjectModal" class="fixed inset-0 bg-slate-900/60 z-[60] hidden flex items-center justify-center p-4 transition-opacity duration-300 opacity-0">
+        <div class="bg-white dark:bg-darkCard rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden transform scale-95 transition-all duration-300" id="subjectModalContent">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+                <h3 class="text-lg font-bold flex items-center gap-2 text-primary" id="subjectModalTitle"><i class="ph ph-graduation-cap"></i> จัดการวิชาเรียน</h3>
+                <button onclick="closeModal('subjectModal')" class="text-slate-400 hover:text-red-500 w-8 h-8 rounded-full flex items-center justify-center transition-colors shadow-sm">
+                    <i class="ph ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form id="subjectForm" onsubmit="submitSubject(event)">
+                    <input type="hidden" id="editSubjectOriginalIndex" value="-1">
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ชื่อวิชาเรียน <span class="text-red-500">*</span></label>
+                            <input type="text" id="subjectNameInput" required placeholder="เช่น ฟิสิกส์ 1, ภาษาไทย ม.3" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 outline-none focus:ring-2 focus:ring-primary/50 text-slate-800 dark:text-white">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-teal-700 text-white font-medium py-3 rounded-xl shadow-lg transition-all pb-safe active:scale-95">
+                        บันทึกข้อมูล
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Subject Modal -->
+    <div id="confirmDeleteSubjectModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-darkCard rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center transform scale-95 transition-transform duration-300" id="confirmDeleteSubjectModalContent">
+            <div class="w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 text-red-500 flex items-center justify-center mx-auto mb-4">
+                <i class="ph ph-trash text-4xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-slate-800 dark:text-white">ยืนยันการลบวิชาเรียน</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">ต้องการลบวิชาเรียน "<span id="deleteSubjectNameDisplay" class="font-bold text-slate-700 dark:text-slate-300"></span>" ใช่หรือไม่?</p>
+            <div class="flex gap-3">
+                <button onclick="closeModal('confirmDeleteSubjectModal')" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-medium transition-colors">ยกเลิก</button>
+                <button id="confirmDeleteSubjectBtn" class="flex-1 py-3 bg-red-500 hover:bg-red-600 text-white rounded-xl font-medium shadow-lg transition-all active:scale-95">ลบข้อมูล</button>
+            </div>
+        </div>
+    </div>
+    <!-- Add/Edit Grade Modal -->
+    <div id="gradeModal" class="fixed inset-0 bg-slate-900/60 z-[60] hidden flex items-center justify-center p-4 transition-opacity duration-300 opacity-0">
+        <div class="bg-white dark:bg-darkCard rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden transform scale-95 transition-all duration-300" id="gradeModalContent">
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+                <h3 class="text-lg font-bold flex items-center gap-2 text-primary" id="gradeModalTitle"><i class="ph ph-chalkboard-teacher"></i> จัดการระดับชั้น</h3>
+                <button onclick="closeModal('gradeModal')" class="text-slate-400 hover:text-red-500 w-8 h-8 rounded-full flex items-center justify-center transition-colors shadow-sm">
+                    <i class="ph ph-x text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form id="gradeForm" onsubmit="submitGrade(event)">
+                    <input type="hidden" id="editGradeOriginalIndex" value="-1">
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ระดับชั้นเรียน <span class="text-red-500">*</span></label>
+                            <input type="text" id="gradeNameInput" required placeholder="เช่น มัธยมศึกษาปีที่ 1 หรือ ม.1" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 outline-none focus:ring-2 focus:ring-primary/50 text-slate-800 dark:text-white">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-teal-700 text-white font-medium py-3 rounded-xl shadow-lg transition-all pb-safe active:scale-95">
+                        บันทึกข้อมูล
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Grade Modal -->
+    <div id="confirmDeleteGradeModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-darkCard rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center transform scale-95 transition-transform duration-300" id="confirmDeleteGradeModalContent">
+            <div class="w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 text-red-500 flex items-center justify-center mx-auto mb-4">
+                <i class="ph ph-trash text-4xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-slate-800 dark:text-white">ยืนยันการลบระดับชั้น</h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">ต้องการลบระดับชั้น "<span id="deleteGradeNameDisplay" class="font-bold text-slate-700 dark:text-slate-300"></span>" ใช่หรือไม่?</p>
+            <div class="flex gap-3">
+                <button onclick="closeModal('confirmDeleteGradeModal')" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-medium transition-colors">ยกเลิก</button>
+                <button id="confirmDeleteGradeBtn" class="flex-1 py-3 bg-red-500 hover:bg-red-600 text-white rounded-xl font-medium shadow-lg transition-all active:scale-95">ลบข้อมูล</button>
+            </div>
+        </div>
+    </div>
+
 
     <!-- Full Preview Modal (พรีวิวขยายเต็มจอ) -->
     <div id="fullPreviewModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4 transition-opacity duration-300 opacity-0">
@@ -999,7 +1243,7 @@
 
     <script>
         // กำหนด URL ของ Apps Script เป็น Global Variable
-        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyRIFmDwTFRI9Jx743JQFje8kYm40o1-OrROfbX1zbvULdQL7tgWm-bTVCKiNPh6Fcl/exec';
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyiK40dsPzAKMQCze_5OLcD1N7gRQirq8oXg745ndrmzPQWJxqjtWrT3OtbqVWRamjF/exec';
 
         // ================= STATE & MOCK DATA =================
         let state = {
@@ -1013,9 +1257,11 @@
         };
 
         let currentPreviewId = null;
-        let chartInstance = null;
+        let chartInstancePlans = null;
+        let chartInstancePA = null;
         const uploadControllers = {};
         let isDeletingDoc = false; // เพิ่มตัวแปรสำหรับเช็คสถานะการลบเอกสาร
+
 
         function cancelUpload(id) {
             if (uploadControllers[id]) {
@@ -1038,10 +1284,14 @@
             }
         }
 
-        let mockGroups = []; // เปลี่ยนเป็นอาร์เรย์ว่างเพื่อรอรับข้อมูลจาก Sheet
+         let mockGroups = []; // เปลี่ยนเป็นอาร์เรย์ว่างเพื่อรอรับข้อมูลจาก Sheet
+        let mockSubjects = []; // เก็บรายชื่อวิชาเรียนจาก Sheet
+        let mockGradeLevels = []; // เก็บรายชื่อระดับชั้นจาก Sheet
+
 
         // เตรียมตัวแปรเปล่าไว้รับข้อมูลจาก Google Sheets
         let mockUsers = [];
+
 
         // ข้อมูลจำลอง (Mock Database)
         let mockFiles = [];
@@ -1198,13 +1448,14 @@
                 // เปลี่ยนหน้าเริ่มต้นของแอดมินให้เป็นหน้า "งานของฉัน"
                 state.view = 'mine';
                 window.location.hash = '#mine';
-            } else if (role === 'exec' || role === 'ผู้บริหาร') {
+                        } else if (role === 'exec' || role === 'ผู้บริหาร') {
                 roleDisplay.textContent = 'ผู้บริหาร';
                 roleDisplay.className = 'text-[10px] px-2 py-0.5 rounded-full mt-1 font-medium border text-purple-700 bg-purple-100 border-purple-200';
                 document.querySelectorAll('.exec-only').forEach(el => el.classList.remove('hidden'));
-                state.view = 'all';
-                window.location.hash = '#all';
+                state.view = 'all-plans';
+                window.location.hash = '#all-plans';
             } else {
+
                 roleDisplay.textContent = 'บุคลากร';
                 roleDisplay.className = 'text-[10px] px-2 py-0.5 rounded-full mt-1 font-medium border text-teal-700 bg-teal-100 border-teal-200';
                 document.querySelectorAll('.staff-only').forEach(el => el.classList.remove('hidden'));
@@ -1218,6 +1469,10 @@
             fetchDocuments(); // ดึงข้อมูลเอกสารทันทีที่เข้าสู่ระบบ
             fetchUsers();
             fetchGroups(); // ดึงข้อมูลกลุ่มสาระทันทีที่เข้าสู่ระบบ
+            fetchSubjects(); // ดึงข้อมูลวิชาเรียนทันทีที่เข้าสู่ระบบ
+            fetchGradeLevels(); // ดึงข้อมูลระดับชั้นทันทีที่เข้าสู่ระบบ
+
+
 
             // เริ่มทำงานระบบ Real-time (อัปเดตเงียบๆ ทุก 15 วินาที)
             if (autoRefreshInterval) clearInterval(autoRefreshInterval);
@@ -1470,14 +1725,15 @@
                             }
                         }
                         
-                        // สั่งวาดหน้าจอใหม่เฉพาะหน้าที่เปิดอยู่
+                                                // สั่งวาดหน้าจอใหม่เฉพาะหน้าที่เปิดอยู่ (ครอบคลุมทั้งหน้าส่งแผน และ วPA ของผู้บริหาร)
                         if (state.view === 'dashboard') {
                             renderDashboard();
-                        } else if (state.view === 'mine' || state.view === 'all') {
+                        } else if (state.view === 'mine' || state.view === 'all' || state.view === 'all-plans' || state.view === 'all-pa') {
                             renderList();
                         } else if (state.view === 'users') {
                             renderUserManagement();
                         }
+
                     }
                 }
             } catch (error) {
@@ -1492,7 +1748,12 @@
         async function fetchDocuments() {
             const container = document.getElementById('fileListContainer');
             const emptyState = document.getElementById('emptyState');
-
+                // ให้รีเฟรชหน้าจอทันทีเมื่อข้อมูลเอกสารมีการเปลี่ยนแปลง
+                    if (state.view === 'mine' || state.view === 'all' || state.view === 'all-plans' || state.view === 'all-pa') {
+                        renderList();
+                    } else if (state.view === 'dashboard') {
+                        renderDashboard();
+                    }
             // แสดงไอคอนหมุนๆ ทันทีถ้ารีเฟรชเบราว์เซอร์แล้วหน้าจอยังไม่มีข้อมูล
             if (container && (state.view === 'mine' || state.view === 'all') && container.innerHTML.trim() === '') {
                 if(emptyState) emptyState.classList.add('hidden'); // ซ่อน "ไม่มีข้อมูลเอกสาร"
@@ -1542,20 +1803,21 @@
         // ================= ROUTING & NAVIGATION =================
         window.addEventListener('hashchange', handleHashChange);
 
-        function handleHashChange() {
+                function handleHashChange() {
             let hash = window.location.hash.substring(1);
-            if (!hash) hash = (state.role === 'exec' || state.role === 'ผู้บริหาร') ? 'all' : 'mine';
+            if (!hash || hash === 'all') hash = (state.role === 'exec' || state.role === 'ผู้บริหาร') ? 'all-plans' : 'mine';
             
             // Security check
-            if (hash === 'all' && state.role !== 'exec' && state.role !== 'ผู้บริหาร') hash = 'mine';
-            if (hash === 'mine' && (state.role === 'exec' || state.role === 'ผู้บริหาร')) hash = 'all'; // แก้ไขให้ผู้บริหารกลับไปหน้า all
+            if ((hash === 'all-plans' || hash === 'all-pa') && state.role !== 'exec' && state.role !== 'ผู้บริหาร') hash = 'mine';
+            if (hash === 'mine' && (state.role === 'exec' || state.role === 'ผู้บริหาร')) hash = 'all-plans';
 
             state.view = hash;
             state.selectedTeacher = null; // รีเซ็ตการเลือกเมื่อเปลี่ยนเมนู
 
             // Update Desktop Nav Active State
-            ['dashboard', 'mine', 'all', 'users', 'groups', 'settings'].forEach(v => {
+            ['dashboard', 'mine', 'all-plans', 'all-pa', 'users', 'data-management', 'settings'].forEach(v => {
                 const el = document.getElementById(`nav-desktop-${v}`);
+
                 if (!el) return;
                 
                 // ดึงคลาสพิเศษที่ต้องคงไว้ (สิทธิ์การมองเห็น)
@@ -1573,8 +1835,8 @@
                 }
             });
 
-            // Update Mobile Nav Active State
-            ['dashboard', 'mine', 'all', 'users', 'groups', 'settings'].forEach(v => {
+                        // Update Mobile Nav Active State
+            ['dashboard', 'mine', 'all-plans', 'all-pa', 'users', 'settings'].forEach(v => {
                 const el = document.getElementById(`nav-mobile-${v}`);
                 if(!el) return;
                 
@@ -1597,16 +1859,25 @@
             const filterBar = document.getElementById('searchFilterBar');
             const emptyState = document.getElementById('emptyState');
             const dashboard = document.getElementById('dashboardContainer');
-            const userMgmt = document.getElementById('userManagementContainer');
-            const groupMgmt = document.getElementById('groupManagementContainer');
+                       const userMgmt = document.getElementById('userManagementContainer');
+            const dataMgmt = document.getElementById('dataManagementContainer');
             const settingsContainer = document.getElementById('settingsContainer');
 
             closePreviewModal(); // Reset preview
 
             // ซ่อนทุก Container ก่อน
-            [listArea, filterBar, emptyState, dashboard, userMgmt, groupMgmt, settingsContainer].forEach(el => {
+            [listArea, filterBar, emptyState, dashboard, userMgmt, dataMgmt, settingsContainer].forEach(el => {
                 if(el) el.classList.add('hidden');
             });
+
+            if (hash === 'data-management' && (state.role === 'admin' || state.role === 'แอดมิน')) {
+                document.getElementById('headerTitle').textContent = 'จัดการข้อมูลระบบ';
+                document.getElementById('mobilePageTitle').textContent = 'จัดการข้อมูล';
+                document.getElementById('mobilePageDesc').textContent = 'จัดการกลุ่มสาระฯ, วิชาเรียน และระดับชั้น';
+                dataMgmt.classList.remove('hidden');
+                switchDataTab('groups'); // เริ่มต้นที่แท็บกลุ่มสาระฯ
+            } else
+
 
             if (hash === 'settings' && (state.role === 'admin' || state.role === 'แอดมิน')) {
                 document.getElementById('headerTitle').textContent = 'ตั้งค่าระบบ';
@@ -1642,10 +1913,23 @@
                 document.getElementById('mobilePageDesc').textContent = 'ภาพรวมการส่งแผนการสอน';
                 dashboard.classList.remove('hidden');
                 renderDashboard();
-            } else {
-                document.getElementById('headerTitle').textContent = hash === 'mine' ? 'งานที่ส่งของฉัน' : 'รายการส่งงานทั้งหมด';
-                document.getElementById('mobilePageTitle').textContent = hash === 'mine' ? 'งานของฉัน' : 'งานทั้งหมด';
-                document.getElementById('mobilePageDesc').textContent = hash === 'mine' ? 'รายการไฟล์เอกสารและแผนการสอน' : 'เลือกรายชื่อครูเพื่อดูงานที่ส่ง';
+                       } else {
+                let pageTitle = 'รายการส่งงานทั้งหมด';
+                let pageSub = 'เลือกรายชื่อครูเพื่อดูงานที่ส่ง';
+                if (hash === 'mine') {
+                    pageTitle = 'งานที่ส่งของฉัน';
+                    pageSub = 'รายการไฟล์เอกสารและแผนการสอน';
+                } else if (hash === 'all-plans') {
+                    pageTitle = 'รายการส่งแผนการสอน';
+                    pageSub = 'เลือกรายชื่อครูเพื่อดูแผนการจัดการเรียนรู้/โครงการสอน';
+                } else if (hash === 'all-pa') {
+                    pageTitle = 'รายการส่งบันทึกข้อตกลง (วPA)';
+                    pageSub = 'เลือกรายชื่อครูเพื่อดูข้อตกลงในการพัฒนางาน (วPA)';
+                }
+
+                document.getElementById('headerTitle').textContent = pageTitle;
+                document.getElementById('mobilePageTitle').textContent = hash === 'mine' ? 'งานของฉัน' : (hash === 'all-pa' ? 'ส่ง วPA' : 'ส่งแผน');
+                document.getElementById('mobilePageDesc').textContent = pageSub;
                 listArea.classList.remove('hidden');
                 filterBar.classList.remove('hidden');
                 
@@ -1667,6 +1951,196 @@
                 silentFetchData(); // เปลี่ยนมาใช้คำสั่งดึงข้อมูลพื้นหลังแบบเงียบๆ (ไม่รบกวนหน้าจอ)
             }
         }
+                // ฟังก์ชันสลับแท็บในเมนู "จัดการข้อมูล"
+        function switchDataTab(tabName) {
+            const tabs = ['groups', 'subjects', 'grades'];
+            tabs.forEach(t => {
+                const content = document.getElementById(`tab-content-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    if (content) content.classList.remove('hidden');
+                    if (btn) {
+                        btn.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-teal-50 dark:bg-slate-800 text-primary dark:text-teal-400 shadow-sm';
+                    }
+                } else {
+                    if (content) content.classList.add('hidden');
+                    if (btn) {
+                        btn.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200';
+                    }
+                }
+            });
+
+            // วาดข้อมูลของแท็บนั้นๆ
+            if (tabName === 'groups' && typeof renderGroupManagement === 'function') renderGroupManagement();
+            if (tabName === 'subjects' && typeof renderSubjectManagement === 'function') renderSubjectManagement();
+            if (tabName === 'grades' && typeof renderGradeManagement === 'function') renderGradeManagement();
+        }
+
+                // ================= SUBJECT MANAGEMENT =================
+        async function fetchSubjects() {
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'getSubjects' })
+                });
+                const result = await response.json();
+                if (result.status === 'success') {
+                    mockSubjects = result.subjects;
+                    updateSubjectDropdowns();
+                    if (state.view === 'subjects') renderSubjectManagement();
+                }
+            } catch (error) {
+                console.error('Error fetching subjects:', error);
+            }
+        }
+
+        function updateSubjectDropdowns() {
+            const dropdowns = ['docSubject', 'editDocSubject'];
+            dropdowns.forEach(id => {
+                const select = document.getElementById(id);
+                if (select) {
+                    const currentVal = select.value;
+                    select.innerHTML = '<option value="ไม่ระบุวิชา">-- ไม่ระบุวิชา --</option>';
+                    mockSubjects.forEach(s => {
+                        select.insertAdjacentHTML('beforeend', `<option value="${s}">${s}</option>`);
+                    });
+                    if (mockSubjects.includes(currentVal)) select.value = currentVal;
+                }
+            });
+        }
+
+        function renderSubjectManagement() {
+            const container = document.getElementById('subjectList');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (mockSubjects.length === 0) {
+                container.innerHTML = '<tr><td colspan="2" class="px-4 py-6 text-center text-slate-400">ยังไม่มีข้อมูลวิชาเรียน</td></tr>';
+                return;
+            }
+
+            mockSubjects.forEach((subject, index) => {
+                const html = `
+                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                        <td class="px-4 py-3 font-medium text-slate-900 dark:text-white">${subject}</td>
+                        <td class="px-4 py-3 text-right">
+                            <div class="flex items-center justify-end gap-2">
+                                <button onclick="openEditSubjectModal(${index})" class="p-1.5 text-slate-400 hover:text-amber-500 transition-colors"><i class="ph ph-pencil-simple text-lg"></i></button>
+                                <button onclick="confirmDeleteSubject(${index})" class="p-1.5 text-slate-400 hover:text-red-500 transition-colors"><i class="ph ph-trash text-lg"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+            updateSubjectDropdowns();
+        }
+
+        function openAddSubjectModal() {
+            document.getElementById('subjectForm').reset();
+            document.getElementById('editSubjectOriginalIndex').value = "-1";
+            document.getElementById('subjectModalTitle').innerHTML = '<i class="ph ph-graduation-cap"></i> เพิ่มวิชาเรียน';
+            openModal('subjectModal');
+        }
+
+        function openEditSubjectModal(index) {
+            document.getElementById('subjectForm').reset();
+            document.getElementById('editSubjectOriginalIndex').value = index;
+            document.getElementById('subjectNameInput').value = mockSubjects[index];
+            document.getElementById('subjectModalTitle').innerHTML = '<i class="ph ph-pencil-simple"></i> แก้ไขวิชาเรียน';
+            openModal('subjectModal');
+        }
+
+        function submitSubject(e) {
+            e.preventDefault();
+            const newName = document.getElementById('subjectNameInput').value.trim();
+            const editIndex = parseInt(document.getElementById('editSubjectOriginalIndex').value);
+            const btn = document.querySelector('#subjectForm button[type="submit"]');
+            btn.disabled = true;
+
+            let payload = { action: 'updateSubject', newName: newName };
+
+            if (editIndex === -1) {
+                if (mockSubjects.includes(newName)) {
+                    showToast('มีชื่อวิชาเรียนนี้อยู่แล้ว', 'error');
+                    btn.disabled = false;
+                    return;
+                }
+                mockSubjects.push(newName);
+                showToast('เพิ่มวิชาเรียนสำเร็จ', 'success');
+            } else {
+                if (mockSubjects.includes(newName) && mockSubjects[editIndex] !== newName) {
+                    showToast('มีชื่อวิชาเรียนนี้อยู่แล้ว', 'error');
+                    btn.disabled = false;
+                    return;
+                }
+                payload.oldName = mockSubjects[editIndex];
+                mockSubjects[editIndex] = newName;
+                showToast('แก้ไขข้อมูลเรียบร้อยแล้ว', 'success');
+            }
+
+            closeModal('subjectModal');
+            renderSubjectManagement();
+
+            setTimeout(() => {
+                document.getElementById('subjectForm').reset();
+                btn.disabled = false;
+            }, 300);
+
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.status === 'success') {
+                    fetchSubjects();
+                } else {
+                    showToast(result.message, 'error');
+                    fetchSubjects();
+                }
+            })
+            .catch(() => {
+                showToast('เชื่อมต่อฐานข้อมูลล้มเหลว', 'error');
+                fetchSubjects();
+            });
+        }
+
+        let deleteSubjectTargetIndex = null;
+        function confirmDeleteSubject(index) {
+            deleteSubjectTargetIndex = index;
+            document.getElementById('deleteSubjectNameDisplay').textContent = mockSubjects[index];
+            openModal('confirmDeleteSubjectModal');
+        }
+
+        document.getElementById('confirmDeleteSubjectBtn').addEventListener('click', () => {
+            if (deleteSubjectTargetIndex !== null) {
+                const targetName = mockSubjects[deleteSubjectTargetIndex];
+                mockSubjects.splice(deleteSubjectTargetIndex, 1);
+
+                closeModal('confirmDeleteSubjectModal');
+                showToast('ลบวิชาเรียนสำเร็จ', 'success');
+                renderSubjectManagement();
+                deleteSubjectTargetIndex = null;
+
+                fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'deleteSubject', targetName: targetName })
+                })
+                .then(res => res.json())
+                .then(result => {
+                    fetchSubjects();
+                })
+                .catch(() => {
+                    showToast('เชื่อมต่อฐานข้อมูลล้มเหลว', 'error');
+                    fetchSubjects();
+                });
+            }
+        });
+
 
         // ================= ADMIN: USER MANAGEMENT =================
         function renderUserManagement() {
@@ -1916,17 +2390,24 @@
             openModal('confirmDeleteUserModal');
         }
 
-        // ฟังก์ชันทำงานเมื่อกดยืนยันการลบใน Modal
+                // ฟังก์ชันทำงานเมื่อกดยืนยันการลบใน Modal
         document.getElementById('confirmDeleteUserBtn').addEventListener('click', () => {
             if(deleteTargetUsername) {
                 const targetUserToDelete = deleteTargetUsername;
                 
-                // 1. ลบจากข้อมูลในเครื่อง, ปิดหน้าต่าง, แสดงผลทันที
+                // 1. ลบจากข้อมูลในเครื่อง (ทั้งสมาชิก และเอกสารของคนนั้น), ปิดหน้าต่าง, แสดงผลทันที
                 mockUsers = mockUsers.filter(u => u.username !== targetUserToDelete);
+                mockFiles = mockFiles.filter(f => f.uploaderId !== targetUserToDelete);
+                
                 closeModal('confirmDeleteUserModal');
                 showToast(`ลบผู้ใช้งาน ${targetUserToDelete} สำเร็จ`, 'success');
+                
                 renderUserManagement();
+                if (state.view === 'all-plans' || state.view === 'all-pa' || state.view === 'all' || state.view === 'dashboard') {
+                    renderList();
+                }
                 deleteTargetUsername = null;
+
 
                 // 2. ให้ระบบทำงานลบข้อมูลจริงในพื้นหลัง
                 fetch(WEB_APP_URL, {
@@ -2228,44 +2709,71 @@
             const emptyState = document.getElementById('emptyState');
             container.innerHTML = '';
 
-            // --- 1. โหมดหน้าหลักผู้บริหาร: แสดงการ์ดรายชื่อครู ---
-            if (state.view === 'all' && !state.selectedTeacher) {
+                       // --- 1. โหมดหน้าหลักผู้บริหาร: แสดงการ์ดรายชื่อครู ---
+            const isExecListView = state.view === 'all' || state.view === 'all-plans' || state.view === 'all-pa';
+            if (isExecListView && !state.selectedTeacher) {
                 let teacherMap = {};
                 
-                // 1) โหลดรายชื่อบุคลากรทั้งหมดในระบบก่อน (เพื่อให้แสดงครบทุกคนแม้ยังไม่ส่งงาน)
-                mockUsers.filter(u => (u.role === 'staff' || u.role === 'admin' || u.role === 'บุคลากร' || u.role === 'แอดมิน') && (u.status === 'approved' || u.status === 'อนุมัติ')).forEach(u => {
+                                // 1) โหลดรายชื่อบุคลากรทั้งหมดในระบบก่อน (พร้อมระบบกรองพิเศษ)
+                mockUsers.filter(u => {
+                    const isApprovedRole = (u.role === 'staff' || u.role === 'admin' || u.role === 'บุคลากร' || u.role === 'แอดมิน') && (u.status === 'approved' || u.status === 'อนุมัติ');
+                    
+                    // หากผู้บริหารเปิดเมนู รายการส่งบันทึกข้อตกลง (วPA) ให้ดักกรองนำชื่อ "นายจิระศักดิ์ แก้วปัญญา" ออกทันที
+                    if (state.view === 'all-pa') {
+                        const cleanName = (u.name || '').replace(/\s+/g, ''); // ตัดช่องว่างออกทั้งหมดเพื่อเช็คความถูกต้องร้อยเปอร์เซ็นต์
+                        if (cleanName.includes('จิระศักดิ์') || cleanName.includes('จิรศักดิ์') || cleanName.includes('แก้วปัญญา')) {
+                            return false; // ไม่ดึงข้อมูลผู้ใช้นี้มาประมวลผลการ์ด
+                        }
+                    }
+                    return isApprovedRole;
+                }).forEach(u => {
                     teacherMap[u.username] = { 
                         id: u.username, 
                         name: u.name, 
-                        profilePic: u.profilePic || null, // เพิ่มการดึงรูปภาพ
+                        profilePic: u.profilePic || null,
                         total: 0, pending: 0, passed: 0, failed: 0, latestTimestamp: 0,
-                        hasPlan: false, hasProject: false 
+                        hasPlan: false, hasProject: false, hasPA: false 
                     };
                 });
 
-                // 2) จัดกลุ่มและนับจำนวนเอกสารตามผู้ส่ง (กรองเฉพาะปีปัจจุบัน)
+
+                                // 2) จัดกลุ่มและนับจำนวนเอกสารตามผู้ส่ง (กรองเฉพาะปีปัจจุบัน และตามหน้าที่เลือก)
                 mockFiles.forEach(f => {
-                    // ข้ามการคำนวณหากเอกสารไม่ใช่ปีการศึกษาปัจจุบัน
                     if (f.year !== schoolData.currentYear) return;
 
-                    // หากมีไฟล์แต่หา user ไม่เจอ (เช่นโดนลบ) ให้สร้างใหม่
-                    if (!teacherMap[f.uploaderId]) {
-                        teacherMap[f.uploaderId] = { id: f.uploaderId, name: f.uploaderName, total: 0, pending: 0, passed: 0, failed: 0, latestTimestamp: 0, hasPlan: false, hasProject: false };
-                    }
+                    const isPA = f.type && (f.type.includes('วPA') || f.type.includes('PA'));
+                    // ถ้าอยู่หน้ารายการส่งแผน ให้ข้ามไฟล์ วPA
+                    if (state.view === 'all-plans' && isPA) return;
+                    // ถ้าอยู่หน้ารายการส่ง วPA ให้ข้ามไฟล์ที่ไม่ใช่ วPA
+                    if (state.view === 'all-pa' && !isPA) return;
+
+                    // แสดงเฉพาะบุคลากรที่ยังมีสถานะอยู่ในระบบเท่านั้น (ถ้าถูกลบแล้วจะไม่นำมาสร้างการ์ด)
+                    if (!teacherMap[f.uploaderId]) return;
                     
                     teacherMap[f.uploaderId].total++;
+
                     if (f.status === 'รอตรวจ' || f.status === 'รอตรวจ (ส่งใหม่)') teacherMap[f.uploaderId].pending++;
                     if (f.status === 'ผ่าน') teacherMap[f.uploaderId].passed++;
                     if (f.status === 'ไม่ผ่าน') teacherMap[f.uploaderId].failed++;
                     if (f.timestamp > teacherMap[f.uploaderId].latestTimestamp) teacherMap[f.uploaderId].latestTimestamp = f.timestamp;
                     
-                    // เช็คว่าส่งงานประเภทไหนมาแล้วบ้าง
                     if (f.type === 'แผนการจัดการเรียนรู้') teacherMap[f.uploaderId].hasPlan = true;
                     if (f.type === 'โครงการสอนหรือกำหนดการสอน') teacherMap[f.uploaderId].hasProject = true;
+                    if (isPA) teacherMap[f.uploaderId].hasPA = true;
                 });
 
-                // กรองรายชื่อครูตามช่องค้นหา
-                let teachers = Object.values(teacherMap).filter(t => t.name.toLowerCase().includes(state.searchQuery));
+
+                                // กรองรายชื่อครูตามช่องค้นหา และทำการบล็อกการ์ดข้อมูลของ นายจิระศักดิ์ แก้วปัญญา ในหน้า วPA แบบร้อยเปอร์เซ็นต์
+                let teachers = Object.values(teacherMap).filter(t => {
+                    if (state.view === 'all-pa') {
+                        const cleanName = (t.name || '').replace(/\s+/g, '');
+                        if (cleanName.includes('จิระศักดิ์') || cleanName.includes('จิรศักดิ์') || cleanName.includes('แก้วปัญญา')) {
+                            return false; // ทำการลบการ์ดแสดงชื่อข้อมูลนี้ออกไปทันที
+                        }
+                    }
+                    return t.name.toLowerCase().includes(state.searchQuery);
+                });
+
                 
                 // จัดเรียง: คนส่งงานแล้วเรียงตามตัวอักษร (ก-ฮ), คนยังไม่ส่ง (total === 0) ให้ไปอยู่ท้ายสุด
                 teachers.sort((a, b) => {
@@ -2288,14 +2796,17 @@
                         let statusBadge = '';
                         let cardStyle = '';
                         
-                        if (t.total === 0) {
+                         if (t.total === 0) {
                             statusBadge = `<span class="bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 border border-slate-200 dark:border-slate-700"><i class="ph ph-minus-circle"></i> ยังไม่ส่ง</span>`;
-                            cardStyle = 'opacity-50 grayscale hover:grayscale-0 hover:opacity-100'; // ทำสีจางถ้ายังไม่ส่ง
+                            cardStyle = 'opacity-50 grayscale hover:grayscale-0 hover:opacity-100';
+                        } else if (state.view === 'all-pa') {
+                            statusBadge = `<span class="bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400 px-3 py-1 rounded-full text-xs font-bold shadow-sm flex items-center gap-1"><i class="ph ph-check-circle"></i> ส่งแล้ว</span>`;
                         } else if (t.hasPlan && t.hasProject) {
                             statusBadge = `<span class="bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400 px-3 py-1 rounded-full text-xs font-bold shadow-sm flex items-center gap-1"><i class="ph ph-check-circle"></i> ส่งแล้ว</span>`;
                         } else {
                             statusBadge = `<span class="bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400 px-3 py-1 rounded-full text-xs font-bold shadow-sm flex items-center gap-1"><i class="ph ph-warning-circle"></i> ส่งยังไม่ครบ</span>`;
                         }
+
 
                         // Badge แจ้งเตือนงานรอตรวจ (ถ้ามี) แสดงต่อจากสถานะหลัก
                         let pendingBadge = t.pending > 0 ? `<span class="bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-sm animate-pulse flex items-center gap-1 w-max"><i class="ph ph-clock"></i> รอตรวจ ${t.pending}</span>` : '';
@@ -2345,14 +2856,19 @@
             }
             
 
-            // --- 2. โหมดแสดงรายการไฟล์งาน (เจาะจงรายบุคคล หรือ งานของฉัน) ---
+                        // --- 2. โหมดแสดงรายการไฟล์งาน (เจาะจงรายบุคคล หรือ งานของฉัน) ---
             let filtered = mockFiles.filter(f => {
                 if (state.view === 'mine' && f.uploaderId !== state.user.id) return false;
-                if (state.view === 'all' && state.selectedTeacher && f.uploaderId !== state.selectedTeacher.id) return false;
+                if ((state.view === 'all' || state.view === 'all-plans' || state.view === 'all-pa') && state.selectedTeacher && f.uploaderId !== state.selectedTeacher.id) return false;
                 
+                // กรองตามประเภทเมนูของผู้บริหาร
+                const isPA = f.type && (f.type.includes('วPA') || f.type.includes('PA'));
+                if (state.view === 'all-plans' && isPA) return false;
+                if (state.view === 'all-pa' && !isPA) return false;
+
                 // กรองให้แสดงเฉพาะไฟล์ของปีการศึกษาปัจจุบัน
                 if (f.year !== schoolData.currentYear) return false;
-                
+
                 const matchSearch = f.title.toLowerCase().includes(state.searchQuery) || f.uploaderName.toLowerCase().includes(state.searchQuery);
                 const matchType = state.filterType === '' || f.type === state.filterType;
                 const matchStatus = state.filterStatus === '' || f.status === state.filterStatus || (state.filterStatus === 'รอตรวจ' && f.status === 'รอตรวจ (ส่งใหม่)');
@@ -2373,7 +2889,7 @@
             // ถ้าเป็นการเจาะจงครู ให้แสดงปุ่ม "ย้อนกลับ" ด้านบนสุด และชื่อครูในกรอบ
             if (state.selectedTeacher) {
                 container.insertAdjacentHTML('beforeend', `
-                    <div class="mb-3 flex items-center gap-2 flex-wrap">
+                    <div class="mb-4 flex items-center gap-2 flex-wrap">
                         <button onclick="clearSelectedTeacher()" class="text-sm text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary flex items-center gap-1.5 transition-colors w-fit px-4 py-2 bg-white dark:bg-darkCard border border-slate-200 dark:border-slate-700 shadow-sm rounded-xl font-medium">
                             <i class="ph ph-arrow-left text-lg"></i> กลับไปหน้ารายชื่อ
                         </button>
@@ -2385,201 +2901,329 @@
                 `);
             }
 
+            // ฟังก์ชันย่อยสำหรับสร้าง HTML การ์ดเอกสาร
+            const generateCardHtml = (file) => {
+                const statusColors = {
+                    'รอตรวจ': 'bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800/50',
+                    'รอตรวจ (ส่งใหม่)': 'bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-400 dark:border-blue-800/50',
+                    'ผ่าน': 'bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800/50',
+                    'ไม่ผ่าน': 'bg-red-100 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-400 dark:border-red-800/50'
+                };
+                const statusIcon = file.status === 'ผ่าน' ? 'ph-check-circle' : file.status === 'ไม่ผ่าน' ? 'ph-x-circle' : (file.status === 'รอตรวจ (ส่งใหม่)' ? 'ph-arrow-counter-clockwise' : 'ph-clock');
+
+                let actionsHtml = '';
+                if (state.role === 'exec' || state.role === 'ผู้บริหาร') {
+                    if (file.status === 'รอตรวจ' || file.status === 'รอตรวจ (ส่งใหม่)') {
+                        actionsHtml += `<div class="flex items-center gap-1 border-r border-slate-200 dark:border-slate-700 pr-1 mr-1">`;
+                        actionsHtml += `<button onclick="updateDocStatus('${file.id}', 'ผ่าน')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-green-600 hover:bg-green-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ให้ผ่าน"><i class="ph ph-check-circle text-xl"></i></button>`;
+                        actionsHtml += `<button onclick="updateDocStatus('${file.id}', 'ไม่ผ่าน')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ไม่ผ่าน"><i class="ph ph-x-circle text-xl"></i></button>`;
+                        actionsHtml += `</div>`;
+                    } else {
+                        actionsHtml += `<div class="flex items-center gap-1 border-r border-slate-200 dark:border-slate-700 pr-1 mr-1">`;
+                        actionsHtml += `<button onclick="confirmResetStatus('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="แก้ไขผลการตรวจ"><i class="ph ph-arrow-u-up-left text-xl"></i></button>`;
+                        actionsHtml += `</div>`;
+                    }
+                }
+
+                let progressUI = '';
+                if (file.status === '⏳ กำลังอัปโหลด...') {
+                    actionsHtml = `<button onclick="cancelUpload('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ยกเลิกอัพโหลด"><i class="ph ph-x text-xl"></i></button>`;
+                    progressUI = `
+                        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mt-3">
+                            <div id="prog-${file.id}" class="bg-primary h-1.5 rounded-full transition-all duration-200" style="width: 0%"></div>
+                        </div>
+                        <p id="prog-text-${file.id}" class="text-[10px] text-primary mt-1 font-medium">กำลังเตรียมไฟล์...</p>
+                    `;
+                } else {
+                    const isStaffOrAdmin = ['staff', 'admin', 'บุคลากร', 'แอดมิน'].includes(state.role);
+                    if (isStaffOrAdmin) {
+                        if (file.status !== 'ผ่าน') {
+                            actionsHtml += `<button onclick="openEditModal('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="แก้ไข"><i class="ph ph-pencil-simple text-xl"></i></button>`;
+                        }
+                        if (file.status === 'รอตรวจ') {
+                            actionsHtml += `<button onclick="confirmDelete('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ยกเลิกการส่ง/ลบ"><i class="ph ph-trash text-xl"></i></button>`;
+                        }
+                    }
+                    actionsHtml += `<button onclick="downloadDoc('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ดาวน์โหลด"><i class="ph ph-download-simple text-xl"></i></button>`;
+                }
+
+                return `
+                    <div class="bg-white dark:bg-darkCard p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/30 transition-colors">
+                        <div class="flex items-start gap-4 overflow-hidden flex-1 cursor-pointer" onclick="${file.status === '⏳ กำลังอัปโหลด...' ? '' : `openPreview('${file.id}')`}">
+                            <div class="w-12 h-12 rounded-xl bg-teal-50 dark:bg-teal-900/20 text-primary flex items-center justify-center shrink-0 border border-teal-100 dark:border-teal-800/50 mt-1">
+                                <i class="ph ${file.type && (file.type.includes('วPA') || file.type.includes('PA')) ? 'ph-certificate' : (file.type && file.type.includes('แผน') ? 'ph-books' : 'ph-calendar-check')} text-2xl"></i>
+                            </div>
+                            <div class="truncate flex-1">
+                                <h4 class="font-semibold text-slate-800 dark:text-slate-100 truncate text-base mb-1">${file.title}${file.extension || ''}</h4>
+                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                    <span class="text-[10px] bg-purple-50 dark:bg-slate-700/50 text-purple-600 dark:text-purple-300 px-2 py-0.5 rounded-md border border-purple-100 dark:border-slate-600">${file.year}</span>
+                                    <span class="text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-600">${file.type}</span>
+                                    <span class="text-[10px] bg-blue-50 dark:bg-slate-700/50 text-blue-600 dark:text-blue-300 px-2 py-0.5 rounded-md border border-blue-100 dark:border-slate-600">${file.group}</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                                    <span class="flex items-center gap-1"><i class="ph ph-user"></i> ${file.uploaderName}</span>
+                                    <span class="flex items-center gap-1"><i class="ph ph-calendar-blank"></i> ${file.date}</span>
+                                </div>
+                                ${progressUI}
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between md:flex-col md:items-end gap-3 border-t md:border-t-0 border-slate-100 dark:border-slate-800 pt-3 md:pt-0">
+                            <div class="flex items-center gap-2">
+                                ${(state.role === 'staff' || state.role === 'admin') && file.status === 'ไม่ผ่าน' && file.hasNewFile ? `<button onclick="resubmitDoc('${file.id}')" class="px-3 py-1 bg-primary text-white rounded-full text-xs font-bold flex items-center gap-1 shadow-md hover:bg-teal-700 transition-colors animate-pulse"><i class="ph ph-paper-plane-tilt"></i> ส่งอีกครั้ง</button>` : ''}
+                                ${file.status === '⏳ กำลังอัปโหลด...' ? '' : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 border ${statusColors[file.status]}">
+                                    <i class="ph ${statusIcon} text-sm"></i> ${file.status}
+                                </span>`}
+                            </div>
+                            <div class="flex items-center gap-1 bg-slate-50 dark:bg-slate-800/50 rounded-full p-1 border border-slate-100 dark:border-slate-700">
+                                ${actionsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+
             if (filtered.length === 0) {
                 if (!isInitialLoad) emptyState.classList.remove('hidden');
             } else {
                 emptyState.classList.add('hidden');
                 
-                filtered.forEach(file => {
-                    const statusColors = {
-                        'รอตรวจ': 'bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-800/50',
-                        'รอตรวจ (ส่งใหม่)': 'bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-400 dark:border-blue-800/50',
-                        'ผ่าน': 'bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800/50',
-                        'ไม่ผ่าน': 'bg-red-100 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-400 dark:border-red-800/50'
-                    };
-                    const statusIcon = file.status === 'ผ่าน' ? 'ph-check-circle' : file.status === 'ไม่ผ่าน' ? 'ph-x-circle' : (file.status === 'รอตรวจ (ส่งใหม่)' ? 'ph-arrow-counter-clockwise' : 'ph-clock');
-
-                    let actionsHtml = '';
-                    
-                    // Action Buttons based on Role & Status
-
-                    // ปุ่มตรวจงาน (ให้ผ่าน/ไม่ผ่าน) สำหรับผู้บริหารก่อนปุ่มดาวน์โหลด แบบแยกส่วน (มีเส้นคั่น)
-                    if (state.role === 'exec' || state.role === 'ผู้บริหาร') {
-                        if (file.status === 'รอตรวจ' || file.status === 'รอตรวจ (ส่งใหม่)') {
-                            actionsHtml += `<div class="flex items-center gap-1 border-r border-slate-200 dark:border-slate-700 pr-1 mr-1">`;
-                            actionsHtml += `<button onclick="updateDocStatus('${file.id}', 'ผ่าน')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-green-600 hover:bg-green-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ให้ผ่าน"><i class="ph ph-check-circle text-xl"></i></button>`;
-                            actionsHtml += `<button onclick="updateDocStatus('${file.id}', 'ไม่ผ่าน')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ไม่ผ่าน"><i class="ph ph-x-circle text-xl"></i></button>`;
-                            actionsHtml += `</div>`;
-                        } else {
-                            // ปุ่มแก้ไขผลการตรวจ (เมื่อตรวจไปแล้ว)
-                            actionsHtml += `<div class="flex items-center gap-1 border-r border-slate-200 dark:border-slate-700 pr-1 mr-1">`;
-                            actionsHtml += `<button onclick="confirmResetStatus('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="แก้ไขผลการตรวจ"><i class="ph ph-arrow-u-up-left text-xl"></i></button>`;
-                            actionsHtml += `</div>`;
+                // หากเป็นหน้า "งานที่ส่งของฉัน" (state.view === 'mine') ให้แยกออกเป็น 3 ส่วน
+                if (state.view === 'mine') {
+                    const sections = [
+                        {
+                            id: 'plans',
+                            title: '1. แผนการจัดการเรียนรู้',
+                            icon: 'ph-books',
+                            color: 'text-primary',
+                            barColor: 'bg-primary',
+                            items: filtered.filter(f => f.type === 'แผนการจัดการเรียนรู้')
+                        },
+                        {
+                            id: 'projects',
+                            title: '2. โครงการสอนหรือกำหนดการสอน',
+                            icon: 'ph-calendar-check',
+                            color: 'text-blue-600 dark:text-blue-400',
+                            barColor: 'bg-blue-600',
+                            items: filtered.filter(f => f.type === 'โครงการสอนหรือกำหนดการสอน')
+                        },
+                        {
+                            id: 'pa',
+                            title: '3. ข้อตกลงในการพัฒนางาน (วPA)',
+                            icon: 'ph-certificate',
+                            color: 'text-secondary',
+                            barColor: 'bg-secondary',
+                            items: filtered.filter(f => f.type && (f.type.includes('วPA') || f.type.includes('PA')))
                         }
-                    }
+                    ];
 
-                    let progressUI = '';
-                    if (file.status === '⏳ กำลังอัปโหลด...') {
-                        actionsHtml = `<button onclick="cancelUpload('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ยกเลิกอัพโหลด"><i class="ph ph-x text-xl"></i></button>`;
-                        progressUI = `
-                            <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mt-3">
-                                <div id="prog-${file.id}" class="bg-primary h-1.5 rounded-full transition-all duration-200" style="width: 0%"></div>
-                            </div>
-                            <p id="prog-text-${file.id}" class="text-[10px] text-primary mt-1 font-medium">กำลังเตรียมไฟล์...</p>
-                        `;
-                    } else {
-                        // ปรับเงื่อนไขให้รองรับทั้งภาษาอังกฤษและภาษาไทย
-                        const isStaffOrAdmin = ['staff', 'admin', 'บุคลากร', 'แอดมิน'].includes(state.role);
+                    sections.forEach((sec, idx) => {
+                        // สร้าง Header ของแต่ละส่วน
+                        const sectionWrapper = document.createElement('div');
+                        sectionWrapper.className = `space-y-3 ${idx > 0 ? 'pt-6 border-t border-slate-200 dark:border-slate-800' : ''}`;
                         
-                        if (isStaffOrAdmin) {
-                            // ปรับระบบแก้ไข/ลบ: จะมีปุ่ม "แก้ไข" ได้เสมอหากไฟล์ยังไม่ผ่านการอนุมัติ (รอตรวจ/ไม่ผ่าน)
-                            if (file.status !== 'ผ่าน') {
-                                actionsHtml += `<button onclick="openEditModal('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="แก้ไข"><i class="ph ph-pencil-simple text-xl"></i></button>`;
-                            }
-                            // เพิ่มปุ่ม ยกเลิกการส่ง/ลบ เป็นไอคอนถังขยะ และแสดงเฉพาะตอนสถานะเป็น "รอตรวจ"
-                            if (file.status === 'รอตรวจ') {
-                                actionsHtml += `<button onclick="confirmDelete('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ยกเลิกการส่ง/ลบ"><i class="ph ph-trash text-xl"></i></button>`;
-                            }
-                        }
-                        
-                        // นำปุ่มดาวน์โหลดมาต่อท้ายสุด เพื่อให้ปุ่มถูกดันไปอยู่ทางขวาสุดเสมอ
-actionsHtml += `<button onclick="downloadDoc('${file.id}')" class="w-9 h-9 flex items-center justify-center text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-700 rounded-full transition-colors" title="ดาวน์โหลด"><i class="ph ph-download-simple text-xl"></i></button>`;
-                    }
-
-                    const card = `
-                        <div class="bg-white dark:bg-darkCard p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/30 transition-colors">
-                            <div class="flex items-start gap-4 overflow-hidden flex-1 cursor-pointer" onclick="${file.status === '⏳ กำลังอัปโหลด...' ? '' : `openPreview('${file.id}')`}">
-                                <div class="w-12 h-12 rounded-xl bg-teal-50 dark:bg-teal-900/20 text-primary flex items-center justify-center shrink-0 border border-teal-100 dark:border-teal-800/50 mt-1">
-                                    <i class="ph ${file.type.includes('แผน') ? 'ph-books' : 'ph-calendar-check'} text-2xl"></i>
-                                </div>
-                                <div class="truncate flex-1">
-                                    <h4 class="font-semibold text-slate-800 dark:text-slate-100 truncate text-base mb-1">${file.title}${file.extension || ''}</h4>
-                                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                        <span class="text-[10px] bg-purple-50 dark:bg-slate-700/50 text-purple-600 dark:text-purple-300 px-2 py-0.5 rounded-md border border-purple-100 dark:border-slate-600">${file.year}</span>
-                                        <span class="text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-600">${file.type}</span>
-                                        <span class="text-[10px] bg-blue-50 dark:bg-slate-700/50 text-blue-600 dark:text-blue-300 px-2 py-0.5 rounded-md border border-blue-100 dark:border-slate-600">${file.group}</span>
-                                    </div>
-                                    <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                                        <span class="flex items-center gap-1"><i class="ph ph-user"></i> ${file.uploaderName}</span>
-                                        <span class="flex items-center gap-1"><i class="ph ph-calendar-blank"></i> ${file.date}</span>
-                                    </div>
-                                    ${progressUI}
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-center justify-between md:flex-col md:items-end gap-3 border-t md:border-t-0 border-slate-100 dark:border-slate-800 pt-3 md:pt-0">
+                        let sectionHeaderHtml = `
+                            <div class="flex items-center justify-between px-1">
                                 <div class="flex items-center gap-2">
-                                    <!-- ปุ่มส่งอีกครั้ง จะแสดงก็ต่อเมื่อ สถานะไม่ผ่าน และ มีการอัพโหลดไฟล์ใหม่รอไว้แล้ว (hasNewFile) -->
-                                    ${(state.role === 'staff' || state.role === 'admin') && file.status === 'ไม่ผ่าน' && file.hasNewFile ? `<button onclick="resubmitDoc('${file.id}')" class="px-3 py-1 bg-primary text-white rounded-full text-xs font-bold flex items-center gap-1 shadow-md hover:bg-teal-700 transition-colors animate-pulse"><i class="ph ph-paper-plane-tilt"></i> ส่งอีกครั้ง</button>` : ''}
-
-                                    ${file.status === '⏳ กำลังอัปโหลด...' ? '' : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 border ${statusColors[file.status]}">
-                                        <i class="ph ${statusIcon} text-sm"></i> ${file.status}
-                                    </span>`}
+                                    <div class="w-2.5 h-6 ${sec.barColor} rounded-full"></div>
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                                        <i class="ph ${sec.icon} ${sec.color} text-xl"></i> ${sec.title}
+                                    </h3>
                                 </div>
-                                <div class="flex items-center gap-1 bg-slate-50 dark:bg-slate-800/50 rounded-full p-1 border border-slate-100 dark:border-slate-700">
-                                    ${actionsHtml}
-                                </div>
+                                <span class="text-xs px-2.5 py-1 rounded-full font-semibold ${sec.items.length > 0 ? 'bg-teal-50 text-primary dark:bg-slate-800 dark:text-teal-400 border border-teal-100 dark:border-slate-700' : 'bg-slate-100 text-slate-400 dark:bg-slate-800/50'}">
+                                    ${sec.items.length} รายการ
+                                </span>
                             </div>
+                        `;
+
+                        let cardsContainer = document.createElement('div');
+                        cardsContainer.className = 'space-y-3';
+
+                        if (sec.items.length === 0) {
+                            cardsContainer.innerHTML = `
+                                <div class="p-6 rounded-2xl bg-white/50 dark:bg-darkCard/40 border border-dashed border-slate-200 dark:border-slate-800 text-center text-slate-400 text-xs">
+                                    <i class="ph ph-tray text-2xl mb-1 text-slate-300 dark:text-slate-600 block"></i>
+                                    ยังไม่มีเอกสารในหมวดนี้
+                                </div>
+                            `;
+                        } else {
+                            sec.items.forEach(file => {
+                                cardsContainer.insertAdjacentHTML('beforeend', generateCardHtml(file));
+                            });
+                        }
+
+                        sectionWrapper.innerHTML = sectionHeaderHtml;
+                        sectionWrapper.appendChild(cardsContainer);
+                        container.appendChild(sectionWrapper);
+                    });
+                } else {
+                    // หากเป็นหน้าตรวจสอบของผู้บริหาร ให้แสดงรายการเรียงตามปกติ
+                    filtered.forEach(file => {
+                        container.insertAdjacentHTML('beforeend', generateCardHtml(file));
+                    });
+                }
+            }
+
+        }
+
+            // ================= DASHBOARD & CHART =================
+        function renderDashboard() {
+            // กรองข้อมูลเฉพาะปีการศึกษาปัจจุบัน
+            const currentYearFiles = mockFiles.filter(f => f.year === schoolData.currentYear);
+
+            // จำนวนบุคลากรทั้งหมดที่อนุมัติแล้ว
+            const totalMembers = mockUsers.filter(u => 
+                (u.status === 'approved' || u.status === 'อนุมัติ') && 
+                (u.role === 'staff' || u.role === 'บุคลากร' || u.role === 'admin' || u.role === 'แอดมิน')
+            ).length;
+
+            // 1. แยกข้อมูลเอกสาร: แผนการสอน (แผน + โครงการสอน) กับ วPA
+            const planFiles = currentYearFiles.filter(f => !f.type || (!f.type.includes('วPA') && !f.type.includes('PA')));
+            const paFiles = currentYearFiles.filter(f => f.type && (f.type.includes('วPA') || f.type.includes('PA')));
+
+            // 2. คำนวณยอดคนส่งแผนการสอน
+            const planSubmittedUsers = new Set(planFiles.map(f => f.uploaderId)).size;
+            const planNotSubmittedUsers = Math.max(0, totalMembers - planSubmittedUsers);
+
+            // 3. คำนวณยอดคนส่ง วPA
+            const paSubmittedUsers = new Set(paFiles.map(f => f.uploaderId)).size;
+            const paNotSubmittedUsers = Math.max(0, totalMembers - paSubmittedUsers);
+
+            // --- วาดการ์ดสรุปส่วนที่ 1: แผนการสอน ---
+            const planCardsContainer = document.getElementById('statCardsPlans');
+            if (planCardsContainer) {
+                planCardsContainer.innerHTML = `
+                    <div class="bg-white dark:bg-darkCard p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl"><i class="ph ph-users"></i></div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">บุคลากรทั้งหมด</p>
+                            <h3 class="text-2xl font-bold dark:text-white">${totalMembers} <span class="text-sm font-normal text-slate-400">คน</span></h3>
                         </div>
-                    `;
-                    container.insertAdjacentHTML('beforeend', card);
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center text-2xl"><i class="ph ph-book-open"></i></div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">ส่งแผนแล้ว</p>
+                            <h3 class="text-2xl font-bold dark:text-white">${planSubmittedUsers} <span class="text-sm font-normal text-slate-400">คน</span></h3>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex items-center justify-center text-2xl"><i class="ph ph-x-circle"></i></div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">ยังไม่ส่งแผน</p>
+                            <h3 class="text-2xl font-bold dark:text-white">${planNotSubmittedUsers} <span class="text-sm font-normal text-slate-400">คน</span></h3>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // --- วาดการ์ดสรุปส่วนที่ 2: วPA ---
+            const paCardsContainer = document.getElementById('statCardsPA');
+            if (paCardsContainer) {
+                paCardsContainer.innerHTML = `
+                    <div class="bg-white dark:bg-darkCard p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl"><i class="ph ph-users"></i></div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">บุคลากรทั้งหมด</p>
+                            <h3 class="text-2xl font-bold dark:text-white">${totalMembers} <span class="text-sm font-normal text-slate-400">คน</span></h3>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-900/30 text-secondary dark:text-teal-400 flex items-center justify-center text-2xl"><i class="ph ph-certificate"></i></div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">ส่ง วPA แล้ว</p>
+                            <h3 class="text-2xl font-bold dark:text-white">${paSubmittedUsers} <span class="text-sm font-normal text-slate-400">คน</span></h3>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl"><i class="ph ph-clock-countdown"></i></div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">ยังไม่ส่ง วPA</p>
+                            <h3 class="text-2xl font-bold dark:text-white">${paNotSubmittedUsers} <span class="text-sm font-normal text-slate-400">คน</span></h3>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // จัดการสีข้อความและ Theme สำหรับ Charts
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#e2e8f0' : '#475569';
+
+            // --- 4. วาด Chart แผนการสอน (statusChartPlans) ---
+            const ctxPlans = document.getElementById('statusChartPlans')?.getContext('2d');
+            if (ctxPlans) {
+                if (chartInstancePlans) chartInstancePlans.destroy();
+
+                let planLabels = ['ส่งแผนแล้ว', 'ยังไม่ส่งแผน'];
+                let planData = [planSubmittedUsers, planNotSubmittedUsers];
+                let planColors = ['#10b981', '#ef4444'];
+                if (planSubmittedUsers === 0 && planNotSubmittedUsers === 0) {
+                    planLabels = ['ไม่มีข้อมูล']; planData = [1]; planColors = [isDark ? '#334155' : '#e2e8f0'];
+                }
+
+                chartInstancePlans = new Chart(ctxPlans, {
+                    type: 'doughnut',
+                    data: {
+                        labels: planLabels,
+                        datasets: [{
+                            data: planData,
+                            backgroundColor: planColors,
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: textColor, font: { family: 'Sarabun' } } }
+                        },
+                        cutout: '70%'
+                    }
+                });
+            }
+
+            // --- 5. วาด Chart วPA (statusChartPA) ---
+            const ctxPA = document.getElementById('statusChartPA')?.getContext('2d');
+            if (ctxPA) {
+                if (chartInstancePA) chartInstancePA.destroy();
+
+                let paLabels = ['ส่ง วPA แล้ว', 'ยังไม่ส่ง วPA'];
+                let paData = [paSubmittedUsers, paNotSubmittedUsers];
+                let paColors = ['#35B4B0', '#f59e0b'];
+                if (paSubmittedUsers === 0 && paNotSubmittedUsers === 0) {
+                    paLabels = ['ไม่มีข้อมูล']; paData = [1]; paColors = [isDark ? '#334155' : '#e2e8f0'];
+                }
+
+                chartInstancePA = new Chart(ctxPA, {
+                    type: 'doughnut',
+                    data: {
+                        labels: paLabels,
+                        datasets: [{
+                            data: paData,
+                            backgroundColor: paColors,
+                            borderWidth: 0,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: textColor, font: { family: 'Sarabun' } } }
+                        },
+                        cutout: '70%'
+                    }
                 });
             }
         }
 
-        // ================= DASHBOARD & CHART =================
-        function renderDashboard() {
-            // กรองข้อมูลให้คำนวณเฉพาะปีการศึกษาปัจจุบัน
-            let data = mockFiles.filter(f => f.year === schoolData.currentYear);
-
-            // คำนวณจำนวนบุคลากรที่ได้รับอนุมัติแล้วทั้งหมด (แยกกลุ่มแอดมินหรือผู้ดูแลระบบออก หากไม่จำเป็นต้องส่งงาน)
-            const totalMembers = mockUsers.filter(u => (u.status === 'approved' || u.status === 'อนุมัติ') && (u.role === 'staff' || u.role === 'บุคลากร' || u.role === 'แอดมิน')).length;
-            
-            // หาจำนวนคนที่มีการส่งงานมาแล้วอย่างน้อย 1 ชิ้น
-            const membersSubmitted = new Set(data.map(f => f.uploaderId)).size;
-            
-            // คนที่ยังไม่ส่งงานเลย
-            const membersNotSubmitted = Math.max(0, totalMembers - membersSubmitted);
-
-            const pending = data.filter(f => f.status === 'รอตรวจ' || f.status === 'รอตรวจ (ส่งใหม่)').length;
-            const passed = data.filter(f => f.status === 'ผ่าน').length;
-            const failed = data.filter(f => f.status === 'ไม่ผ่าน').length;
-            const total = data.length; // คงจำนวนเอกสารไว้ใช้ทำ Chart
-
-            const cardsHtml = `
-                <div class="bg-white dark:bg-darkCard p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl"><i class="ph ph-users"></i></div>
-                    <div>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">บุคลากรทั้งหมด</p>
-                        <h3 class="text-2xl font-bold dark:text-white">${totalMembers} <span class="text-sm font-normal text-slate-400">คน</span></h3>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-darkCard p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-2xl"><i class="ph ph-user-check"></i></div>
-                    <div>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">ส่งงานแล้ว</p>
-                        <h3 class="text-2xl font-bold dark:text-white">${membersSubmitted} <span class="text-sm font-normal text-slate-400">คน</span></h3>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-darkCard p-5 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-2xl"><i class="ph ph-user-minus"></i></div>
-                    <div>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">ยังไม่ส่งงาน</p>
-                        <h3 class="text-2xl font-bold dark:text-white">${membersNotSubmitted} <span class="text-sm font-normal text-slate-400">คน</span></h3>
-                    </div>
-                </div>
-            `;
-            document.getElementById('statCards').innerHTML = cardsHtml;
-
-            // ตรวจสอบ Theme ปัจจุบันสำหรับ Chart
-            const isDark = document.documentElement.classList.contains('dark');
-            const textColor = isDark ? '#e2e8f0' : '#475569';
-
-            // เตรียมข้อมูลและสีสำหรับ Chart 1 (Doughnut)
-            // หาก total = 0 ให้แสดงสีเทา (ไม่มีข้อมูล)
-            let statusLabels = ['ส่งงานแล้ว', 'ยังไม่ส่งงาน'];
-            let statusData = [membersSubmitted, membersNotSubmitted];
-            let statusColors = ['#10b981', '#ef4444'];
-            
-            if (total === 0) {
-                statusLabels = ['ไม่มีข้อมูล'];
-                statusData = [1];
-                statusColors = ['#e2e8f0']; // สีเทาอ่อน (สำหรับโหมด light/dark)
-                if(isDark) statusColors = ['#334155']; // สีเทาเข้มสำหรับโหมด dark
-            }
-
-            // Render Chart 1
-            const ctx = document.getElementById('statusChart').getContext('2d');
-            if(chartInstance) chartInstance.destroy(); // ลบของเก่าออกก่อนเพื่อวาดแบบ Real-time ใหม่
-
-            chartInstance = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: statusLabels,
-                    datasets: [{
-                        data: statusData,
-                        backgroundColor: statusColors,
-                        borderWidth: 0,
-                        hoverOffset: total === 0 ? 0 : 4 // ปิดเอฟเฟกต์ hover ถ้ายอดเป็นศูนย์
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: 'bottom', labels: { color: textColor, font: { family: 'Sarabun' } } },
-                        tooltip: { enabled: total > 0 } // ปิด Tooltip ถ้ายอดเป็นศูนย์
-                    },
-                    cutout: '70%'
-                }
-            });
-        }
-
         function updateChartColors() {
-            if(chartInstance && state.view === 'dashboard') {
-                renderDashboard(); // Re-render to pick up new text colors
+            if ((chartInstancePlans || chartInstancePA) && state.view === 'dashboard') {
+                renderDashboard();
             }
         }
+
 
         // ================= ACTIONS =================
         function updateFileName(input, displayId) {
@@ -2592,13 +3236,28 @@ actionsHtml += `<button onclick="downloadDoc('${file.id}')" class="w-9 h-9 flex 
                 display.classList.remove('text-primary', 'font-medium');
             }
         }
+        // ฟังก์ชันเปลี่ยน Placeholder ช่องชื่อเอกสารตามประเภทที่เลือก
+        function handleDocTypeChange(selectElement, inputTargetId) {
+            const inputTarget = document.getElementById(inputTargetId);
+            if (!inputTarget) return;
 
-        function openUploadModal() {
+            if (selectElement.value.includes('วPA')) {
+                inputTarget.placeholder = 'หัวข้อข้อตกลงในการพัฒนางาน (วPA)';
+            } else if (selectElement.value.includes('โครงการสอน')) {
+                inputTarget.placeholder = 'เช่น โครงการสอนรายวิชาคณิตศาสตร์ ม.2';
+            } else {
+                inputTarget.placeholder = 'เช่น แผนการสอน วิทยาศาสตร์ ม.1';
+            }
+        }
+
+            function openUploadModal() {
             document.getElementById('uploadForm').reset();
+            document.getElementById('docName').placeholder = 'เช่น แผนการสอน วิทยาศาสตร์ ม.1';
             document.getElementById('fileNameDisplay').textContent = 'รองรับ PDF, DOC, DOCX';
             document.getElementById('fileNameDisplay').classList.remove('text-primary', 'font-medium');
             openModal('uploadModal');
         }
+
 
         async function submitUpload(e) {
             e.preventDefault();
@@ -2760,14 +3419,24 @@ actionsHtml += `<button onclick="downloadDoc('${file.id}')" class="w-9 h-9 flex 
             reader.readAsDataURL(file);
         }
 
-        function openEditModal(id) {
+                function openEditModal(id) {
             // ปรับการหาไฟล์ให้เทียบเป็น String
             const file = mockFiles.find(f => String(f.id) === String(id));
             if(file) {
                 document.getElementById('editDocId').value = file.id;
                 document.getElementById('editDocName').value = file.title;
                 document.getElementById('editDocType').value = file.type;
+                
+                // ตรวจสอบและตั้งค่า Placeholder ให้ตรงกับประเภทเอกสาร
+                const editDocNameInput = document.getElementById('editDocName');
+                if (file.type && file.type.includes('วPA')) {
+                    editDocNameInput.placeholder = 'หัวข้อข้อตกลงในการพัฒนางาน (วPA)';
+                } else {
+                    editDocNameInput.placeholder = 'เช่น แผนการสอน วิทยาศาสตร์ ม.1';
+                }
+
                 document.getElementById('editDocGroup').value = file.group;
+
 
                 const editInput = document.getElementById('editFileInput');
                 if(editInput) editInput.value = '';
@@ -3887,6 +4556,171 @@ actionsHtml += `<button onclick="downloadDoc('${file.id}')" class="w-9 h-9 flex 
                 popup.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
             }
         }
+                // ================= GRADE LEVEL MANAGEMENT =================
+        async function fetchGradeLevels() {
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'getGradeLevels' })
+                });
+                const result = await response.json();
+                if (result.status === 'success') {
+                    mockGradeLevels = result.gradeLevels;
+                    updateGradeDropdowns();
+                    if (state.view === 'grades') renderGradeManagement();
+                }
+            } catch (error) {
+                console.error('Error fetching grade levels:', error);
+            }
+        }
+
+        function updateGradeDropdowns() {
+            const dropdowns = ['docGrade', 'editDocGrade'];
+            dropdowns.forEach(id => {
+                const select = document.getElementById(id);
+                if (select) {
+                    const currentVal = select.value;
+                    select.innerHTML = '<option value="ไม่ระบุระดับชั้น">-- ไม่ระบุระดับชั้น --</option>';
+                    mockGradeLevels.forEach(g => {
+                        select.insertAdjacentHTML('beforeend', `<option value="${g}">${g}</option>`);
+                    });
+                    if (mockGradeLevels.includes(currentVal)) select.value = currentVal;
+                }
+            });
+        }
+
+        function renderGradeManagement() {
+            const container = document.getElementById('gradeList');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (mockGradeLevels.length === 0) {
+                container.innerHTML = '<tr><td colspan="2" class="px-4 py-6 text-center text-slate-400">ยังไม่มีข้อมูลระดับชั้นเรียน</td></tr>';
+                return;
+            }
+
+            mockGradeLevels.forEach((grade, index) => {
+                const html = `
+                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                        <td class="px-4 py-3 font-medium text-slate-900 dark:text-white">${grade}</td>
+                        <td class="px-4 py-3 text-right">
+                            <div class="flex items-center justify-end gap-2">
+                                <button onclick="openEditGradeModal(${index})" class="p-1.5 text-slate-400 hover:text-amber-500 transition-colors"><i class="ph ph-pencil-simple text-lg"></i></button>
+                                <button onclick="confirmDeleteGrade(${index})" class="p-1.5 text-slate-400 hover:text-red-500 transition-colors"><i class="ph ph-trash text-lg"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+            updateGradeDropdowns();
+        }
+
+        function openAddGradeModal() {
+            document.getElementById('gradeForm').reset();
+            document.getElementById('editGradeOriginalIndex').value = "-1";
+            document.getElementById('gradeModalTitle').innerHTML = '<i class="ph ph-chalkboard-teacher"></i> เพิ่มระดับชั้น';
+            openModal('gradeModal');
+        }
+
+        function openEditGradeModal(index) {
+            document.getElementById('gradeForm').reset();
+            document.getElementById('editGradeOriginalIndex').value = index;
+            document.getElementById('gradeNameInput').value = mockGradeLevels[index];
+            document.getElementById('gradeModalTitle').innerHTML = '<i class="ph ph-pencil-simple"></i> แก้ไขระดับชั้น';
+            openModal('gradeModal');
+        }
+
+        function submitGrade(e) {
+            e.preventDefault();
+            const newName = document.getElementById('gradeNameInput').value.trim();
+            const editIndex = parseInt(document.getElementById('editGradeOriginalIndex').value);
+            const btn = document.querySelector('#gradeForm button[type="submit"]');
+            btn.disabled = true;
+
+            let payload = { action: 'updateGradeLevel', newName: newName };
+
+            if (editIndex === -1) {
+                if (mockGradeLevels.includes(newName)) {
+                    showToast('มีชื่อระดับชั้นนี้อยู่แล้ว', 'error');
+                    btn.disabled = false;
+                    return;
+                }
+                mockGradeLevels.push(newName);
+                showToast('เพิ่มระดับชั้นสำเร็จ', 'success');
+            } else {
+                if (mockGradeLevels.includes(newName) && mockGradeLevels[editIndex] !== newName) {
+                    showToast('มีชื่อระดับชั้นนี้อยู่แล้ว', 'error');
+                    btn.disabled = false;
+                    return;
+                }
+                payload.oldName = mockGradeLevels[editIndex];
+                mockGradeLevels[editIndex] = newName;
+                showToast('แก้ไขข้อมูลเรียบร้อยแล้ว', 'success');
+            }
+
+            closeModal('gradeModal');
+            renderGradeManagement();
+
+            setTimeout(() => {
+                document.getElementById('gradeForm').reset();
+                btn.disabled = false;
+            }, 300);
+
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.status === 'success') {
+                    fetchGradeLevels();
+                } else {
+                    showToast(result.message, 'error');
+                    fetchGradeLevels();
+                }
+            })
+            .catch(() => {
+                showToast('เชื่อมต่อฐานข้อมูลล้มเหลว', 'error');
+                fetchGradeLevels();
+            });
+        }
+
+        let deleteGradeTargetIndex = null;
+        function confirmDeleteGrade(index) {
+            deleteGradeTargetIndex = index;
+            document.getElementById('deleteGradeNameDisplay').textContent = mockGradeLevels[index];
+            openModal('confirmDeleteGradeModal');
+        }
+
+        document.getElementById('confirmDeleteGradeBtn').addEventListener('click', () => {
+            if (deleteGradeTargetIndex !== null) {
+                const targetName = mockGradeLevels[deleteGradeTargetIndex];
+                mockGradeLevels.splice(deleteGradeTargetIndex, 1);
+
+                closeModal('confirmDeleteGradeModal');
+                showToast('ลบระดับชั้นสำเร็จ', 'success');
+                renderGradeManagement();
+                deleteGradeTargetIndex = null;
+
+                fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'deleteGradeLevel', targetName: targetName })
+                })
+                .then(res => res.json())
+                .then(result => {
+                    fetchGradeLevels();
+                })
+                .catch(() => {
+                    showToast('เชื่อมต่อฐานข้อมูลล้มเหลว', 'error');
+                    fetchGradeLevels();
+                });
+            }
+        });
+
 
         // ดักจับการคลิกที่พื้นที่ว่างเพื่อปิดหน้าต่าง
         document.addEventListener('click', function(event) {
@@ -4000,16 +4834,16 @@ actionsHtml += `<button onclick="downloadDoc('${file.id}')" class="w-9 h-9 flex 
             }
         }
 
-        function handleNotificationClick(uploaderId, uploaderName) {
+                function handleNotificationClick(uploaderId, uploaderName) {
             closeNotificationPopup();
-            // พาไปยังหน้าต่างการ์ดของครูคนนั้น
-            if (state.view !== 'all') {
-                window.location.hash = '#all';
+            if (state.view !== 'all-plans' && state.view !== 'all-pa') {
+                window.location.hash = '#all-plans';
                 setTimeout(() => selectTeacher(uploaderId, uploaderName), 100);
             } else {
                 selectTeacher(uploaderId, uploaderName);
             }
         }
+
     </script>
 </body>
 </html>
