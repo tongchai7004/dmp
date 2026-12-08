@@ -1638,7 +1638,7 @@
         }
 
         function getAssignedToValue(mode, deptValue) {
-            if (currentUserRole !== 'แอดมิน') return '';
+            if (currentUserRole !== 'แอดมิน' && currentUserRole !== 'เจ้าหน้าที่') return '';
             const type = document.getElementById(mode + 'AssignType').value;
             if (type === 'dept') return 'dept:' + deptValue;
             if (type === 'user') {
@@ -1659,9 +1659,9 @@
             document.getElementById('docCategory').selectedIndex = 0;
             document.getElementById('docDepartment').selectedIndex = 0;
 
-            // แสดงส่วนมอบหมายงานเฉพาะแอดมิน
+            // แสดงส่วนมอบหมายงานสำหรับแอดมินและเจ้าหน้าที่
             const assignSec = document.getElementById('uploadAssignSection');
-            if (currentUserRole === 'แอดมิน') {
+            if (currentUserRole === 'แอดมิน' || currentUserRole === 'เจ้าหน้าที่') {
                 assignSec.classList.remove('hidden');
                 document.getElementById('uploadAssignType').value = 'none';
                 toggleAssignInputs('upload');
@@ -1859,9 +1859,9 @@
                 document.getElementById('editDocDepartment').value = f.department || 'อื่นๆ';
                 document.getElementById('editFileInput').value = ''; // เคลียร์ช่องเลือกไฟล์ใหม่
 
-                // โหลดค่ามอบหมายเดิม (แสดงเฉพาะแอดมิน)
+                // โหลดค่ามอบหมายเดิม (แสดงสำหรับแอดมินและเจ้าหน้าที่)
                 const assignSec = document.getElementById('editAssignSection');
-                if (currentUserRole === 'แอดมิน') {
+                if (currentUserRole === 'แอดมิน' || currentUserRole === 'เจ้าหน้าที่') {
                     assignSec.classList.remove('hidden');
                     if (f.assignedTo && f.assignedTo.startsWith('dept:')) {
                         document.getElementById('editAssignType').value = 'dept';
@@ -1906,7 +1906,7 @@
                 filesData[idx].docName = newDocName;
                 filesData[idx].docCategory = newDocCategory;
                 filesData[idx].department = newDocDepartment;
-                if (currentUserRole === 'แอดมิน') {
+                if (currentUserRole === 'แอดมิน' || currentUserRole === 'เจ้าหน้าที่') {
                     filesData[idx].assignedTo = newAssignedTo;
                 }
                 
@@ -1920,7 +1920,7 @@
             }
 
             const payload = { action: 'edit', id: id, docNumber: newDocNumber, docName: newDocName, docCategory: newDocCategory, docDepartment: newDocDepartment };
-            if (currentUserRole === 'แอดมิน') {
+            if (currentUserRole === 'แอดมิน' || currentUserRole === 'เจ้าหน้าที่') {
                 payload.assignedTo = newAssignedTo;
             }
 
@@ -2280,6 +2280,7 @@
                 fetchUsersData(); // โหลดข้อมูลสมาชิกล่วงหน้าเพื่อความรวดเร็ว
             } else if (currentUserRole === 'เจ้าหน้าที่') {
                 roleBadge.className = 'text-[10px] bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 px-2 py-0.5 rounded-full mt-0.5 font-medium border border-emerald-200 dark:border-emerald-800/50';
+                fetchUsersData(); // เพิ่มบรรทัดนี้: โหลดรายชื่อสมาชิกให้เจ้าหน้าที่เลือกมอบหมายได้
             } else { // บุคลากร
                 roleBadge.className = 'text-[10px] bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 px-2 py-0.5 rounded-full mt-0.5 font-medium border border-blue-200 dark:border-blue-800/50';
             }
