@@ -14,6 +14,39 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
+        /* 📱 สไตล์พื้นหลังหน้าจอเข้าสู่ระบบแบบโปสเตอร์ สวนหย่อมโรงเรียนดงมันพิทยาคม สำหรับการใช้งานบนโทรศัพท์มือถือเท่านั้น */
+    @media (max-width: 991.98px) {
+      .auth-wrapper {
+        /* แสดงภาพโปสเตอร์สวนหย่อมโรงเรียนแบบเต็มหน้าจอ (Cover) */
+        background: url("data:image/png;base64,iVBORw0KGg...[รหัสรูปภาพ Base64 ของคุณครู]...") no-repeat center center !important;
+        background-size: cover !important;
+        padding-bottom: 40px !important;
+      }
+
+           /* ซ่อนเลเยอร์แอนิเมชันของเดสก์ท็อปทั้งหมดรวมถึงแถบควบคุมบรรยากาศบนมือถือ เพื่อให้หน้าจอล็อกอินดูสะอาดสวยงามที่สุด */
+      .auth-wrapper .celestial-orb,
+      .auth-wrapper .scene-stars,
+      .auth-wrapper .cloud-layer,
+      .auth-wrapper .scene-landscape,
+      .auth-wrapper .living-world-stage,
+      .sky-control-bar {
+        display: none !important;
+      }
+
+      
+      /* ปรับความโปร่งแสงและการวางการ์ดล็อคอินบนมือถือให้สวยงามคมชัดเหนือน้ำและสวนหย่อม */
+      .auth-card {
+        background: rgba(255, 255, 255, 0.94) !important;
+        border: 1px solid rgba(255, 255, 255, 0.8) !important;
+        box-shadow: 0 15px 35px rgba(15, 23, 42, 0.3) !important;
+      }
+      [data-theme="dark"] .auth-card {
+        background: rgba(20, 32, 26, 0.94) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5) !important;
+      }
+    }
+
     :root {
       --primary-green: #3D8B68;
       --soft-green: #E5F2E9;
@@ -1043,10 +1076,46 @@
       background: var(--soft-green);
       color: var(--text-main);
     }
+    .sidebar-semester-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
     .sidebar-semester-btn.active {
       background: var(--primary-green);
       color: #ffffff;
-      font-weight: 500;
+      font-weight: 600;
+    }
+    .badge-year-current {
+      background-color: #d1fae5;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .badge-sem-current {
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 0.7rem;
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .sidebar-semester-btn.active .badge-sem-current {
+      background-color: #15803d;
+      color: #ffffff;
     }
 
     .circular-create-btn {
@@ -1209,21 +1278,50 @@
     .swal2-logout-cancel:hover {
       background-color: #e2e8f0 !important;
     }
-    .swal2-logout-actions {
+        .swal2-logout-actions {
       margin-top: 24px !important;
       display: flex !important;
       justify-content: center !important;
       width: 100% !important;
     }
+
+    /* 🟢 สไตล์เส้น Progress Bar เรืองแสงขนาดเล็กวิบวับพรีเมียม */
+    .glowing-progress {
+      height: 6px !important; /* เส้นเล็กเฉียบคมตามข้อกำหนด */
+      background-color: rgba(36, 91, 67, 0.1) !important;
+      border-radius: 10px !important;
+      overflow: visible !important;
+      position: relative;
+    }
+    
+    .glowing-progress-bar {
+      background: linear-gradient(90deg, #3D8B68, #22c55e) !important;
+      border-radius: 10px !important;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8), 0 0 4px rgba(34, 197, 94, 0.5) !important; /* ออร่าแสงนีออนเรืองแสง */
+      transition: width 0.4s ease-in-out !important;
+      position: relative;
+    }
+    
+    /* เพิ่มเอฟเฟกต์ Shimmer แสงสีขาววิ่งวับวิบผ่านเส้น */
+    .glowing-progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: progress-shimmer 1.5s infinite;
+      border-radius: 10px;
+    }
+    
+    @keyframes progress-shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
   </style>
+
 </head>
 <body>
 
-  <!-- แถบสถานะงานพื้นหลัง (LocalStorage Background Queue Indicator) -->
-  <div id="bgTaskBanner" class="bg-task-banner d-none">
-    <i class="fas fa-sync fa-spin"></i>
-    <span id="bgTaskText">กำลังซิงค์ข้อมูลพื้นหลัง...</span>
-  </div>
+
 
   <!-- ปุ่มสร้างอัลบั้มลอยตัววงกลมขนาดใหญ่สำหรับ Mobile (Floating Action Button) -->
   <button id="mobileFabBtn" class="mobile-fab-btn d-none" onclick="openAlbumModal()" title="สร้างอัลบั้มใหม่">
@@ -1691,7 +1789,7 @@
         <div class="mb-3">
           <label class="form-label auth-form-label mb-1">ชื่อผู้ใช้</label>
           <input type="text" id="loginIdentifier" class="form-control auth-input-field px-3" 
-                 value="admin" required placeholder="กรอกชื่อผู้ใช้">
+                 required placeholder="กรอกชื่อผู้ใช้">
         </div>
 
         <!-- 2. ช่องกรอกรหัสผ่าน พร้อมไอคอนลูกตาฝั่งขวา -->
@@ -1699,7 +1797,7 @@
           <label class="form-label auth-form-label mb-1">รหัสผ่าน</label>
           <div class="position-relative">
             <input type="password" id="loginPassword" class="form-control auth-input-field ps-3 pe-5" 
-                   value="Admin@2569" required placeholder="กรอกรหัสผ่าน">
+                   required placeholder="กรอกรหัสผ่าน">
             <button type="button" class="btn border-0 position-absolute top-50 end-0 translate-middle-y me-2 p-1" 
                     onclick="togglePasswordVisibility('loginPassword')" style="box-shadow: none; background: transparent;" title="แสดง/ซ่อนรหัสผ่าน">
               <i class="far fa-eye" style="font-size: 1.15rem; color: #64748b;"></i>
@@ -1723,33 +1821,12 @@
           <i class="fas fa-arrow-right-to-bracket"></i>
         </button>
 
-        <!-- 5. ลิงก์สมัครสมาชิกด้านล่าง -->
+       <!-- 5. ลิงก์สมัครสมาชิกด้านล่าง -->
         <div class="text-center mt-3" style="font-size: 0.88rem;">
           <span class="auth-footer-text">ยังไม่มีบัญชีใช่หรือไม่?</span>
           <a href="javascript:void(0)" class="auth-footer-link text-decoration-none ms-1" onclick="switchAuthTab('register')">
             สมัครสมาชิก
           </a>
-        </div>
-
-        <!-- กล่องรหัสทดสอบสำหรับ Admin -->
-        <div class="admin-hint-box mt-4 pt-2">
-          <div class="d-flex justify-content-between align-items-center mb-1">
-            <small class="fw-bold text-dark-green extra-small">
-              <i class="fas fa-shield-halved me-1"></i> บัญชีทดสอบด่วน:
-            </small>
-            <span class="badge bg-warning text-dark extra-small">admin</span>
-          </div>
-          <div class="d-flex flex-wrap gap-1">
-            <button type="button" class="btn btn-sm btn-outline-theme flex-grow-1 extra-small py-1" onclick="quickFillLogin('admin', 'Admin@2569')">
-              Admin
-            </button>
-            <button type="button" class="btn btn-sm btn-outline-theme flex-grow-1 extra-small py-1" onclick="quickFillLogin('editor', 'Editor@2569')">
-              Editor
-            </button>
-            <button type="button" class="btn btn-sm btn-outline-theme flex-grow-1 extra-small py-1" onclick="quickFillLogin('viewer', 'Viewer@2569')">
-              Viewer
-            </button>
-          </div>
         </div>
       </form>
 
@@ -1846,9 +1923,11 @@
               <span class="mt-2 small fw-bold text-success">สร้างอัลบั้มใหม่</span>
             </div>
 
-            <button id="btnOpenAdminPanelSidebar" class="btn btn-outline-theme w-100 text-start py-2 d-none" onclick="openAdminModal()">
-              <i class="fas fa-user-shield me-2"></i> จัดการสมาชิก
+                        <button id="btnOpenAdminPanelSidebar" class="btn btn-outline-theme w-100 text-start py-2 d-none d-flex justify-content-between align-items-center" onclick="openAdminModal()">
+              <span><i class="fas fa-user-shield me-2"></i> จัดการสมาชิก</span>
+              <span id="pendingUsersBadge" class="badge bg-danger rounded-pill d-none animate-pulse" style="font-size: 0.75rem; padding: 0.35em 0.65em;">0</span>
             </button>
+
             <button id="btnOpenSettingsSidebar" class="btn btn-outline-theme w-100 text-start py-2 d-none" onclick="openSettingsModal()">
               <i class="fas fa-cog me-2"></i> ตั้งค่าระบบและข้อมูลโรงเรียน
             </button>
@@ -1926,15 +2005,28 @@
       <div class="main-content-layout main-content-layout-area">
         <main class="container-fluid px-3 px-lg-4 py-4" style="max-width: 1440px;">
           
-          <div class="card mb-4 p-3 d-flex flex-row align-items-center justify-content-between" style="border-radius: 12px; background: var(--card-bg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
-            <div class="d-flex align-items-center gap-2">
-              <i class="fas fa-folder-open text-success"></i>
-              <h5 class="mb-0 fw-bold" id="currentViewHeaderTitle">ปีการศึกษา ทั้งหมด</h5>
+                   <div class="card mb-4 p-3 d-flex flex-column gap-3" style="border-radius: 12px; background: var(--card-bg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <div class="d-flex align-items-center justify-content-between w-100">
+              <div class="d-flex align-items-center gap-2">
+                <i class="fas fa-folder-open text-success"></i>
+                <h5 class="mb-0 fw-bold" id="currentViewHeaderTitle">ปีการศึกษา ทั้งหมด</h5>
+              </div>
+              <button class="theme-toggle-embedded-top" onclick="toggleTheme()" title="สลับโหมดสีกลางวัน/กลางคืน">
+                <i class="fas fa-moon" id="sidebarThemeIcon"></i>
+              </button>
             </div>
-            <button class="theme-toggle-embedded-top" onclick="toggleTheme()" title="สลับโหมดสีกลางวัน/กลางคืน">
-              <i class="fas fa-moon" id="sidebarThemeIcon"></i>
-            </button>
+            
+            <!-- 📱 ส่วนเลือกปีการศึกษา/ภาคเรียนสำหรับโทรศัพท์มือถือ (Mobile Selector) แสดงเฉพาะ d-lg-none -->
+            <div class="d-flex d-lg-none align-items-center gap-2 pt-2 border-top w-100">
+              <div class="input-group input-group-sm">
+                <label class="input-group-text bg-soft-green text-dark-green fw-bold border-success-subtle"><i class="fas fa-calendar-alt me-1"></i> เลือกภาคเรียน</label>
+                <select id="mobileSemesterSelect" class="form-select border-success-subtle fw-semibold" onchange="handleMobileSemesterChange(this.value)">
+                  <!-- ตัวเลือกจะถูกพ่นและเลือกสถานะ "ปัจจุบัน" แบบอัตโนมัติผ่าน JavaScript -->
+                </select>
+              </div>
+            </div>
           </div>
+
 
           <div class="d-none">
             <span id="statTotalAlbums">0</span>
@@ -2004,14 +2096,16 @@
               </label>
 
               <div class="upload-dropzone text-center p-4" onclick="document.getElementById('albImagesInput').click()" style="border: 2px dashed #245B43; background: #eef7f2; border-radius: 14px; cursor: pointer;">
-                <input type="file" id="albImagesInput" class="d-none" multiple accept=".jpg,.jpeg,.png,.webp" onchange="handleAlbumImagesSelected(event)">
+                <input type="file" id="albImagesInput" class="d-none" multiple accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.avi,.mkv" onchange="handleAlbumImagesSelected(event)">
+
                 <div class="mb-2">
                   <span style="display: inline-flex; width: 54px; height: 54px; border-radius: 50%; background: #245B43; align-items: center; justify-content: center; color: #ffffff;">
                     <i class="fas fa-cloud-arrow-up fa-2x"></i>
                   </span>
                 </div>
                 <div class="fw-bold text-success mb-1" style="font-size: 0.95rem;">คลิกเพื่อเลือกไฟล์รูปภาพ หรือลากไฟล์มาวางที่นี่</div>
-                <div class="text-muted extra-small">รองรับไฟล์ภาพ JPG, PNG, WEBP</div>
+                <div class="text-muted extra-small">รองรับไฟล์ภาพ JPG, PNG, WEBP และวิดีโอ MP4, MOV</div>
+
               </div>
             </div>
 
@@ -2020,9 +2114,10 @@
                 <span id="albUploadStatusText" class="small fw-bold text-dark-green">กำลังอัปโหลดไฟล์ภาพ...</span>
                 <span id="albUploadCounter" class="badge bg-success">0 / 0</span>
               </div>
-              <div class="progress mb-2" style="height: 14px; border-radius: 8px;">
-                <div id="albUploadProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 0%;">0%</div>
+                            <div class="progress glowing-progress mb-2">
+                <div id="albUploadProgressBar" class="progress-bar glowing-progress-bar" style="width: 0%;"></div>
               </div>
+
               <div class="text-end">
                 <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 extra-small" onclick="cancelAlbumUpload()">
                   <i class="fas fa-stop-circle me-1"></i> ยกเลิก
@@ -2059,41 +2154,43 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" id="btnCloseUploadModal"></button>
         </div>
         <div class="modal-body">
-          <div class="row g-3 mb-3">
-            <div class="col-md-6">
+                   <div class="row g-3 mb-3">
+            <div class="col-md-12">
               <label class="form-label fw-semibold small">เลือกอัลบั้มปลายทาง *</label>
               <select id="uploadAlbumSelect" class="form-select" required></select>
             </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold small">คำอธิบายภาพเพิ่มเติม (ใช้ร่วมกันในชุดนี้)</label>
-              <input type="text" id="uploadBatchDesc" class="form-control" placeholder="เช่น ภาพบรรยากาศช่วงเช้า ณ หอประชุมโรงเรียน">
-            </div>
           </div>
 
-          <div class="upload-dropzone text-center p-4 mb-3" onclick="document.getElementById('uploadFileInput').click()">
-            <input type="file" id="uploadFileInput" class="d-none" multiple accept=".jpg,.jpeg,.png,.webp" onchange="handleFilesSelected(event)">
-            <i class="fas fa-images fa-3x text-success mb-2"></i>
-            <h6 class="fw-bold mb-1">คลิกเพื่อเลือกไฟล์ภาพจากเครื่อง หรือลากไฟล์มาวางที่นี่</h6>
-            <small class="text-muted d-block">รองรับไฟล์ JPG, JPEG, PNG และ WEBP (ป้องกันไฟล์ซ้ำในอัลบั้มเดียวกันอัตโนมัติ)</small>
-          </div>
 
-          <div id="uploadProgressWrapper" class="p-3 rounded border bg-soft-green mb-3 d-none">
+          <div class="upload-dropzone text-center p-4 mb-3" onclick="document.getElementById('uploadFileInput').click()" style="border: 2px dashed #3D8B68; background: #f0fbf5; border-radius: 14px; cursor: pointer;">
+<input type="file" id="uploadFileInput" class="d-none" multiple accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.avi,.mkv" onchange="handleFilesSelected(event)">
+
+  <div class="mb-3">
+    <span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #3D8B68; align-items: center; justify-content: center; color: #ffffff; box-shadow: 0 4px 10px rgba(61, 139, 104, 0.2);">
+      <i class="fas fa-plus fa-2x"></i>
+    </span>
+  </div>
+  <h6 class="fw-bold mb-1 text-success" style="font-size: 1.1rem;">คลิกตรงนี้เพื่อเพิ่มรูปภาพ หรือ ลากไฟล์รูปภาพมาวางที่นี่</h6>
+ <small class="text-muted d-block">รองรับไฟล์รูปภาพ JPG, JPEG, PNG, WEBP และวิดีโอ MP4, MOV (คุณครูสามารถเพิ่มไฟล์ได้เลยครับ)</small>
+
+</div>
+
+
+                   <div id="uploadProgressWrapper" class="mb-3 d-none">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <span id="uploadStatusLabel" class="fw-bold text-dark-green">กำลังเตรียมอัปโหลด...</span>
               <span id="uploadCounterLabel" class="badge bg-success">0 / 0 ไฟล์ (0%)</span>
             </div>
-            <div class="progress mb-3" style="height: 20px;">
-              <div id="uploadOverallProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%">0%</div>
+            <div class="progress glowing-progress mb-3">
+              <div id="uploadOverallProgressBar" class="progress-bar glowing-progress-bar" role="progressbar" style="width: 0%"></div>
             </div>
-            <div class="d-flex justify-content-between align-items-center">
-              <small class="text-muted extra-small">
-                <i class="fas fa-lock me-1"></i> ระบบจัดสรรคิว (Queue Lock) ป้องกันข้อมูลชนกันและบันทึกข้อมูลลง LocalStorage ก่อนซิงค์
-              </small>
+            <div class="d-flex justify-content-end align-items-center">
               <button type="button" id="btnCancelUpload" class="btn btn-sm btn-danger" onclick="cancelActiveUpload()">
                 <i class="fas fa-stop-circle me-1"></i> ยกเลิกการอัปโหลด
               </button>
             </div>
           </div>
+
 
           <div id="uploadPreviewList" class="row g-2"></div>
         </div>
@@ -2175,9 +2272,11 @@
     </div>
 
     <button class="lightbox-nav prev" onclick="navigateLightbox(-1)" title="ภาพก่อนหน้า"><i class="fas fa-chevron-left"></i></button>
-    <div class="lightbox-stage">
-      <img id="lbMainImage" src="" alt="Preview">
+        <div class="lightbox-stage">
+      <img id="lbMainImage" src="" alt="Preview" class="d-none">
+      <video id="lbMainVideo" src="" controls autoplay class="d-none" style="max-width: 100%; max-height: 80vh; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);"></video>
     </div>
+
     <button class="lightbox-nav next" onclick="navigateLightbox(1)" title="ภาพถัดไป"><i class="fas fa-chevron-right"></i></button>
   </div>
 
@@ -2364,10 +2463,13 @@
               <i class="far fa-clock"></i>
               <span class="fw-bold">สมาชิกรออนุมัติ</span>
             </div>
-            <div class="text-center py-4 text-muted">
-              <i class="fas fa-check-circle text-success fa-2x mb-2"></i>
-              <div class="small fw-semibold">ไม่มีสมาชิกรอตรวจสอบ</div>
+                        <div id="pendingUsersContainer">
+              <div class="text-center py-4 text-muted">
+                <i class="fas fa-check-circle text-success fa-2x mb-2"></i>
+                <div class="small fw-semibold">ไม่มีสมาชิกรอตรวจสอบ</div>
+              </div>
             </div>
+
           </div>
 
           <div class="card p-3 border" style="border-radius: 12px; background: var(--card-bg);">
@@ -2398,6 +2500,80 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
+        /**
+     * ฟังก์ชันประมวลผลดึงเฟรมภาพ JPEG จากไฟล์วิดีโอระดับ Client-side
+     * โดยจะข้ามไปจับภาพที่วินาทีที่ 1 เพื่อป้องกันปัญหาจอมืดหรือจอดำที่ต้นวิดีโอ
+     */
+    function getVideoThumbnail(file) {
+      return new Promise((resolve) => {
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.muted = true;
+        video.playsInline = true;
+        const url = URL.createObjectURL(file);
+        video.src = url;
+        
+        video.onloadeddata = () => {
+          // เลือกสแนปช็อตที่วินาทีที่ 1 (หรือครึ่งหนึ่งของเวลาวิดีโอในกรณีที่สั้นมาก)
+          video.currentTime = Math.min(1, video.duration / 2 || 0);
+        };
+        
+        video.onseeked = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 320; // จำกัดขนาดภาพพรีวิวให้กว้าง 320px เพื่อประหยัดพื้นที่ LocalStorage
+            canvas.height = (video.videoHeight / video.videoWidth) * 320 || 240;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.7); // ส่งออกเป็นภาพ JPEG บีบอัดระดับ 70% เพื่อประหยัดพื้นที่
+            URL.revokeObjectURL(url);
+            resolve(dataUrl); // ส่งค่าภาพ Base64 ออกไปใช้งาน
+          } catch (e) {
+            URL.revokeObjectURL(url);
+            resolve(null);
+          }
+        };
+        
+        video.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(null);
+        };
+      });
+    }
+        /**
+     * ฟังก์ชันเปลี่ยนภาคเรียนเมื่อผู้ใช้โทรศัพท์มือถือทำการเลือกจาก Dropdown
+     */
+    function handleMobileSemesterChange(value) {
+      if (!value) {
+        filterBySidebar('', ''); // กลับสู่หน้าแสดงผลทั้งหมด
+        return;
+      }
+      const parts = value.split('|');
+      const year = parts[0];
+      const semester = parts[1] || '';
+      filterBySidebar(year, semester); // ส่งคำสั่งสั่งเปลี่ยนหมวด
+    }
+    /**
+     * แปลงข้อมูล Base64 ของวิดีโอให้เป็นก้อนอ็อบเจกต์ Blob ชั่วคราว
+     * เพื่อให้เบราว์เซอร์สามารถเปิดอ่านและสตรีมวิดีโอได้อย่างเป็นทางการ
+     */
+    function base64ToBlob(base64, mimeType) {
+      const byteCharacters = atob(base64);
+      const byteArrays = [];
+      for (let offset = 0; offset < byteCharacters.length; offset += 512) {
+        const slice = byteCharacters.slice(offset, offset + 512);
+        const byteNumbers = new Array(slice.length);
+        for (let i = 0; i < slice.length; i++) {
+          byteNumbers[i] = slice.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        byteArrays.push(byteArray);
+      }
+      return new Blob(byteArrays, { type: mimeType });
+    }
+
+
     /**
      * ============================================================================
      * ระบบคลังภาพดิจิทัล โรงเรียนดงมันพิทยาคม (Full Interactive Preview & GAS Hybrid)
@@ -2405,14 +2581,134 @@
      * ============================================================================
      */
 
-      const IS_GAS_ENV = typeof google !== 'undefined' && google.script && google.script.run;
+         // 🔔 1. ฟังก์ชันแจ้งเตือนแบบ "ยืนยัน (Confirm)" สไตล์การ์ดตามภาพแนบ
+    function showCustomConfirmAlert(title, htmlMessage, confirmBtnText, isDestructive, onConfirm) {
+      const iconColor = isDestructive ? '#ef4444' : '#2563eb';
+      const iconBg = isDestructive ? '#fee2e2' : '#e0ebff';
+      const iconSvg = isDestructive ? `
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          <line x1="10" y1="11" x2="10" y2="17"></line>
+          <line x1="14" y1="11" x2="14" y2="17"></line>
+        </svg>
+      ` : `
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      `;
+
+      Swal.fire({
+        html: `
+          <div class="text-center pt-2">
+            <div class="d-flex align-items-center justify-content-center mx-auto mb-4" 
+                 style="width: 72px; height: 72px; border-radius: 50%; background-color: ${iconBg}; color: ${iconColor};">
+              ${iconSvg}
+            </div>
+            <h4 class="fw-bold mb-2" style="color: #1e293b; font-size: 1.35rem; font-family: 'Sarabun', sans-serif;">${title}</h4>
+            <p class="text-muted mb-0 px-2" style="font-size: 0.95rem; font-family: 'Sarabun', sans-serif; line-height: 1.5;">
+              ${htmlMessage}
+            </p>
+          </div>
+        `,
+        showCancelButton: true,
+        reverseButtons: true, // ปุ่มยืนยันอยู่ซ้าย (สีน้ำเงิน) ปุ่มยกเลิกอยู่ขวา (สีเทาอ่อน)
+        buttonsStyling: false,
+        confirmButtonText: confirmBtnText,
+        cancelButtonText: 'ยกเลิก',
+        customClass: {
+          popup: 'swal2-logout-popup',
+          actions: 'swal2-logout-actions',
+          confirmButton: 'swal2-logout-confirm',
+          cancelButton: 'swal2-logout-cancel'
+        }
+      }).then(result => {
+        if (result.isConfirmed && typeof onConfirm === 'function') {
+          onConfirm();
+        }
+      });
+    }
+
+    // 🔔 2. ฟังก์ชันแจ้งเตือนเมื่อ "สำเร็จ (Success)" เช่น อัปโหลดสำเร็จ, ลบสำเร็จ, บันทึกข้อมูลสำเร็จ
+    function showCustomSuccessAlert(title, htmlMessage, timerMs = 1800) {
+      Swal.fire({
+        html: `
+          <div class="text-center pt-2">
+            <div class="d-flex align-items-center justify-content-center mx-auto mb-4" 
+                 style="width: 72px; height: 72px; border-radius: 50%; background-color: #dcfce7; color: #16a34a;">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h4 class="fw-bold mb-2" style="color: #1e293b; font-size: 1.35rem; font-family: 'Sarabun', sans-serif;">${title}</h4>
+            <p class="text-muted mb-0 px-2" style="font-size: 0.95rem; font-family: 'Sarabun', sans-serif; line-height: 1.5;">
+              ${htmlMessage || ''}
+            </p>
+          </div>
+        `,
+        timer: timerMs,
+        showConfirmButton: true,
+        buttonsStyling: false,
+        confirmButtonText: 'ตกลง',
+        customClass: {
+          popup: 'swal2-logout-popup',
+          actions: 'swal2-logout-actions',
+          confirmButton: 'swal2-logout-confirm'
+        }
+      });
+    }
+
+    // 🔔 3. ฟังก์ชันแจ้งเตือนเมื่อ "เกิดข้อผิดพลาด/คำเตือน (Warning / Error)"
+    function showCustomNoticeAlert(title, htmlMessage, isError = false) {
+      const iconColor = isError ? '#ef4444' : '#d97706';
+      const iconBg = isError ? '#fee2e2' : '#fef3c7';
+      const iconSvg = isError ? `
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      ` : `
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      `;
+
+      Swal.fire({
+        html: `
+          <div class="text-center pt-2">
+            <div class="d-flex align-items-center justify-content-center mx-auto mb-4" 
+                 style="width: 72px; height: 72px; border-radius: 50%; background-color: ${iconBg}; color: ${iconColor};">
+              ${iconSvg}
+            </div>
+            <h4 class="fw-bold mb-2" style="color: #1e293b; font-size: 1.35rem; font-family: 'Sarabun', sans-serif;">${title}</h4>
+            <p class="text-muted mb-0 px-2" style="font-size: 0.95rem; font-family: 'Sarabun', sans-serif; line-height: 1.5;">
+              ${htmlMessage || ''}
+            </p>
+          </div>
+        `,
+        showConfirmButton: true,
+        buttonsStyling: false,
+        confirmButtonText: 'ตกลง',
+        customClass: {
+          popup: 'swal2-logout-popup',
+          actions: 'swal2-logout-actions',
+          confirmButton: 'swal2-logout-confirm'
+        }
+      });
+    }
+
+    const IS_GAS_ENV = typeof google !== 'undefined' && google.script && google.script.run;
+
     
     // ==========================================================
     // 🌐 ระบุลิงก์เว็บแอป URL (Google Apps Script Web App URL) ที่นี่
     // ==========================================================
-    const WEB_APP_URL = "https://script.google.com/a/macros/kksec.go.th/s/AKfycbx0ml7QP5wvAjkDtt0WowanNmQN_-TKMFDMYGL_rW9gav6IuTZ0A19kUdxXCmF30ScK/exec"; 
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw0YmJMyA7hHpaUZrgEGz0D2xP4kTECTZ--5ARcN-C7nF29oCRN5rWKBOjf0yEdQHZj/exec"; 
     // ==========================================================
-
     // ฟังก์ชันใส่เครื่องหมาย ' นำหน้าข้อมูลตามข้อกำหนดของคุณธงชัย
 
     function asText(val) {
@@ -2743,12 +3039,33 @@
       return initial;
     }
 
+        let saveMockDbTimeout = null;
     function saveMockDb(db) {
       try {
         db.dataVersion = asText(String(Date.now()));
-        localStorage.setItem('DONGMUN_ARCHIVE_MOCK_DB', JSON.stringify(db));
+        // หน่วงเวลาเขียนลง LocalStorage จริงไว้ 200ms เพื่อเลี่ยง UI ค้างจากการเขียนไฟล์ใหญ่ถี่เกินไป
+        if (saveMockDbTimeout) clearTimeout(saveMockDbTimeout);
+        saveMockDbTimeout = setTimeout(() => {
+          try {
+            localStorage.setItem('DONGMUN_ARCHIVE_MOCK_DB', JSON.stringify(db));
+            saveMockDbTimeout = null;
+          } catch (e) {
+            console.error("LocalStorage save error:", e);
+          }
+        }, 200);
       } catch (e) {}
     }
+
+    // บังคับบันทึกข้อมูลก่อนเปลี่ยนหน้าหรือปิดเว็บแอปทันทีป้องกันข้อมูลสูญหาย
+    window.addEventListener('beforeunload', () => {
+      if (saveMockDbTimeout) {
+        clearTimeout(saveMockDbTimeout);
+        try {
+          localStorage.setItem('DONGMUN_ARCHIVE_MOCK_DB', JSON.stringify(MOCK_DB));
+        } catch (e) {}
+      }
+    });
+
 
     const STATE = {
       token: '',
@@ -2780,7 +3097,18 @@
       adminModalInstance = new bootstrap.Modal(document.getElementById('adminModal'));
       settingsModalInstance = new bootstrap.Modal(document.getElementById('settingsModal'));
       editProfileNameModalInstance = new bootstrap.Modal(document.getElementById('editProfileNameModal'));
-      editProfilePasswordModalInstance = new bootstrap.Modal(document.getElementById('editProfilePasswordModal'));
+            editProfilePasswordModalInstance = new bootstrap.Modal(document.getElementById('editProfilePasswordModal'));
+
+      // 🔄 ตรวจจับการปิดหน้าจออัปโหลด เพื่อให้หน้าระบบรีเฟรชข้อมูลจำนวนรูปภาพและปกอัลบั้มล่าสุดทันที
+      document.getElementById('uploadModal').addEventListener('hidden.bs.modal', () => {
+        loadInitialBundle(true).then(() => {
+          if (STATE.reopenGalleryAfterUpload) {
+            openAlbumGallery(STATE.reopenGalleryAfterUpload);
+            STATE.reopenGalleryAfterUpload = null;
+          }
+        });
+      });
+
 
       updateSchoolLogoUI();
       updateSchoolNameUI();
@@ -2859,19 +3187,9 @@
       updateBgBanner();
     }
 
-    function updateBgBanner(customText) {
-      let tasks = [];
-      try {
-        tasks = JSON.parse(localStorage.getItem('DONGMUN_BG_TASKS') || '[]');
-      } catch (e) {}
-      const banner = document.getElementById('bgTaskBanner');
-      const textEl = document.getElementById('bgTaskText');
-      if (tasks.length > 0 || customText) {
-        banner.classList.remove('d-none');
-        textEl.textContent = customText || `กำลังทำงานพื้นหลังในคิว LocalStorage (${tasks.length} รายการ)...`;
-      } else {
-        banner.classList.add('d-none');
-      }
+       function updateBgBanner(customText) {
+      // 🟢 ปิดการทำงาน/ลบการแสดงผลป้ายสถานะงานพื้นหลังตามคำขอของคุณครูธงชัย
+      return;
     }
 
     /* ==========================================================================
@@ -2892,12 +3210,13 @@
         if (typeof WEB_APP_URL !== 'undefined' && WEB_APP_URL && WEB_APP_URL !== "ใส่_URL_เว็บแอป_ของท่านที่นี่") {
           fetch(WEB_APP_URL, {
             method: "POST",
-            headers: { "Content-Type": "text/plain" },
+            mode: "cors", // สลับเป็นโหมด cors เพื่อให้อ่านผลตอบรับจาก API ได้
+            headers: { "Content-Type": "text/plain" }, // เปลี่ยนเป็น text/plain ป้องกัน Browser ส่ง OPTIONS preflight ซึ่ง GAS ไม่รองรับ
             body: JSON.stringify({ action: fnName, arguments: args })
           })
           .then(response => {
             if (!response.ok) {
-              throw new Error("Network response was not ok");
+              throw new Error("HTTP error " + response.status);
             }
             return response.json();
           })
@@ -2976,7 +3295,7 @@
           FullName: asText(p.fullName.trim()),
           Phone: asText(p.phone.trim()),
           Role: asText(p.role || 'VIEWER'),
-          Status: asText('ACTIVE'),
+          Status: asText('PENDING'), // แก้ไขจาก ACTIVE เป็น PENDING เพื่อให้แอดมินอนุมัติก่อน
           CreatedAt: asText(nowStr)
         };
         MOCK_DB.users.push(newRow);
@@ -2986,7 +3305,7 @@
           UserID: newRow.UserID,
           Username: newRow.Username,
           Action: asText('REGISTER'),
-          Detail: asText(`สมัครสมาชิกใหม่ สิทธิ์ ${stripQuote(newRow.Role)}`)
+          Detail: asText(`สมัครสมาชิกใหม่ (รอการอนุมัติ) สิทธิ์ ${stripQuote(newRow.Role)}`)
         });
         saveMockDb(MOCK_DB);
 
@@ -2997,15 +3316,17 @@
           FullName: stripQuote(newRow.FullName),
           Phone: stripQuote(newRow.Phone),
           Role: stripQuote(newRow.Role),
-          Status: 'ACTIVE'
+          Status: 'PENDING' // แก้ไขจาก ACTIVE เป็น PENDING เพื่อให้แอดมินอนุมัติก่อน
         };
         return {
           success: true,
-          message: 'สมัครสมาชิกสำเร็จและเข้าสู่ระบบเรียบร้อยแล้ว',
+          requiresApproval: true, // ส่งค่าว่าต้องการการอนุมัติ เพื่อกลับไปหน้าจอล็อกอิน
+          message: 'สมัครสมาชิกสำเร็จเรียบร้อยแล้ว กรุณารอผู้ดูแลระบบอนุมัติการใช้งานบัญชีของคุณ',
           token: 'TOKEN_' + cleanUser.UserID,
           user: cleanUser
         };
       }
+
 
       if (fnName === 'apiGetAppBundle') {
         const settings = {};
@@ -3128,23 +3449,28 @@
         }
       }
 
-      if (fnName === 'apiDeleteAlbum') {
+            if (fnName === 'apiDeleteAlbum') {
         const [, albumId] = args;
         const target = MOCK_DB.albums.find(a => stripQuote(a.AlbumID) === albumId);
         if (!target) return { success: false, message: 'ไม่พบอัลบั้ม' };
-        target.Status = asText('DELETED');
-        target.UpdatedAt = asText(nowStr);
+        const albumName = stripQuote(target.AlbumName);
+        
+        // 🗑️ ลบอัลบั้มออกแบบถาวร (Hard Delete) จาก Local Storage เพื่อลบข้อมูลให้สะอาด 100% ทันที
+        MOCK_DB.albums = MOCK_DB.albums.filter(a => stripQuote(a.AlbumID) !== albumId);
+        MOCK_DB.images = MOCK_DB.images.filter(img => stripQuote(img.AlbumID) !== albumId);
+        
         MOCK_DB.auditLogs.unshift({
           LogID: asText('LOG-' + Date.now()),
           Timestamp: asText(nowStr),
           UserID: asText(STATE.user.UserID),
           Username: asText(STATE.user.Username),
           Action: asText('DELETE_ALBUM'),
-          Detail: asText(`ลบอัลบั้ม ${stripQuote(target.AlbumName)}`)
+          Detail: asText(`ลบอัลบั้ม ${albumName} พร้อมไฟล์ทั้งหมดแบบถาวรสำเร็จ`)
         });
         saveMockDb(MOCK_DB);
-        return { success: true, message: 'ลบอัลบั้มเรียบร้อยแล้ว' };
+        return { success: true, message: 'ลบอัลบั้มภาพ ' + albumName + ' และไฟล์ทั้งหมดออกจากคลังเรียบร้อยแล้ว' };
       }
+
 
       if (fnName === 'apiGetAlbumImages') {
         const [, albumId] = args;
@@ -3178,7 +3504,11 @@
           return { success: false, isDuplicate: true, message: `ไฟล์ซ้ำ: ${payload.fileName}` };
         }
         const newFileId = 'FILE-DRV-' + Date.now() + '-' + Math.floor(Math.random() * 100);
+                const isVideo = payload.mimeType.toLowerCase().startsWith('video/');
         const dataUri = `data:${payload.mimeType};base64,${payload.base64Data}`;
+        // แยกแยะพรีวิว: หากเป็นวิดีโอให้เซฟพิกเซลพรีวิวที่ดึงไว้ แต่หากเป็นรูปภาพปกติให้ใช้รูปตัวมันเอง
+        const thumbnailUri = (isVideo && payload.thumbnailData) ? payload.thumbnailData : dataUri;
+
         const newImg = {
           ImageID: asText('IMG-' + Date.now() + '-' + Math.floor(Math.random() * 100)),
           AlbumID: asText(payload.albumId),
@@ -3186,12 +3516,14 @@
           FileID: asText(newFileId),
           MimeType: asText(payload.mimeType),
           FileSize: asText(String(payload.fileSize)),
-          ThumbnailURL: dataUri,
+          ThumbnailURL: thumbnailUri, // บันทึกรูปภาพ JPEG หน้าปกที่นี่
+          VideoURL: isVideo ? dataUri : "", // สำหรับวิดีโอ เก็บไฟล์ Base64 ตัวเต็มไว้ที่นี่
           UploadedBy: asText(STATE.user ? STATE.user.Username : 'admin'),
           UploadedAt: asText(nowStr),
           Description: asText(payload.description || payload.fileName)
         };
         MOCK_DB.images.push(newImg);
+
 
         const alb = MOCK_DB.albums.find(a => stripQuote(a.AlbumID) === payload.albumId);
         if (alb && !stripQuote(alb.CoverImageID)) {
@@ -3231,17 +3563,27 @@
         return { success: true, message: 'อัปเดตสิทธิ์ผู้ใช้งานเรียบร้อยแล้ว' };
       }
 
-      if (fnName === 'apiSaveSystemSettings') {
+            if (fnName === 'apiSaveSystemSettings') {
         const [, payload] = args;
-        if (payload.currentAcademicYear !== undefined) MOCK_DB.settings.CURRENT_ACADEMIC_YEAR = asText(payload.currentAcademicYear);
-        if (payload.academicYears !== undefined) MOCK_DB.settings.ACADEMIC_YEARS = asText(payload.academicYears);
-        if (payload.categories !== undefined) MOCK_DB.settings.CATEGORIES = asText(payload.categories);
-        if (payload.semestersList !== undefined) MOCK_DB.settings.SEMESTERS_LIST = asText(payload.semestersList);
-        if (payload.schoolName !== undefined) MOCK_DB.settings.SCHOOL_NAME_TH = asText(payload.schoolName);
-        if (payload.logoBase64 !== undefined) MOCK_DB.settings.SCHOOL_LOGO_BASE64 = asText(payload.logoBase64);
+        // รองรับทั้งคีย์แบบพิมพ์เล็ก (camelCase) และคีย์พิมพ์ใหญ่ (UPPER_SNAKE_CASE) เพื่อความยืดหยุ่นสูงสุด
+        const currentAcademicYear = payload.CURRENT_ACADEMIC_YEAR !== undefined ? payload.CURRENT_ACADEMIC_YEAR : payload.currentAcademicYear;
+        const academicYears = payload.ACADEMIC_YEARS !== undefined ? payload.ACADEMIC_YEARS : payload.academicYears;
+        const semestersList = payload.SEMESTERS_LIST !== undefined ? payload.SEMESTERS_LIST : payload.semestersList;
+        const schoolName = payload.SCHOOL_NAME_TH !== undefined ? payload.SCHOOL_NAME_TH : payload.schoolName;
+        const logoBase64 = payload.SCHOOL_LOGO_BASE64 !== undefined ? payload.SCHOOL_LOGO_BASE64 : payload.logoBase64;
+        const categories = payload.CATEGORIES !== undefined ? payload.CATEGORIES : payload.categories;
+
+        if (currentAcademicYear !== undefined) MOCK_DB.settings.CURRENT_ACADEMIC_YEAR = asText(currentAcademicYear);
+        if (academicYears !== undefined) MOCK_DB.settings.ACADEMIC_YEARS = asText(academicYears);
+        if (categories !== undefined) MOCK_DB.settings.CATEGORIES = asText(categories);
+        if (semestersList !== undefined) MOCK_DB.settings.SEMESTERS_LIST = asText(semestersList);
+        if (schoolName !== undefined) MOCK_DB.settings.SCHOOL_NAME_TH = asText(schoolName);
+        if (logoBase64 !== undefined) MOCK_DB.settings.SCHOOL_LOGO_BASE64 = asText(logoBase64);
+        
         saveMockDb(MOCK_DB);
         return { success: true, message: 'บันทึกการตั้งค่าระบบสำเร็จ' };
       }
+
 
       return { success: true };
     }
@@ -3342,16 +3684,39 @@
         btn.disabled = false;
         btn.innerHTML = 'สมัครสมาชิก';
 
-        if (!res.success) {
+                if (!res.success) {
           Swal.fire('สมัครสมาชิกไม่สำเร็จ', res.message, 'warning');
           return;
         }
 
+        // กรณีต้องรอแอดมินอนุมัติ ให้แจ้งเตือนและสลับกลับไปหน้าเข้าสู่ระบบ
+        if (res.requiresApproval || (res.user && res.user.Status === 'PENDING')) {
+          Swal.fire({
+            icon: 'info',
+            title: 'สมัครสมาชิกสำเร็จ',
+            text: res.message || 'กรุณารอผู้ดูแลระบบอนุมัติการใช้งานบัญชีของคุณก่อนเข้าสู่ระบบ',
+            confirmButtonText: 'ตกลง',
+            confirmButtonColor: '#10b981'
+          }).then(() => {
+            switchAuthForm('login');
+          });
+          return;
+        }
+
+        STATE.token = res.token;
+        STATE.user = res.user;
+
+                if (res.requiresApproval) {
+          Swal.fire({ icon: 'info', title: 'สมัครสมาชิกสำเร็จ', text: res.message });
+          switchAuthTab('login');
+          return;
+        }
         saveSession(res.token, res.user);
         Swal.fire({ icon: 'success', title: 'สมัครสมาชิกสำเร็จ', text: `ยินดีต้อนรับ ${fullName}`, timer: 1400, showConfirmButton: false });
         showAppView();
         loadInitialBundle(true);
         startMiniRefreshPolling();
+
       } catch (err) {
         removeLocalBgTask(taskId);
         btn.disabled = false;
@@ -3478,7 +3843,7 @@
         renderDashboardStats(res.stats);
         populateSelectOptions();
 
-        const curSetting = stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || '');
+                const curSetting = stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || '');
         if (curSetting && !document.getElementById('filterYear').value) {
           if (curSetting.includes('/')) {
             const parts = curSetting.split('/');
@@ -3488,9 +3853,9 @@
             document.getElementById('filterYear').value = curSetting.trim();
             document.getElementById('filterSemester').value = '';
           }
-          populateSidebarNav();
         }
-
+        
+        populateSidebarNav(); // 🚀 บังคับวาด Sidebar ใหม่ทุกครั้งที่มีการซิงก์ข้อมูล เพื่อให้ป้าย "ปัจจุบัน" ทำงานตรงตามค่าล่าสุดใน Google Sheets ตลอดเวลา
         applyFilters();
 
         const nowTime = new Date().toLocaleTimeString('th-TH');
@@ -3561,6 +3926,14 @@
       const items = rawList.split(',').map(x => x.trim()).filter(Boolean);
       const currentSetting = stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || '');
 
+      let curSem = '';
+      let curYr = currentSetting;
+      if (currentSetting.includes('/')) {
+        const parts = currentSetting.split('/');
+        curSem = parts[0].trim();
+        curYr = parts[1].trim();
+      }
+
       const yearMap = {};
       items.forEach(item => {
         let sem = '';
@@ -3588,39 +3961,60 @@
       }
 
       container.innerHTML = sortedYears.map(y => {
-        const isYearActive = currentSelectedYear === y;
-        const listDisplayClass = isYearActive ? '' : 'd-none';
-        const chevronStyle = isYearActive ? 'style="transform: rotate(180deg);"' : '';
         const semesters = yearMap[y].sort();
-        const isCurrentYear = currentSetting === y || currentSetting.endsWith('/' + y);
+        const isYearActive = currentSelectedYear === y && !currentSelectedSem;
+        const isCurrentYear = (y === curYr);
 
-        return `
-          <div class="sidebar-year-group mb-1">
-            <button class="sidebar-year-btn d-flex align-items-center justify-content-between w-100" onclick="toggleSidebarYear('${y}')" id="btnYearCollapse_${y}">
-              <span class="d-flex align-items-center gap-1">
-                <i class="fas fa-calendar-alt me-1 text-success"></i>ปีการศึกษา ${y}
-                ${isCurrentYear ? '<span class="badge bg-success-subtle text-success border border-success-subtle extra-small ms-1" style="font-size:0.65rem;">ปัจจุบัน</span>' : ''}
-              </span>
-              <i class="fas fa-chevron-down extra-small transition-transform" id="iconCollapse_${y}" ${chevronStyle}></i>
+        // ปุ่มเลือกดูแยกตามภาคเรียนย่อย พร้อมป้าย "ปัจจุบัน"
+        const semesterButtons = semesters.map(s => {
+          const isSemActive = currentSelectedYear === y && currentSelectedSem === s;
+          const isCurrentSem = (y === curYr && s === curSem);
+          return `
+            <button class="sidebar-semester-btn ${isSemActive ? 'active' : ''}" id="btnSem_${y}_${s}" onclick="filterBySidebar('${y}', '${s}')">
+              <span><i class="fas fa-chevron-right me-2"></i> ภาคเรียนที่ ${s}</span>
+              ${isCurrentSem ? '<span class="badge-sem-current">ปัจจุบัน</span>' : ''}
             </button>
-            <div class="sidebar-semester-list ${listDisplayClass}" id="listSemesters_${y}">
-              <button class="sidebar-semester-btn ${isYearActive && !currentSelectedSem ? 'active' : ''}" onclick="filterBySidebar('${y}', '')" id="btnSem_${y}_all">
-                <i class="fas fa-circle-nodes me-2"></i>ทั้งหมดของปีนี้
+          `;
+        }).join('');
+
+        // โครงสร้างเมนูปีการศึกษา พร้อมป้าย "ปัจจุบัน" และ "ทั้งหมดของปีนี้"
+        return `
+          <div class="mb-2">
+            <button class="sidebar-year-btn" onclick="toggleSidebarYear('${y}')">
+              <span class="d-flex align-items-center gap-2">
+                <i class="fas fa-calendar-alt text-success"></i>
+                <span>ปีการศึกษา ${y}</span>
+                ${isCurrentYear ? '<span class="badge-year-current">ปัจจุบัน</span>' : ''}
+              </span>
+              <i class="fas fa-chevron-up small text-muted" id="iconCollapse_${y}" style="transition: transform 0.2s;"></i>
+            </button>
+            <div class="sidebar-semester-list" id="listSemesters_${y}">
+              <button class="sidebar-semester-btn ${isYearActive ? 'active' : ''}" id="btnSem_${y}_all" onclick="filterBySidebar('${y}', '')">
+                <span><i class="fas fa-share-nodes me-2"></i> ทั้งหมดของปีนี้</span>
               </button>
-              ${semesters.map(s => {
-                const isSemCurrent = currentSetting === `${s}/${y}`;
-                return `
-                  <button class="sidebar-semester-btn ${isYearActive && currentSelectedSem === s ? 'active' : ''}" onclick="filterBySidebar('${y}', '${s}')" id="btnSem_${y}_${s}">
-                    <i class="fas fa-chevron-right me-2"></i>ภาคเรียนที่ ${s}
-                    ${isSemCurrent ? '<span class="badge bg-success text-white ms-auto extra-small" style="font-size:0.6rem;">ปัจจุบัน</span>' : ''}
-                  </button>
-                `;
-              }).join('')}
+              ${semesterButtons}
             </div>
           </div>
         `;
       }).join('');
+
+      // อัปเดตตัวเลือกภาคเรียนสำหรับจอมือถือ (Mobile Dropdown)
+      const mobileSelect = document.getElementById('mobileSemesterSelect');
+      if (mobileSelect) {
+        let mobileOptionsHtml = `<option value="">แสดงภาคเรียนทั้งหมด</option>`;
+        sortedYears.forEach(y => {
+          const semesters = yearMap[y].sort();
+          const isYearActive = currentSelectedYear === y && !currentSelectedSem;
+          mobileOptionsHtml += `<option value="${y}|" ${isYearActive ? 'selected' : ''}>ปีการศึกษา ${y} (ทั้งหมดของปีนี้)</option>`;
+          semesters.forEach(s => {
+            const isSemActive = currentSelectedYear === y && currentSelectedSem === s;
+            mobileOptionsHtml += `<option value="${y}|${s}" ${isSemActive ? 'selected' : ''}>ปีการศึกษา ${y} - ภาคเรียนที่ ${s}</option>`;
+          });
+        });
+        mobileSelect.innerHTML = mobileOptionsHtml;
+      }
     }
+
 
     function toggleSidebarYear(year) {
       const list = document.getElementById(`listSemesters_${year}`);
@@ -3629,7 +4023,7 @@
         const isHidden = list.classList.contains('d-none');
         list.classList.toggle('d-none');
         if (icon) {
-          icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+          icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
         }
       }
     }
@@ -3711,26 +4105,28 @@
       const pageItems = STATE.filteredAlbums.slice(startIdx, startIdx + STATE.itemsPerPage);
       const canManage = STATE.user && (STATE.user.Role === 'ADMIN' || STATE.user.Role === 'EDITOR' || STATE.user.Role === 'VIEWER');
 
-      container.innerHTML = pageItems.map(alb => {
-        const coverSrc = alb.CoverThumbnailURL;
+               container.innerHTML = pageItems.map(alb => {
+        const fallbackSvg = makeSampleSvgPhoto(alb.AlbumName, `ปีการศึกษา ${alb.AcademicYear}`, '#245B43', '#3D8B68');
+        const coverSrc = alb.CoverThumbnailURL || fallbackSvg;
         return `
           <div class="col-12 col-sm-6 col-lg-3">
             <div class="album-card">
               <div class="album-cover-wrap" onclick="openAlbumGallery('${alb.AlbumID}')">
-                <img src="${coverSrc}" loading="lazy" alt="${escapeHtml(alb.AlbumName)}">
-                <span class="album-badge-top">${escapeHtml(alb.Category)}</span>
+                <img src="${coverSrc}" loading="lazy" alt="${escapeHtml(alb.AlbumName)}" onerror="this.onerror=null;this.src='${fallbackSvg}';">
+                <!-- 🟢 ลบส่วนป้ายแสดงประเภทออกแล้ว เพื่อความสวยงามสะอาดตาตามแบบ -->
                 <span class="album-count-badge"><i class="fas fa-camera me-1"></i> ${alb.ImageCount} ภาพ</span>
               </div>
               <div class="p-3 flex-grow-1 d-flex flex-column justify-content-between">
                 <div>
-                  <div class="d-flex justify-content-between extra-small text-muted mb-1">
+                                    <div class="d-flex justify-content-between extra-small text-muted mb-1">
                     <span><i class="fas fa-graduation-cap me-1"></i> ปี ${alb.AcademicYear} • ภาคเรียนที่ ${alb.Semester}</span>
                     <span><i class="far fa-calendar-alt me-1"></i> ${alb.EventDate || '-'}</span>
                   </div>
                   <h6 class="fw-bold mb-1 text-truncate" title="${escapeHtml(alb.AlbumName)}">${escapeHtml(alb.AlbumName)}</h6>
-                  <p class="small text-muted mb-2 text-truncate">${escapeHtml(alb.Description || 'ไม่มีรายละเอียดเพิ่มเติม')}</p>
+                  <!-- 🟢 ลบส่วนคำอธิบาย "ไม่มีรายละเอียดเพิ่มเติม" ออกแล้วเพื่อดีไซน์ที่สะอาดมินิมอล -->
                 </div>
                 <div class="d-flex flex-wrap gap-1 pt-2 border-top">
+
                   <button class="btn btn-sm btn-primary-green flex-grow-1" onclick="openAlbumGallery('${alb.AlbumID}')">
                     <i class="fas fa-eye me-1"></i> เปิดดูอัลบั้ม
                   </button>
@@ -3828,12 +4224,14 @@
       albumModalInstance.show();
     }
 
-    function handleAlbumImagesSelected(e) {
+        function handleAlbumImagesSelected(e) {
       const files = Array.from(e.target.files || []);
-      const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+      // เพิ่ม mimetypes ของวิดีโอเข้าไป
+      const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'video/x-msvideo', 'video/x-matroska'];
 
       files.forEach(f => {
         if (!allowed.includes(f.type.toLowerCase())) return;
+
         const isDuplicated = albumSelectedFiles.some(item => item.file.name === f.name && item.file.size === f.size);
         if (!isDuplicated) {
           albumSelectedFiles.push({
@@ -3859,10 +4257,15 @@
       }
 
       container.classList.remove('d-none');
-      container.innerHTML = albumSelectedFiles.map((item, idx) => `
+            container.innerHTML = albumSelectedFiles.map((item, idx) => {
+        const isVideo = item.file.type.toLowerCase().startsWith('video/');
+        const mediaHtml = isVideo 
+          ? `<video src="${item.previewUrl}" class="w-100 h-100 rounded" style="object-fit: cover;" muted></video>`
+          : `<img src="${item.previewUrl}" class="w-100 h-100 rounded" style="object-fit: cover;">`;
+        return `
         <div class="col-3 col-sm-3 position-relative">
           <div class="border rounded p-1 bg-white shadow-sm position-relative" style="height: 80px; border: 1.5px solid #3D8B68 !important;">
-            <img src="${item.previewUrl}" class="w-100 h-100 rounded" style="object-fit: cover;">
+            ${mediaHtml}
             <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0 p-0 d-flex align-items-center justify-content-center"
               style="width: 22px; height: 22px; font-size: 11px; border-radius: 50%; transform: translate(25%, -25%); border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.3);"
               onclick="removeAlbumImage(${idx})" title="ลบภาพนี้">
@@ -3871,7 +4274,8 @@
           </div>
           <div class="extra-small text-truncate mt-1 fw-bold text-center" style="color: #111827; font-size: 0.72rem;">${escapeHtml(item.file.name)}</div>
         </div>
-      `).join('');
+      `; }).join('');
+
     }
 
     function removeAlbumImage(index) {
@@ -3940,9 +4344,9 @@
             const curFile = albumSelectedFiles[i].file;
             const pct = Math.round(((i) / totalFiles) * 100);
             progressBar.style.width = pct + '%';
-            progressBar.textContent = pct + '%';
+            progressBar.textContent = ''; // ล้างข้อความเพื่อให้เส้นเรืองแสงดูคมชัด สบายตา
             counterLabel.textContent = `${i + 1} / ${totalFiles}`;
-            statusText.textContent = `กำลังอัปโหลด: ${curFile.name}`;
+            statusText.textContent = `กำลังอัปโหลด: ${curFile.name} (${pct}%)`; // ดึงเปอร์เซ็นต์มาแจ้งที่สถานะข้อความแทน
 
             try {
               const base64Data = await fileToBase64(curFile);
@@ -3958,27 +4362,25 @@
           }
 
           progressBar.style.width = '100%';
-          progressBar.textContent = '100%';
+          progressBar.textContent = ''; // ล้างข้อความ
         }
 
         removeLocalBgTask(taskId);
         albumModalInstance.hide();
         await loadInitialBundle(false);
 
-        Swal.fire({
-          icon: 'success',
-          title: 'บันทึกอัลบั้มสำเร็จ',
-          text: `บันทึกอัลบั้ม "${albName}" เรียบร้อยแล้ว`,
-          timer: 1600,
-          showConfirmButton: false
-        });
+               showCustomSuccessAlert(
+          'บันทึกอัลบั้มสำเร็จ!',
+          `บันทึกข้อมูลอัลบั้ม <strong>"${escapeHtml(albName)}"</strong> เรียบร้อยแล้ว`
+        );
 
       } catch (err) {
         removeLocalBgTask(taskId);
         submitBtn.disabled = false;
         closeBtn.disabled = false;
-        Swal.fire('ข้อผิดพลาด', err.message, 'error');
+        showCustomNoticeAlert('เกิดข้อผิดพลาด', err.message, true);
       }
+
     }
 
     function confirmDeleteAlbum(albumId) {
@@ -4022,10 +4424,32 @@
           const taskId = pushLocalBgTask('DELETE_ALBUM', { albumId });
           const res = await callBackend('apiDeleteAlbum', STATE.token, albumId);
           removeLocalBgTask(taskId);
-          if (res.success) {
-            loadInitialBundle(false);
-            Swal.fire({ icon: 'success', title: 'ลบสำเร็จ', text: res.message, timer: 1200, showConfirmButton: false });
+             function confirmDeleteAlbum(albumId) {
+      const alb = STATE.albums.find(a => a.AlbumID === albumId);
+      if (!alb) return;
+
+      showCustomConfirmAlert(
+        'ลบอัลบั้ม?',
+        `คุณต้องการลบอัลบั้ม <strong>"${escapeHtml(alb.AlbumName)}"</strong> ใช่หรือไม่?<br><span class="text-danger small mt-1 d-block">การดำเนินการนี้จะไม่สามารถย้อนกลับได้</span>`,
+        'ลบอัลบั้ม',
+        true,
+        async () => {
+          const taskId = pushLocalBgTask('DELETE_ALBUM', { albumId });
+          const res = await callBackend('apiDeleteAlbum', STATE.token, albumId);
+          removeLocalBgTask(taskId);
+          if (res && res.success) {
+            await loadInitialBundle(false);
+            showCustomSuccessAlert(
+              'ลบอัลบั้มสำเร็จ!',
+              `ลบอัลบั้ม <strong>"${escapeHtml(alb.AlbumName)}"</strong> และข้อมูลใน Google Drive เรียบร้อยแล้ว`
+            );
+          } else {
+            showCustomNoticeAlert('ลบไม่สำเร็จ', (res && res.message) || 'ไม่สามารถลบอัลบั้มได้', true);
           }
+        }
+      );
+    }
+
         }
       });
     }
@@ -4047,35 +4471,48 @@
     }
 
     function openUploadFromGallery() {
-      if (!STATE.activeAlbum) return;
-      const albId = STATE.activeAlbum.AlbumID;
-      galleryModalInstance.hide();
-      openUploadModal(albId);
-    }
+  if (!STATE.activeAlbum) return;
+  const albId = STATE.activeAlbum.AlbumID;
+  STATE.reopenGalleryAfterUpload = albId; // 📌 บันทึก ID อัลบั้มปัจจุบันไว้ เพื่อกลับมาเปิดอัตโนมัติ
+  galleryModalInstance.hide();
+  openUploadModal(albId);
+}
 
-    function handleFilesSelected(e) {
+
+           async function handleFilesSelected(e) {
       const files = Array.from(e.target.files || []);
-      const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+      const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'video/x-msvideo', 'video/x-matroska'];
 
-      files.forEach(file => {
+      for (const file of files) {
         if (!allowed.includes(file.type.toLowerCase())) {
-          Swal.fire('ไฟล์ไม่รองรับ', `ไฟล์ ${file.name} ไม่ใช่ JPG, PNG หรือ WEBP`, 'warning');
-          return;
+          Swal.fire('ไฟล์ไม่รองรับ', `ไฟล์ ${file.name} ไม่ใช่ภาพหรือวิดีโอที่กำหนด`, 'warning');
+          continue;
         }
+
         const exists = STATE.uploadQueue.some(q => q.file.name === file.name && q.file.size === file.size);
         if (!exists) {
+          let previewUrl = URL.createObjectURL(file);
+          let thumbnailData = null;
+          if (file.type.toLowerCase().startsWith('video/')) {
+            // เรียกประมวลผลดึงเฟรมภาพวิดีโอขึ้นมาแสดง
+            thumbnailData = await getVideoThumbnail(file);
+            if (thumbnailData) previewUrl = thumbnailData; // แทนค่า ObjectURL ด้วยภาพนิ่งพรีวิวทันที
+          }
+
           STATE.uploadQueue.push({
             id: 'Q_' + Math.random().toString(36).substring(2, 9),
             file: file,
             status: 'PENDING',
-            previewUrl: URL.createObjectURL(file)
+            previewUrl: previewUrl,
+            thumbnailData: thumbnailData // เก็บ Base64 ไว้ส่งบันทึกหลังบ้าน
           });
         }
-      });
+      }
 
       e.target.value = '';
       renderUploadQueuePreview();
     }
+
 
     function renderUploadQueuePreview() {
       const list = document.getElementById('uploadPreviewList');
@@ -4122,9 +4559,10 @@
 
     async function startBatchUpload() {
       if (STATE.isUploading) return;
-      const albumId = document.getElementById('uploadAlbumSelect').value;
-      const desc = document.getElementById('uploadBatchDesc').value;
+            const albumId = document.getElementById('uploadAlbumSelect').value;
+      const desc = ""; // ปรับเป็นค่าว่างเนื่องจากลบช่องคำอธิบายภาพออกแล้ว
       const pendingItems = STATE.uploadQueue.filter(q => q.status === 'PENDING');
+
 
       if (!albumId) {
         Swal.fire('แจ้งเตือน', 'กรุณาเลือกอัลบั้มปลายทาง', 'warning');
@@ -4166,14 +4604,16 @@
 
         try {
           const base64Data = await fileToBase64(item.file);
-          const res = await callBackend('apiUploadSingleImage', STATE.token, {
+                    const res = await callBackend('apiUploadSingleImage', STATE.token, {
             albumId,
             fileName: item.file.name,
             mimeType: item.file.type,
             fileSize: item.file.size,
             base64Data,
+            thumbnailData: item.thumbnailData, // ส่งภาพพรีวิว JPEG ไปบันทึกเก็บเป็นรูปหน้าปก
             description: desc
           });
+
 
           if (res && res.success) {
             item.status = 'DONE';
@@ -4200,38 +4640,103 @@
       document.getElementById('btnCloseUploadModal').disabled = false;
       document.getElementById('btnCancelUpload').disabled = true;
 
+            // ดึงข้อมูลอัลบั้มและรูปภาพล่าสุดจาก Google Sheet / Drive ทันที
       await loadInitialBundle(false);
-
-      if (STATE.cancelUploadRequested) {
-        document.getElementById('uploadStatusLabel').textContent = `ยกเลิกการอัปโหลดแล้ว (บันทึกสำเร็จก่อนยกเลิก ${successCount} ไฟล์)`;
-        Swal.fire('ยกเลิกการอัปโหลดแล้ว', `ระบบได้หยุดคิวถัดไปเรียบร้อย (ไฟล์ที่อัปโหลดสำเร็จแล้ว ${successCount} ไฟล์ถูกบันทึกในคลังเรียบร้อย)`, 'info');
-      } else {
-        document.getElementById('uploadStatusLabel').textContent = `อัปโหลดเสร็จสมบูรณ์ สำเร็จ ${successCount} จาก ${total} ไฟล์`;
-        Swal.fire('อัปโหลดเสร็จสมบูรณ์', `บันทึกไฟล์ภาพเข้าสู่อัลบั้มสำเร็จ ${successCount} ไฟล์`, 'success');
+      if (STATE.activeAlbum && STATE.activeAlbum.AlbumID === albumId) {
+        const resImgs = await callBackend('apiGetAlbumImages', STATE.token, albumId);
+        if (resImgs && resImgs.success) {
+          STATE.activeAlbumImages = resImgs.images || [];
+          renderGalleryImages();
+        }
       }
+
+           if (STATE.cancelUploadRequested) {
+        document.getElementById('uploadStatusLabel').textContent = `ยกเลิกการอัปโหลดแล้ว (สำเร็จก่อนยกเลิก ${successCount} ไฟล์)`;
+        showCustomNoticeAlert('ยกเลิกการอัปโหลดแล้ว', `หยุดการอัปโหลดคิวที่เหลือ (บันทึกสำเร็จไป <strong>${successCount}</strong> ไฟล์)`, false);
+           } else if (successCount > 0) {
+        document.getElementById('uploadStatusLabel').textContent = `อัปโหลดเสร็จสมบูรณ์ สำเร็จ ${successCount} จาก ${total} ไฟล์`;
+        
+        // 🚀 เพิ่มโค้ดปิดหน้าต่าง Modal การอัปโหลดรูปภาพอัตโนมัติ
+        if (typeof uploadModalInstance !== 'undefined' && uploadModalInstance) {
+          uploadModalInstance.hide();
+        }
+        
+        showCustomSuccessAlert(
+          'อัปโหลดไฟล์สำเร็จ!',
+          `บันทึกไฟล์รูปภาพเข้าสู่อัลบั้มสำเร็จจำนวน <strong>${successCount}</strong> ไฟล์เรียบร้อยแล้ว`
+        );
+      }
+
+      else {
+        const firstErr = pendingItems.find(x => x.errorMsg)?.errorMsg || 'ไม่สามารถเชื่อมต่อหลังบ้านได้';
+        document.getElementById('uploadStatusLabel').textContent = `อัปโหลดไม่สำเร็จ (${firstErr})`;
+        showCustomNoticeAlert('อัปโหลดไม่สำเร็จ', `ไม่สามารถบันทึกภาพได้<br><span class="text-danger small">${firstErr}</span>`, true);
+      }
+
+    
     }
 
-    function updateProgressUI(done, total, statusText) {
+        function updateProgressUI(done, total, statusText) {
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
       document.getElementById('uploadStatusLabel').textContent = statusText;
       document.getElementById('uploadStatusLabel').className = 'fw-bold text-dark-green';
       document.getElementById('uploadCounterLabel').textContent = `${done} / ${total} ไฟล์ (${pct}%)`;
       const bar = document.getElementById('uploadOverallProgressBar');
       bar.style.width = `${pct}%`;
-      bar.textContent = `${pct}%`;
+      bar.textContent = ''; // ล้างข้อความเพื่อความหรูหราคมชัดของเส้นเล็กเรืองแสง
     }
 
-    function fileToBase64(file) {
+
+         function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result);
-          resolve(result.split(',')[1]);
+        // 🎬 หากเป็นไฟล์วิดีโอ ให้แปลงเป็น Base64 ตรงๆ และส่งข้อมูลโดยไม่ต้องผ่าน Canvas ย่อภาพ
+        if (file.type.toLowerCase().startsWith('video/')) {
+          reader.onload = (e) => {
+            const base64Data = e.target.result.split(',')[1];
+            resolve(base64Data);
+          };
+          reader.onerror = (err) => reject(err);
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        // 📷 หากเป็นไฟล์รูปภาพ ให้ทำกระบวนการบีบอัดรูปภาพผ่าน Canvas เดิม
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            const max_size = 1600; 
+            if (width > height) {
+              if (width > max_size) {
+                height *= max_size / width;
+                width = max_size;
+              }
+            } else {
+              if (height > max_size) {
+                width *= max_size / height;
+                height = max_size;
+              }
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            resolve(compressedDataUrl.split(',')[1]);
+          };
+          img.onerror = (err) => reject(err);
+          img.src = e.target.result;
         };
-        reader.onerror = err => reject(err);
+        reader.onerror = (err) => reject(err);
         reader.readAsDataURL(file);
       });
     }
+
+
+
 
     /* ==========================================================================
        9. ALBUM GALLERY & LIGHTBOX PREVIEW
@@ -4263,7 +4768,7 @@
       }
     }
 
-    function renderGalleryImages() {
+        function renderGalleryImages() {
       const grid = document.getElementById('galleryImagesGrid');
       const canManage = STATE.user && (STATE.user.Role === 'ADMIN' || STATE.user.Role === 'EDITOR' || STATE.user.Role === 'VIEWER');
 
@@ -4271,7 +4776,7 @@
         grid.innerHTML = `
           <div class="col-12 text-center py-5">
             <i class="fas fa-images fa-3x text-muted mb-2"></i>
-            <p class="text-muted">ยังไม่มีรูปภาพในอัลบั้มนี้</p>
+            <p class="text-muted">ยังไม่มีไฟล์สื่อในอัลบั้มนี้</p>
             ${canManage ? `
               <button class="btn btn-sm btn-gold" onclick="openUploadFromGallery()">
                 <i class="fas fa-cloud-upload-alt me-1"></i> อัปโหลดภาพเข้าอัลบั้มนี้
@@ -4281,24 +4786,63 @@
         return;
       }
 
-      grid.innerHTML = STATE.activeAlbumImages.map((img, idx) => {
+      // 1. แยกกลุ่มสื่อรูปภาพและวิดีโอออกจากกัน โดยยังเก็บเลขอ้างอิงดั้งเดิม (idx) ไว้พรีวิวใน Lightbox
+      const itemsWithIndex = STATE.activeAlbumImages.map((img, idx) => ({ img, idx }));
+      const videos = [];
+      const images = [];
+
+      itemsWithIndex.forEach(item => {
+        const img = item.img;
+        const isVideo = (img.MimeType && img.MimeType.toLowerCase().startsWith('video/')) || 
+                        img.FileName.toLowerCase().endsWith('.mp4') || 
+                        img.FileName.toLowerCase().endsWith('.mov') || 
+                        img.FileName.toLowerCase().endsWith('.avi') || 
+                        img.FileName.toLowerCase().endsWith('.mkv');
+        if (isVideo) {
+          videos.push(item);
+        } else {
+          images.push(item);
+        }
+      });
+
+      // 2. ฟังก์ชันสร้าง HTML การ์ดสำหรับแต่ละรายการ (ใช้ร่วมกันทั้งภาพและวิดีโอ)
+      function renderItemHtml(item) {
+        const img = item.img;
+        const idx = item.idx;
         const checked = STATE.selectedImageIds.has(img.ImageID) ? 'checked' : '';
         const sizeKB = (img.FileSize / 1024).toFixed(0);
+        const isVideo = (img.MimeType && img.MimeType.toLowerCase().startsWith('video/')) || 
+                        img.FileName.toLowerCase().endsWith('.mp4') || 
+                        img.FileName.toLowerCase().endsWith('.mov') || 
+                        img.FileName.toLowerCase().endsWith('.avi') || 
+                        img.FileName.toLowerCase().endsWith('.mkv');
+
+        const mediaHtml = isVideo 
+          ? `<div class="position-relative" style="height:160px;cursor:pointer;" onclick="openLightbox(${idx})">
+               <img src="${img.ThumbnailURL}" loading="lazy" class="w-100 h-100 rounded" style="object-fit:cover;">
+               <!-- ปุ่ม Play สีเขียวมินต์พาสเทลสดใสขอบขาว ดีไซน์สไตล์โรงเรียนดงมันฯ -->
+               <div class="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center shadow" 
+                    style="width:44px; height:44px; background:rgba(36, 91, 67, 0.85); border-radius:50%; color:#fff; border: 2px solid #fff;">
+                 <i class="fas fa-play" style="margin-left: 3px;"></i>
+               </div>
+             </div>`
+          : `<img src="${img.ThumbnailURL}" loading="lazy" class="w-100 rounded" style="height:160px;object-fit:cover;cursor:pointer;" onclick="openLightbox(${idx})">`;
+
         return `
           <div class="col-6 col-md-4 col-lg-3">
-            <div class="border rounded p-2 h-100 bg-body d-flex flex-column justify-content-between">
+            <div class="border rounded p-2 h-100 bg-body d-flex flex-column justify-content-between shadow-sm">
               <div class="position-relative">
                 <input type="checkbox" class="form-check-input position-absolute top-0 start-0 m-2" style="transform:scale(1.2);z-index:2;"
                   ${checked} onchange="toggleSelectImage('${img.ImageID}', this.checked)">
-                <img src="${img.ThumbnailURL}" loading="lazy" class="w-100 rounded" style="height:160px;object-fit:cover;cursor:pointer;"
-                  onclick="openLightbox(${idx})">
+                ${mediaHtml}
               </div>
+
               <div class="mt-2">
                 <div class="small fw-semibold text-truncate" title="${escapeHtml(img.FileName)}">${escapeHtml(img.FileName)}</div>
                 <div class="extra-small text-muted">${sizeKB} KB • โดย ${escapeHtml(img.UploadedBy)}</div>
                 <div class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top">
                   <button class="btn btn-sm btn-outline-success py-0 px-2" onclick="openLightbox(${idx})" title="ดูภาพขนาดใหญ่">
-                    <i class="fas fa-expand"></i> ดูภาพ
+                    <i class="fas fa-expand"></i> ดูไฟล์
                   </button>
                   ${canManage ? `
                     <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="setAsCover('${img.FileID}')" title="ตั้งเป็นภาพปกอัลบั้ม">
@@ -4312,8 +4856,41 @@
               </div>
             </div>
           </div>`;
-      }).join('');
+      }
+
+      let htmlContent = '';
+
+      // 3. 🎬 เรนเดอร์หมวดหมู่วิดีโอกิจกรรม (แสดงเฉพาะเมื่อมีไฟล์วิดีโอ)
+      if (videos.length > 0) {
+        htmlContent += `
+          <div class="col-12 mb-2 mt-1">
+            <div class="d-flex align-items-center gap-2 pb-2 border-bottom" style="border-color: var(--border-color) !important;">
+              <span class="d-flex align-items-center justify-content-center text-white shadow-sm" style="width:34px; height:34px; background:linear-gradient(135deg, #ea580c, #c2410c); border-radius:50%;"><i class="fas fa-video fa-sm"></i></span>
+              <h6 class="mb-0 fw-bold text-dark-green" style="font-size:1.1rem;">🎬 วิดีโอกิจกรรมในอัลบั้ม (${videos.length} รายการ)</h6>
+            </div>
+          </div>`;
+        videos.forEach(item => {
+          htmlContent += renderItemHtml(item);
+        });
+      }
+
+      // 4. 📷 เรนเดอร์หมวดหมู่รูปภาพกิจกรรม (แสดงเฉพาะเมื่อมีไฟล์รูปภาพ)
+      if (images.length > 0) {
+        htmlContent += `
+          <div class="col-12 mb-2 mt-4">
+            <div class="d-flex align-items-center gap-2 pb-2 border-bottom" style="border-color: var(--border-color) !important;">
+              <span class="d-flex align-items-center justify-content-center text-white shadow-sm" style="width:34px; height:34px; background:linear-gradient(135deg, var(--primary-green), var(--dark-green)); border-radius:50%;"><i class="fas fa-image fa-sm"></i></span>
+              <h6 class="mb-0 fw-bold text-dark-green" style="font-size:1.1rem;">📷 รูปภาพกิจกรรมในอัลบั้ม (${images.length} รายการ)</h6>
+            </div>
+          </div>`;
+        images.forEach(item => {
+          htmlContent += renderItemHtml(item);
+        });
+      }
+
+      grid.innerHTML = htmlContent;
     }
+
 
     function toggleSelectImage(imageId, isChecked) {
       if (isChecked) STATE.selectedImageIds.add(imageId);
@@ -4379,11 +4956,15 @@
           const taskId = pushLocalBgTask('DELETE_IMAGE', { imageId });
           const res = await callBackend('apiDeleteImage', STATE.token, imageId);
           removeLocalBgTask(taskId);
-          if (res.success) {
+                        if (res.success) {
             STATE.activeAlbumImages = STATE.activeAlbumImages.filter(x => x.ImageID !== imageId);
+            STATE.selectedImageIds.delete(imageId);
             renderGalleryImages();
             loadInitialBundle(false);
+            showCustomSuccessAlert('ลบรูปภาพสำเร็จ!', 'ลบรูปภาพออกจากอัลบั้มเรียบร้อยแล้ว', 1400);
           }
+
+
         }
       });
     }
@@ -4395,9 +4976,20 @@
       document.getElementById('lightboxOverlay').classList.remove('d-none');
     }
 
-    function closeLightbox() {
+            function closeLightbox() {
       document.getElementById('lightboxOverlay').classList.add('d-none');
+      const vidEl = document.getElementById('lbMainVideo');
+      if (vidEl) {
+        vidEl.pause();
+        // คืนหน่วยความจำชั่วคราว (RAM) ให้กับเบราว์เซอร์ทันทีเมื่อปิดหน้าจอวิดีโอ
+        if (vidEl.src && vidEl.src.startsWith('blob:')) {
+          URL.revokeObjectURL(vidEl.src); // ล้าง Object URL ป้องกันหน่วยความจำรั่วไหล
+        }
+        vidEl.src = '';
+      }
     }
+
+
 
     function navigateLightbox(step) {
       const len = STATE.activeAlbumImages.length;
@@ -4406,14 +4998,51 @@
       updateLightboxContent();
     }
 
-    function updateLightboxContent() {
+      function updateLightboxContent() {
       const img = STATE.activeAlbumImages[STATE.lightboxIndex];
       if (!img) return;
-      document.getElementById('lbMainImage').src = img.PreviewURL;
-      document.getElementById('lbFileName').textContent = `${img.FileName} (ภาพที่ ${STATE.lightboxIndex + 1} จาก ${STATE.activeAlbumImages.length})`;
+      const isVideo = (img.MimeType && img.MimeType.toLowerCase().startsWith('video/')) || 
+                      img.FileName.toLowerCase().endsWith('.mp4') || 
+                      img.FileName.toLowerCase().endsWith('.mov') || 
+                      img.FileName.toLowerCase().endsWith('.avi') || 
+                      img.FileName.toLowerCase().endsWith('.mkv');
+      const imgEl = document.getElementById('lbMainImage');
+      const vidEl = document.getElementById('lbMainVideo');
+      
+            if (isVideo) {
+        imgEl.classList.add('d-none');
+        vidEl.classList.remove('d-none');
+        
+        // 🎬 แปลง Base64 วิดีโอให้เป็น Blob URL เพื่อให้เบราว์เซอร์สามารถสตรีมและกดข้ามเวลาได้ลื่นไหล
+        let videoSrc = img.PreviewURL || img.ThumbnailURL;
+        if (videoSrc.startsWith('data:')) {
+          try {
+            const parts = videoSrc.split(',');
+            const mime = parts[0].match(/:(.*?);/)[1];
+            const base64 = parts[1];
+            const blob = base64ToBlob(base64, mime);
+            const objectUrl = URL.createObjectURL(blob);
+            vidEl.src = objectUrl; // เล่นผ่าน Blob URL ชั่วคราว
+          } catch (e) {
+            console.error("Error creating video blob URL:", e);
+            vidEl.src = videoSrc; // ดึงวิดีโอดั้งเดิมเป็น Fallback
+          }
+        } else {
+          vidEl.src = videoSrc;
+        }
+      } else {
+
+        vidEl.classList.add('d-none');
+        vidEl.src = '';
+        imgEl.classList.remove('d-none');
+        imgEl.src = img.PreviewURL || img.ThumbnailURL;
+      }
+      
+      document.getElementById('lbFileName').textContent = `${img.FileName} (ไฟล์ที่ ${STATE.lightboxIndex + 1} จาก ${STATE.activeAlbumImages.length})`;
       document.getElementById('lbMetaInfo').textContent =
         `อัปโหลดเมื่อ: ${img.UploadedAt} | โดย: ${img.UploadedBy} | คำอธิบาย: ${img.Description || '-'}`;
     }
+
 
     function toggleLightboxFullscreen() {
       const elem = document.getElementById('lightboxOverlay');
@@ -4480,10 +5109,27 @@
       });
     }
 
-    /* ==========================================================================
+      /* ==========================================================================
        11. SCHOOL SETTINGS AND LOGO MANAGEMENT FUNCTIONS
        ========================================================================== */
+    // ฟังก์ชันสำหรับอัปเดตตัวเลขแจ้งเตือนสมาชิกรออนุมัติ (Pending Members Badge)
+    function updatePendingUsersBadge() {
+      const badge = document.getElementById('pendingUsersBadge');
+      if (!badge) return;
+      
+      // กรองหาผู้ใช้งานที่มีสถานะ PENDING ในระบบ
+      const pendingCount = STATE.users.filter(u => u.Status === 'PENDING').length;
+      
+      if (pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.classList.remove('d-none'); // แสดง Badge สีแดง
+      } else {
+        badge.classList.add('d-none'); // ซ่อน Badge หากไม่มีผู้ใช้งานรออนุมัติ
+      }
+    }
+
     function updateSchoolLogoUI() {
+
       const logoB64 = stripQuote(MOCK_DB.settings.SCHOOL_LOGO_BASE64 || '');
       
       const authLogoImg = document.getElementById('authLogoImg');
@@ -4542,35 +5188,43 @@
       settingsModalInstance.show();
     }
 
-    function renderSettingsSemestersList() {
-      const listStr = stripQuote(STATE.settings.SEMESTERS_LIST || MOCK_DB.settings.SEMESTERS_LIST || '2567,2/2569');
-      const items = listStr.split(',').map(x => x.trim()).filter(Boolean);
-      const current = stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || MOCK_DB.settings.CURRENT_ACADEMIC_YEAR || '2/2569');
-
+        function renderSettingsSemestersList() {
       const container = document.getElementById('settingsSemestersListContainer');
       if (!container) return;
 
+      const raw = stripQuote(STATE.settings.SEMESTERS_LIST || MOCK_DB.settings.SEMESTERS_LIST || '2567,2/2569');
+      const items = raw.split(',').map(x => x.trim()).filter(Boolean);
+      const current = stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || MOCK_DB.settings.CURRENT_ACADEMIC_YEAR || '2/2569');
+
       if (items.length === 0) {
-        container.innerHTML = '<div class="text-center py-3 text-muted small">ยังไม่มีรายการภาคเรียน/ปีการศึกษา</div>';
+        container.innerHTML = '<div class="text-muted extra-small p-3 text-center">ยังไม่มีข้อมูลภาคเรียน/ปีการศึกษาในระบบ</div>';
         return;
       }
 
       container.innerHTML = items.map(item => {
         const isCurrent = item === current;
+        let displayLabel = item;
+        if (item.includes('/')) {
+          const p = item.split('/');
+          displayLabel = `ภาคเรียนที่ ${p[0]} / ปีการศึกษา ${p[1]}`;
+        } else {
+          displayLabel = `ปีการศึกษา ${item} (ทั้งปี)`;
+        }
+
         return `
-          <div class="list-group-item d-flex justify-content-between align-items-center bg-body p-3 mb-2 border rounded">
+          <div class="list-group-item d-flex justify-content-between align-items-center bg-body p-2 px-3 mb-2 border rounded shadow-sm">
             <div>
-              <span class="fw-bold">${escapeHtml(item)}</span>
+              <span class="fw-bold small text-dark-green">${escapeHtml(displayLabel)}</span>
               ${isCurrent ? '<span class="badge bg-success-subtle text-success ms-2 border border-success-subtle"><i class="fas fa-check-circle me-1"></i>ปัจจุบัน</span>' : ''}
             </div>
             <div class="d-flex gap-2 align-items-center">
               ${!isCurrent ? `
-                <button class="btn btn-sm btn-outline-secondary py-1 px-3" onclick="setSemesterAsCurrent('${item}')">
-                  ตั้งเป็นปัจจุบัน
+                <button type="button" class="btn btn-sm btn-outline-success py-1 px-2" style="font-size:0.75rem;" onclick="setSemesterAsCurrent('${item}')" title="ตั้งเป็นปีการศึกษาปัจจุบัน">
+                  <i class="fas fa-star me-1"></i>ตั้งเป็นปัจจุบัน
                 </button>
               ` : ''}
-              <button class="btn btn-sm btn-outline-danger py-1 px-2 border-0" onclick="deleteSemesterFromSettings('${item}')">
-                <i class="fas fa-trash"></i>
+              <button type="button" class="btn btn-sm btn-outline-danger py-1 px-2 border-0" onclick="deleteSemesterFromSettings('${item}')" title="ลบรายการนี้">
+                <i class="fas fa-trash-alt"></i>
               </button>
             </div>
           </div>
@@ -4578,7 +5232,8 @@
       }).join('');
     }
 
-    async function handleAddSemesterInline() {
+
+        async function handleAddSemesterInline() {
       const type = document.getElementById('newSemesterType').value;
       const year = document.getElementById('newAcademicYearInput').value.trim();
 
@@ -4600,6 +5255,7 @@
       items.push(newItem);
       const newSemestersList = items.join(',');
 
+      // อัปเดตรายการปีการศึกษาหลัก (ACADEMIC_YEARS) เสมอ เพื่อให้ตัวเลือกปีในหน้าสร้างอัลบั้มอัปเดตตามทันที
       const yearsStr = stripQuote(STATE.settings.ACADEMIC_YEARS || MOCK_DB.settings.ACADEMIC_YEARS || '2568,2569,2570');
       let years = yearsStr.split(',').map(x => x.trim()).filter(Boolean);
       if (!years.includes(year)) {
@@ -4618,19 +5274,20 @@
       populateSelectOptions();
       populateSidebarNav();
 
-      const payload = {
-        semestersList: newSemestersList,
-        academicYears: newAcademicYears,
-        currentAcademicYear: stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || '2/2569')
+            const payload = {
+        SEMESTERS_LIST: newSemestersList,
+        ACADEMIC_YEARS: newAcademicYears,
+        CURRENT_ACADEMIC_YEAR: stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || '2/2569')
       };
       const taskId = pushLocalBgTask('ADD_SEMESTER_SETTING', payload);
+
 
       try {
         await callBackend('apiSaveSystemSettings', STATE.token, payload);
         removeLocalBgTask(taskId);
         Swal.fire({
           icon: 'success',
-          title: 'เพิ่มภาคเรียนเรียบร้อย',
+          title: 'เพิ่มเรียบร้อย',
           text: `เพิ่ม ${newItem} เข้าสู่ระบบแล้ว`,
           timer: 1300,
           showConfirmButton: false
@@ -4640,6 +5297,7 @@
         Swal.fire('ข้อผิดพลาด', err.message, 'error');
       }
     }
+
 
     function handleLogoFileSelect(e) {
       const file = e.target.files[0];
@@ -4670,25 +5328,20 @@
       saveMockDb(MOCK_DB);
       updateSchoolNameUI();
 
-      const payload = {
-        schoolName: newName,
-        logoBase64: logoB64,
-        semestersList: stripQuote(STATE.settings.SEMESTERS_LIST || ''),
-        academicYears: stripQuote(STATE.settings.ACADEMIC_YEARS || ''),
-        currentAcademicYear: stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || '')
+           const payload = {
+        SCHOOL_NAME_TH: newName,
+        SCHOOL_LOGO_BASE64: logoB64,
+        SEMESTERS_LIST: stripQuote(STATE.settings.SEMESTERS_LIST || ''),
+        ACADEMIC_YEARS: stripQuote(STATE.settings.ACADEMIC_YEARS || ''),
+        CURRENT_ACADEMIC_YEAR: stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || '')
       };
+
 
       const taskId = pushLocalBgTask('SAVE_SCHOOL_SETTINGS', payload);
       try {
         await callBackend('apiSaveSystemSettings', STATE.token, payload);
         removeLocalBgTask(taskId);
-        Swal.fire({
-          icon: 'success',
-          title: 'บันทึกข้อมูลสำเร็จ',
-          text: 'บันทึกข้อมูลโรงเรียนและระบบเรียบร้อยแล้ว',
-          timer: 1400,
-          showConfirmButton: false
-        });
+       showCustomSuccessAlert('บันทึกข้อมูลสำเร็จ!', 'บันทึกข้อมูลโรงเรียนและการตั้งค่าระบบเรียบร้อยแล้ว', 1600);
         settingsModalInstance.hide();
         loadInitialBundle(false);
       } catch (err) {
@@ -4697,15 +5350,15 @@
       }
     }
 
-   async function setSemesterAsCurrent(item) {
+      async function setSemesterAsCurrent(item) {
       STATE.settings.CURRENT_ACADEMIC_YEAR = item;
       MOCK_DB.settings.CURRENT_ACADEMIC_YEAR = asText(item);
       saveMockDb(MOCK_DB);
 
       renderSettingsSemestersList();
       populateSelectOptions();
-      populateSidebarNav();
 
+      // ✅ อัปเดตค่าฟิลเตอร์ให้อ้างอิงปีการศึกษาปัจจุบันก่อนวาดเมนู Sidebar ใหม่
       if (item.includes('/')) {
         const parts = item.split('/');
         document.getElementById('filterSemester').value = parts[0].trim();
@@ -4714,9 +5367,12 @@
         document.getElementById('filterYear').value = item.trim();
         document.getElementById('filterSemester').value = '';
       }
+
+      populateSidebarNav(); // 🚀 เรียกใช้งานหลังอัปเดตค่าเสร็จสิ้น เพื่อให้ Sidebar ไฮไลท์และขยายตามปีปัจจุบันทันที
       applyFilters();
 
-      const payload = { currentAcademicYear: item };
+
+            const payload = { CURRENT_ACADEMIC_YEAR: item };
       const taskId = pushLocalBgTask('SET_CURRENT_SEMESTER', payload);
       try {
         await callBackend('apiSaveSystemSettings', STATE.token, payload);
@@ -4727,10 +5383,45 @@
       }
     }
 
-    function deleteSemesterFromSettings(item) {
+           function deleteSemesterFromSettings(item) {
+      // 1. ตรวจสอบความปลอดภัย: ตรวจสอบว่ามีอัลบั้มภาพกิจกรรมผูกอยู่กับปีการศึกษา/ภาคเรียนนี้หรือไม่
+      let isDataReferenced = false;
+      STATE.albums.forEach(alb => {
+        if (stripQuote(alb.Status) !== 'DELETED') {
+          const albYr = String(alb.AcademicYear || '').trim();
+          const albSem = String(alb.Semester || '').trim();
+          
+          if (item.includes('/')) {
+            const parts = item.split('/');
+            const targetSem = parts[0].trim();
+            const targetYr = parts[1].trim();
+            if (albSem === targetSem && albYr === targetYr) {
+              isDataReferenced = true;
+            }
+          } else {
+            if (albYr === String(item).trim()) {
+              isDataReferenced = true;
+            }
+          }
+        }
+      });
+
+      // หากมีข้อมูลอ้างอิงอยู่ จะบล็อกไม่ให้ลบเพื่อป้องกันข้อมูลเสียหาย
+      if (isDataReferenced) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'ไม่สามารถลบรายการนี้ได้',
+          text: `เนื่องจากมีอัลบั้มกิจกรรมในระบบที่กำลังใช้งานปีการศึกษา/ภาคเรียน "${item}" อยู่ กรุณาย้ายหรือลบอัลบั้มกิจกรรมที่เกี่ยวข้องก่อนครับ`,
+          confirmButtonColor: '#245B43',
+          confirmButtonText: 'รับทราบ'
+        });
+        return;
+      }
+
+      // 2. ดำเนินการยืนยันและลบข้อมูล
       Swal.fire({
         title: 'ยืนยันลบข้อมูล?',
-        text: `คุณต้องการลบภาคเรียน/ปีการศึกษา "${item}" หรือไม่?`,
+        text: `คุณต้องการลบภาคเรียน/ปีการศึกษา "${item}" ออกจากระบบหรือไม่?`,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#d33',
@@ -4748,32 +5439,61 @@
             newCur = items[0] || '2569';
           }
 
+          // 3. ทำความสะอาด ACADEMIC_YEARS อัตโนมัติ (หากไม่มีภาคเรียนใดใช้ปี พ.ศ. นั้นแล้ว)
+          let remainingYears = [];
+          items.forEach(it => {
+            let yr = it;
+            if (it.includes('/')) {
+              yr = it.split('/')[1].trim();
+            }
+            if (yr && !remainingYears.includes(yr)) {
+              remainingYears.push(yr);
+            }
+          });
+          remainingYears.sort();
+          const newAcademicYears = remainingYears.join(',');
+
+          // บันทึกลงตัวแปรระบบและ MOCK_DB
           STATE.settings.SEMESTERS_LIST = newSemestersList;
+          STATE.settings.ACADEMIC_YEARS = newAcademicYears;
           STATE.settings.CURRENT_ACADEMIC_YEAR = newCur;
+
           MOCK_DB.settings.SEMESTERS_LIST = asText(newSemestersList);
+          MOCK_DB.settings.ACADEMIC_YEARS = asText(newAcademicYears);
           MOCK_DB.settings.CURRENT_ACADEMIC_YEAR = asText(newCur);
           saveMockDb(MOCK_DB);
 
+          // อัปเดตหน้าจอทันที
           renderSettingsSemestersList();
           populateSelectOptions();
           populateSidebarNav();
           applyFilters();
 
+          // ส่งคำสั่งบันทึกการตั้งค่าไป Google Sheets ผ่าน Background Task
           const payload = {
-            semestersList: newSemestersList,
-            currentAcademicYear: newCur
+            SEMESTERS_LIST: newSemestersList,
+            ACADEMIC_YEARS: newAcademicYears,
+            CURRENT_ACADEMIC_YEAR: newCur
           };
-          const taskId = pushLocalBgTask('DELETE_SEMESTER', payload);
+          const taskId = pushLocalBgTask('DELETE_SEMESTER_ROBUST', payload);
           try {
             await callBackend('apiSaveSystemSettings', STATE.token, payload);
             removeLocalBgTask(taskId);
-            Swal.fire({ icon: 'success', title: 'ลบข้อมูลสำเร็จ', timer: 1200, showConfirmButton: false });
+            Swal.fire({ 
+              icon: 'success', 
+              title: 'ลบข้อมูลสำเร็จ', 
+              timer: 1200, 
+              showConfirmButton: false 
+            });
           } catch (err) {
             removeLocalBgTask(taskId);
+            Swal.fire('ข้อผิดพลาด', err.message, 'error');
           }
         }
       });
     }
+
+
 
     /* ==========================================================================
        12. USER PROFILE POPUP & ACTIONS
@@ -4848,13 +5568,7 @@
       }
 
       editProfileNameModalInstance.hide();
-      Swal.fire({
-        icon: 'success',
-        title: 'บันทึกข้อมูลเรียบร้อย',
-        text: 'แก้ไขข้อมูลผู้ใช้งานสำเร็จแล้ว',
-        timer: 1500,
-        showConfirmButton: false
-      });
+      showCustomSuccessAlert('บันทึกข้อมูลสำเร็จ!', 'แก้ไขข้อมูลโปรไฟล์ผู้ใช้งานเรียบร้อยแล้ว', 1600);
 
       loadInitialBundle(false);
     }
@@ -4901,13 +5615,8 @@
       saveMockDb(MOCK_DB);
 
       editProfilePasswordModalInstance.hide();
-      Swal.fire({
-        icon: 'success',
-        title: 'เปลี่ยนรหัสผ่านเรียบร้อย',
-        text: 'รหัสผ่านใหม่พร้อมใช้งานในการเข้าสู่ระบบครั้งถัดไปแล้ว',
-        timer: 1500,
-        showConfirmButton: false
-      });
+      showCustomSuccessAlert('เปลี่ยนรหัสผ่านสำเร็จ!', 'รหัสผ่านใหม่พร้อมใช้งานในการเข้าสู่ระบบครั้งถัดไปแล้ว', 1700);
+
 
       loadInitialBundle(false);
     }
@@ -4915,11 +5624,57 @@
     /* ==========================================================================
        13. ADMIN PANEL (RBAC & SYSTEM SETTINGS)
        ========================================================================== */
-    function openAdminModal() {
+      function openAdminModal() {
       const tbody = document.getElementById('adminUsersTableBody');
       if (!tbody) return;
 
-      tbody.innerHTML = STATE.users.map(u => {
+      // กรองแยกแยะสมาชิก: รออนุมัติ (PENDING) VS ได้รับอนุมัติแล้ว (ACTIVE/อื่นๆ)
+      const pendingUsers = STATE.users.filter(u => u.Status === 'PENDING');
+      const activeUsers = STATE.users.filter(u => u.Status !== 'PENDING');
+
+      const pendingContainer = document.getElementById('pendingUsersContainer');
+      if (pendingContainer) {
+        if (pendingUsers.length > 0) {
+          pendingContainer.innerHTML = `
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr class="table-light">
+                    <th>ชื่อ-สกุล</th>
+                    <th>ชื่อผู้ใช้ (USERNAME)</th>
+                    <th class="text-end">การอนุมัติ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${pendingUsers.map(u => `
+                    <tr>
+                      <td class="fw-semibold small text-warning">${escapeHtml(u.FullName || 'ไม่ระบุชื่อ')}</td>
+                      <td class="font-monospace small text-muted">${escapeHtml(u.Username)}</td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-success py-1 px-3 me-2" onclick="approveUser('${u.UserID}')">
+                          <i class="fas fa-user-check me-1"></i> อนุมัติ
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger py-1 px-2 border-0" onclick="deleteUserPrompt('${u.UserID}')" title="ปฏิเสธ/ลบ">
+                          <i class="fas fa-trash-alt"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          pendingContainer.innerHTML = `
+            <div class="text-center py-4 text-muted">
+              <i class="fas fa-check-circle text-success fa-2x mb-2"></i>
+              <div class="small fw-semibold">ไม่มีสมาชิกรอตรวจสอบ</div>
+            </div>
+          `;
+        }
+      }
+
+      tbody.innerHTML = activeUsers.map(u => {
         const isSelf = STATE.user && STATE.user.UserID === u.UserID;
         
         let roleBadge = '';
@@ -4957,38 +5712,20 @@
       adminModalInstance.show();
     }
 
-    async function editUserRolePrompt(userId) {
+    async function approveUser(userId) {
       const u = STATE.users.find(x => x.UserID === userId);
       if (!u) return;
-      
-      Swal.fire({
-        title: `แก้ไขสิทธิ์ของ "${u.FullName}"`,
-        input: 'select',
-        inputOptions: {
-          'ADMIN': 'แอดมิน (ADMIN)',
-          'EDITOR': 'ผู้บริหาร (EDITOR)',
-          'VIEWER': 'บุคลากร (VIEWER)'
-        },
-        inputValue: u.Role,
-        showCancelButton: true,
-        confirmButtonColor: '#3D8B68',
-        confirmButtonText: 'บันทึก',
-        cancelButtonText: 'ยกเลิก'
-      }).then(async res => {
-        if (res.isConfirmed) {
-          const newRole = res.value;
-          const taskId = pushLocalBgTask('UPDATE_USER', { userId, role: newRole });
-          const response = await callBackend('apiUpdateUserRoleStatus', STATE.token, { userId, role: newRole, status: u.Status });
-          removeLocalBgTask(taskId);
-          if (response.success) {
-            Swal.fire({ icon: 'success', title: 'อัปเดตสิทธิ์สำเร็จ', timer: 1200, showConfirmButton: false });
-            loadInitialBundle(false).then(() => openAdminModal());
-          } else {
-            Swal.fire('ผิดพลาด', response.message, 'error');
-          }
-        }
-      });
+      const taskId = pushLocalBgTask('APPROVE_USER', { userId });
+      const response = await callBackend('apiUpdateUserRoleStatus', STATE.token, { userId, role: u.Role, status: 'ACTIVE' });
+      removeLocalBgTask(taskId);
+      if (response.success) {
+        Swal.fire({ icon: 'success', title: 'อนุมัติสมาชิกสำเร็จ', text: `${u.FullName} สามารถเข้าใช้งานระบบได้แล้ว`, timer: 1500, showConfirmButton: false });
+        loadInitialBundle(false).then(() => openAdminModal());
+      } else {
+        Swal.fire('ผิดพลาด', response.message, 'error');
+      }
     }
+
 
     function deleteUserPrompt(userId) {
       const u = STATE.users.find(x => x.UserID === userId);
