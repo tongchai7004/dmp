@@ -1,4 +1,4 @@
-<!-- 1ระบบคลังภาพดิจิทัล โรงเรียนดงมันพิทยาคม (Dongmunpittayakhom Digital Photo Archive System) -->
+<!-- ระบบคลังภาพดิจิทัล โรงเรียนดงมันพิทยาคม (Dongmunpittayakhom Digital Photo Archive System) -->
 <!-- ระบบคลังภาพดิจิทัล โรงเรียนดงมันพิทยาคม (Dongmunpittayakhom Digital Photo Archive System) -->
 <!DOCTYPE html>
 <html lang="th" data-theme="light">
@@ -14,6 +14,22 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
+        /* จัดการสกรอลล์ย่อยเฉพาะรายการภาคเรียน/ปีการศึกษา เพื่อไม่ให้ทับเมนูโปรไฟล์ด้านล่าง */
+    #sidebarNavYears {
+      max-height: calc(100vh - 380px); /* บังคับความสูงสูงสุดไม่เกินพื้นที่ที่เหลือ */
+      overflow-y: auto; /* ให้แสดงสกรอลล์บาร์เฉพาะตอนที่ภาคเรียนมีจำนวนเยอะจนล้น */
+      padding-right: 4px;
+    }
+
+    /* ปรับแต่งความสวยงามของสกรอลล์บาร์จิ๋วเฉพาะในแถบเมนูย่อย */
+    #sidebarNavYears::-webkit-scrollbar {
+      width: 4px;
+    }
+    #sidebarNavYears::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
         /* 📱 สไตล์พื้นหลังหน้าจอเข้าสู่ระบบแบบโปสเตอร์ สวนหย่อมโรงเรียนดงมันพิทยาคม สำหรับการใช้งานบนโทรศัพท์มือถือเท่านั้น */
     @media (max-width: 991.98px) {
       .auth-wrapper {
@@ -1174,31 +1190,38 @@
       color: var(--primary-green) !important;
     }
 
-    @media (min-width: 992px) {
+       @media (min-width: 992px) {
       .app-wrapper-layout {
         flex-direction: row;
+        height: 100vh; /* ล็อคความสูงของกรอบระบบให้เต็มหน้าจอพอดี */
+        overflow: hidden; /* ป้องกันหน้าจอหลักเลื่อนทั้งหมด */
       }
-      .sidebar-menu {
+            .sidebar-menu {
         width: 280px;
         background: var(--card-bg);
         border-right: 2px solid var(--border-color);
-        min-height: 100vh;
+        height: 100vh; /* ล็อคความสูงของเมนูซ้ายมือ */
         position: sticky;
         top: 0;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 24px 16px;
+        padding: 20px 16px 12px 16px; /* ปรับลดขอบบนเป็น 20px และขอบล่างเหลือ 12px */
         flex-shrink: 0;
+        overflow-y: hidden; /* ล็อคไม่ให้เลื่อนขยับสั่นคลอน */
       }
+
       .main-content-layout {
         flex-grow: 1;
         background-color: var(--bg-main);
+        height: 100vh; /* กำหนดให้ฝั่งขวาเท่ากับจอพอดี */
+        overflow-y: auto; /* อนุญาตให้เลื่อนขึ้นลงได้เฉพาะพื้นที่ขวา (คลังภาพอัลบั้ม) เท่านั้น */
       }
       .app-header-responsive {
         display: none !important;
       }
     }
+
 
     @media (max-width: 991.98px) {
       .sidebar-menu {
@@ -1941,8 +1964,9 @@
           </div>
         </div>
 
-        <!-- ท้าย Sidebar แสดงข้อมูลผู้ใช้ที่ล็อกอิน -->
-        <div class="pt-3 border-top mt-4 position-relative">
+                <!-- ท้าย Sidebar แสดงข้อมูลผู้ใช้ที่ล็อกอิน -->
+        <div class="pt-3 border-top mt-2 position-relative"> <!-- แก้ไขตรง mt-4 ให้กลายเป็น mt-2 -->
+
           
           <!-- เมนูย่อยผู้ใช้งาน (Floating User Menu Popup) -->
           <div id="userMenuPopover" class="card p-3 shadow-md position-absolute d-none" style="bottom: 80px; left: 10px; right: 10px; z-index: 1000; border-radius: 12px; background: var(--card-bg); border: 1px solid var(--border-color);">
@@ -1964,8 +1988,8 @@
             </div>
           </div>
 
-          <!-- วิดเจ็ตข้อมูลผู้ใช้ (User Profile Widget clickable) -->
-          <div class="p-2 rounded bg-soft-green border d-flex align-items-center gap-2" style="cursor: pointer;" onclick="toggleUserMenuPopover(event)">
+                            <!-- วิดเจ็ตข้อมูลผู้ใช้ (User Profile Widget clickable) -->
+          <div class="py-2 px-1 d-flex align-items-center gap-2" style="cursor: pointer;" onclick="toggleUserMenuPopover(event)">
             <div style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #e0e0e0; flex-shrink: 0;" class="d-flex align-items-center justify-content-center">
               <img id="sidebarAvatarImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' fill='%233D8B68'/><text x='20' y='25' font-size='16' text-anchor='middle' fill='white'>👤</text></svg>" alt="User Profile" class="w-100 h-100" style="object-fit: cover;">
             </div>
@@ -1974,6 +1998,7 @@
               <span id="sidebarUserRole" class="badge bg-danger-subtle text-danger border border-danger-subtle extra-small" style="font-size: 0.65rem;">แอดมิน</span>
             </div>
           </div>
+
 
           <div class="text-muted extra-small text-center mt-2">
             <span class="live-dot me-1"></span> Auto Mini-Refresh Active
@@ -2109,12 +2134,12 @@
               </div>
             </div>
 
-            <div id="albUploadProgressWrap" class="p-3 rounded border bg-soft-green mb-3 d-none">
+                        <div id="albUploadProgressWrap" class="mb-3 d-none"> <!-- ลบกรอบ พื้นหลัง และ Padding ออกแล้ว -->
               <div class="d-flex justify-content-between align-items-center mb-1">
-                <span id="albUploadStatusText" class="small fw-bold text-dark-green">กำลังอัปโหลดไฟล์ภาพ...</span>
+                <span id="albUploadStatusText" class="small fw-bold text-success">กำลังอัปโหลดไฟล์ภาพ...</span> <!-- ปรับสีตัวอักษรให้อ่านง่ายบนพื้นหลังปกติ -->
                 <span id="albUploadCounter" class="badge bg-success">0 / 0</span>
               </div>
-                            <div class="progress glowing-progress mb-2">
+              <div class="progress glowing-progress mb-2">
                 <div id="albUploadProgressBar" class="progress-bar glowing-progress-bar" style="width: 0%;"></div>
               </div>
 
@@ -2124,6 +2149,7 @@
                 </button>
               </div>
             </div>
+
 
             <div id="albImagesPreviewContainer" class="row g-2 mb-2 d-none" style="max-height: 220px; overflow-y: auto;"></div>
           </div>
