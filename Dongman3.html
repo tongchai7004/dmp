@@ -1,4 +1,4 @@
-<!-- ระบบคลังภาพดิจิทัล โรงเรียนดงมันพิทยาคม (Dongmunpittayakhom Digital Photo Archive System) -->
+<!-- 1ระบบคลังภาพดิจิทัล โรงเรียนดงมันพิทยาคม (Dongmunpittayakhom Digital Photo Archive System) -->
 <!-- ระบบคลังภาพดิจิทัล โรงเรียนดงมันพิทยาคม (Dongmunpittayakhom Digital Photo Archive System) -->
 <!DOCTYPE html>
 <html lang="th" data-theme="light">
@@ -3067,7 +3067,7 @@
     });
 
 
-    const STATE = {
+       const STATE = {
       token: '',
       user: null,
       settings: {},
@@ -3075,7 +3075,7 @@
       filteredAlbums: [],
       users: [],
       currentPage: 1,
-      itemsPerPage: 8,
+      itemsPerPage: 999, // แก้ไขตรงนี้จาก 8 เป็น 999 เพื่อให้อัลบั้มแสดงครบในหน้าเดียว
       dataVersion: '0',
       uploadQueue: [],
       isUploading: false,
@@ -3085,6 +3085,7 @@
       selectedImageIds: new Set(),
       lightboxIndex: 0
     };
+
 
     let albumModalInstance, uploadModalInstance, galleryModalInstance, adminModalInstance, settingsModalInstance, editProfileNameModalInstance, editProfilePasswordModalInstance;
     let miniRefreshTimer = null;
@@ -3359,7 +3360,8 @@
               ImageCount: albImgs.length
             };
           })
-          .sort((a, b) => (b.EventDate || '').localeCompare(a.EventDate || ''));
+                    .sort((a, b) => (b.AlbumID || '').localeCompare(a.AlbumID || ''));
+
 
         let totalBytes = 0;
         MOCK_DB.images.forEach(i => {
@@ -3832,9 +3834,11 @@
         updateBgBanner();
         if (!res.success) return;
 
-        STATE.settings = res.settings || {};
-        STATE.albums = res.albums || [];
+                STATE.settings = res.settings || {};
+        // แก้ไขให้จัดเรียงอัลบั้มโดยเอา AlbumID ล่าสุด (อัปโหลดหลังสุด) ขึ้นไว้ด้านบนสุด
+        STATE.albums = (res.albums || []).sort((a, b) => (b.AlbumID || '').localeCompare(a.AlbumID || ''));
         STATE.users = res.users || [];
+
         STATE.dataVersion = res.dataVersion || '1';
 
         updateSchoolLogoUI();
@@ -4105,13 +4109,14 @@
       const pageItems = STATE.filteredAlbums.slice(startIdx, startIdx + STATE.itemsPerPage);
       const canManage = STATE.user && (STATE.user.Role === 'ADMIN' || STATE.user.Role === 'EDITOR' || STATE.user.Role === 'VIEWER');
 
-               container.innerHTML = pageItems.map(alb => {
+                              container.innerHTML = pageItems.map(alb => {
         const fallbackSvg = makeSampleSvgPhoto(alb.AlbumName, `ปีการศึกษา ${alb.AcademicYear}`, '#245B43', '#3D8B68');
         const coverSrc = alb.CoverThumbnailURL || fallbackSvg;
         return `
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-6 col-sm-6 col-lg-3">
             <div class="album-card">
               <div class="album-cover-wrap" onclick="openAlbumGallery('${alb.AlbumID}')">
+
                 <img src="${coverSrc}" loading="lazy" alt="${escapeHtml(alb.AlbumName)}" onerror="this.onerror=null;this.src='${fallbackSvg}';">
                 <!-- 🟢 ลบส่วนป้ายแสดงประเภทออกแล้ว เพื่อความสวยงามสะอาดตาตามแบบ -->
                 <span class="album-count-badge"><i class="fas fa-camera me-1"></i> ${alb.ImageCount} ภาพ</span>
