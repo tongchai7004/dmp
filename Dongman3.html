@@ -2006,18 +2006,22 @@
         </div>
       </aside>
 
-      <!-- ส่วนหัว Header สำรองสำหรับเปิดใน Mobile เท่านั้น -->
+                  <!-- ส่วนหัว Header สำรองสำหรับเปิดใน Mobile เท่านั้น -->
       <header class="app-header-responsive app-header sticky-top">
         <div class="container-fluid px-3 py-2 d-flex align-items-center justify-content-between">
           <div class="d-flex align-items-center gap-2">
-            <div class="header-logo" style="width:38px; height:38px; font-size:1.1rem;">
-              <i class="fas fa-images"></i>
+            <!-- 🟢 เพิ่ม ID และสลับแสดงรูปโลโก้โรงเรียนแทนไอคอนเริ่มต้น -->
+            <div class="header-logo" id="mobileLogoWrap" style="width:38px; height:38px; font-size:1.1rem; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-images" id="mobileLogoDefaultIcon"></i>
+              <img id="mobileLogoImg" class="d-none w-100 h-100" style="object-fit:cover;" alt="Logo">
             </div>
             <div>
               <h6 class="mb-0 fw-bold header-title">คลังภาพดงมันพิทยาคม</h6>
               <span class="header-subtitle extra-small">DONGMUNPITTAYAKHOM SCHOOL</span>
             </div>
           </div>
+
+
           
           <div class="d-flex align-items-center gap-1">
             <button class="btn btn-sm btn-outline-theme" onclick="toggleTheme()"><i class="fas fa-moon" id="headerThemeIconMobile"></i></button>
@@ -2567,6 +2571,24 @@
         };
       });
     }
+    // 🎥 ฟังก์ชันช่วยเหลือสำหรับระบบอัปโหลดบนมือถือเพื่อตรวจสอบประเภทไฟล์อย่างแม่นยำ (ตรวจเช็คทั้ง MIME Type และ นามสกุลไฟล์)
+function checkIsVideo(file) {
+  if (!file) return false;
+  const type = (file.type || "").toLowerCase();
+  const name = (file.name || "").toLowerCase();
+  return type.startsWith("video/") || name.endsWith(".mp4") || name.endsWith(".mov") || name.endsWith(".avi") || name.endsWith(".mkv");
+}
+
+function checkIsAllowed(file) {
+  if (!file) return false;
+  const type = (file.type || "").toLowerCase();
+  const name = (file.name || "").toLowerCase();
+  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'video/x-msvideo', 'video/x-matroska'];
+  const allowedExts = ['jpg', 'jpeg', 'png', 'webp', 'mp4', 'mov', 'avi', 'mkv'];
+  const ext = name.split('.').pop();
+  return allowedTypes.includes(type) || allowedExts.includes(ext);
+}
+
         /**
      * ฟังก์ชันเปลี่ยนภาคเรียนเมื่อผู้ใช้โทรศัพท์มือถือทำการเลือกจาก Dropdown
      */
@@ -3807,11 +3829,19 @@
       });
     }
 
-    function showAuthView() {
+       function showAuthView() {
       document.getElementById('authSection').classList.remove('d-none');
       document.getElementById('appSection').classList.add('d-none');
+      
+      // 🟢 สั่งสั่งซ่อนปุ่มเครื่องหมายบวกทันทีเมื่อเข้าสู่หน้า Login
+      const mobileFab = document.getElementById('mobileFabBtn');
+      if (mobileFab) {
+        mobileFab.classList.add('d-none');
+      }
+      
       updateRealTimeSkyAtmosphere();
     }
+
 
     function getRoleThaiName(role) {
       if (role === 'ADMIN') return 'แอดมิน';
@@ -4515,7 +4545,7 @@
       const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'video/x-msvideo', 'video/x-matroska'];
 
       for (const file of files) {
-        if (!allowed.includes(file.type.toLowerCase())) {
+        if (!checkIsAllowed(file)) {
           Swal.fire('ไฟล์ไม่รองรับ', `ไฟล์ ${file.name} ไม่ใช่ภาพหรือวิดีโอที่กำหนด`, 'warning');
           continue;
         }
@@ -4524,7 +4554,7 @@
         if (!exists) {
           let previewUrl = URL.createObjectURL(file);
           let thumbnailData = null;
-          if (file.type.toLowerCase().startsWith('video/')) {
+          if (checkIsVideo(file)){
             // เรียกประมวลผลดึงเฟรมภาพวิดีโอขึ้นมาแสดง
             thumbnailData = await getVideoThumbnail(file);
             if (thumbnailData) previewUrl = thumbnailData; // แทนค่า ObjectURL ด้วยภาพนิ่งพรีวิวทันที
@@ -5167,6 +5197,9 @@
       const authLogoIcon = document.getElementById('authLogoDefaultIcon');
       const sidebarLogoImg = document.getElementById('sidebarLogoImg');
       const sidebarLogoIcon = document.getElementById('sidebarLogoDefaultIcon');
+      // 🟢 เพิ่มตัวแปรสำหรับโลโก้บนจอมือถือ
+      const mobileLogoImg = document.getElementById('mobileLogoImg');
+      const mobileLogoIcon = document.getElementById('mobileLogoDefaultIcon');
       const settingsLogoPreview = document.getElementById('settingsLogoPreview');
 
       if (logoB64) {
@@ -5182,6 +5215,13 @@
         }
         if (sidebarLogoIcon) sidebarLogoIcon.classList.add('d-none');
 
+        // 🟢 นำโลโก้โรงเรียนจริงไปแสดงบนหน้าจอมือถือ
+        if (mobileLogoImg) {
+          mobileLogoImg.src = logoB64;
+          mobileLogoImg.classList.remove('d-none');
+        }
+        if (mobileLogoIcon) mobileLogoIcon.classList.add('d-none');
+
         if (settingsLogoPreview) {
           settingsLogoPreview.src = logoB64;
         }
@@ -5190,8 +5230,12 @@
         if (authLogoIcon) authLogoIcon.classList.remove('d-none');
         if (sidebarLogoImg) sidebarLogoImg.classList.add('d-none');
         if (sidebarLogoIcon) sidebarLogoIcon.classList.remove('d-none');
+        // 🟢 แสดงไอคอนมาตรฐานเมื่อยังไม่มีการตั้งค่ารูปภาพโรงเรียน
+        if (mobileLogoImg) mobileLogoImg.classList.add('d-none');
+        if (mobileLogoIcon) mobileLogoIcon.classList.remove('d-none');
       }
     }
+
 
     function updateSchoolNameUI() {
       const schoolName = stripQuote(STATE.settings.SCHOOL_NAME_TH || MOCK_DB.settings.SCHOOL_NAME_TH || 'โรงเรียนดงมันพิทยาคม');
