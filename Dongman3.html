@@ -5198,7 +5198,9 @@ function checkIsAllowed(file) {
 
     function updateSchoolLogoUI() {
 
-      const logoB64 = stripQuote(MOCK_DB.settings.SCHOOL_LOGO_BASE64 || '');
+      // 🟢 แก้ไขให้ดึงข้อมูลจาก STATE.settings (Google Sheets) เป็นหลักก่อน หากไม่มีจึงดึงจาก MOCK_DB
+const logoB64 = stripQuote(STATE.settings.SCHOOL_LOGO_BASE64 || MOCK_DB.settings.SCHOOL_LOGO_BASE64 || '');
+
       
       const authLogoImg = document.getElementById('authLogoImg');
       const authLogoIcon = document.getElementById('authLogoDefaultIcon');
