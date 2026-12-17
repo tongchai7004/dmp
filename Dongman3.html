@@ -1946,10 +1946,15 @@
               <span class="mt-2 small fw-bold text-success">สร้างอัลบั้มใหม่</span>
             </div>
 
-                        <button id="btnOpenAdminPanelSidebar" class="btn btn-outline-theme w-100 text-start py-2 d-none d-flex justify-content-between align-items-center" onclick="openAdminModal()">
+                                    <button id="btnOpenAdminPanelSidebar" class="btn btn-outline-theme w-100 text-start py-2 d-none d-flex justify-content-between align-items-center" onclick="openAdminModal()">
               <span><i class="fas fa-user-shield me-2"></i> จัดการสมาชิก</span>
-              <span id="pendingUsersBadge" class="badge bg-danger rounded-pill d-none animate-pulse" style="font-size: 0.75rem; padding: 0.35em 0.65em;">0</span>
+              <!-- 🟢 เพิ่มปุ่มแจ้งเตือนรูปกระดิ่งในวงกลมสีเทาพร้อมตัวเลขสมาชิกรออนุมัติแบบมีออร่าเรืองแสง -->
+              <div class="position-relative d-flex align-items-center justify-content-center rounded-circle" style="width: 32px; height: 32px; background-color: #e2e8f0; border: 1px solid var(--border-color);">
+                <i class="fas fa-bell text-dark" style="font-size: 1.05rem;"></i>
+                <span id="pendingUsersBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none animate-pulse" style="font-size: 0.68rem; padding: 0.3em 0.55em; box-shadow: 0 0 10px rgba(220, 38, 38, 0.85);">0</span>
+              </div>
             </button>
+
 
             <button id="btnOpenSettingsSidebar" class="btn btn-outline-theme w-100 text-start py-2 d-none" onclick="openSettingsModal()">
               <i class="fas fa-cog me-2"></i> ตั้งค่าระบบและข้อมูลโรงเรียน
@@ -3897,10 +3902,12 @@ function checkIsAllowed(file) {
 
         STATE.dataVersion = res.dataVersion || '1';
 
-        updateSchoolLogoUI();
+              updateSchoolLogoUI();
         updateSchoolNameUI();
+        updatePendingUsersBadge(); // 🟢 เรียกใช้ฟังก์ชันแสดงป้ายแจ้งเตือนจำนวนสมาชิกรออนุมัติทันทีเมื่อซิงก์ชีตสำเร็จ
 
         renderDashboardStats(res.stats);
+
         populateSelectOptions();
 
                 const curSetting = stripQuote(STATE.settings.CURRENT_ACADEMIC_YEAR || '');
@@ -5816,16 +5823,31 @@ function checkIsAllowed(file) {
         cancelButtonText: 'ยกเลิก'
       }).then(async res => {
         if (res.isConfirmed) {
+          // 1. บันทึกคิวงานลง LocalStorage และอัปเดตหน้าจอทันที (Background Task)
           const taskId = pushLocalBgTask('DELETE_USER', { userId });
           MOCK_DB.users = MOCK_DB.users.filter(x => stripQuote(x.UserID) !== userId);
           saveMockDb(MOCK_DB);
-          removeLocalBgTask(taskId);
           
-          Swal.fire({ icon: 'success', title: 'ลบข้อมูลสำเร็จ', timer: 1200, showConfirmButton: false });
+          // 2. ส่งคำสั่งไปลบข้อมูลจริงใน Google Sheets
+          try {
+            const response = await callBackend('apiDeleteUser', STATE.token, { userId });
+            removeLocalBgTask(taskId);
+            if (response && response.success) {
+              Swal.fire({ icon: 'success', title: 'ลบสมาชิกสำเร็จ', text: response.message, timer: 1500, showConfirmButton: false });
+            } else {
+              Swal.fire('ลบไม่สำเร็จ', (response && response.message) || 'เกิดข้อผิดพลาด', 'error');
+            }
+          } catch (err) {
+            removeLocalBgTask(taskId);
+            Swal.fire('ข้อผิดพลาด', err.message, 'error');
+          }
+          
+          // 3. ดึงข้อมูลล่าสุดจากหลังบ้านมาแสดงผลและทำมินิรีเฟรชตารางสมาชิก
           loadInitialBundle(false).then(() => openAdminModal());
         }
       });
     }
+
 
     function escapeHtml(str) {
       return String(str || '')
