@@ -583,7 +583,128 @@ let statsMode = "monthly";
 let teacherIdToDelete = null;
 let barChartInstance = null;
 let pieChartInstance = null;
+// ============================================================================
+// ระบบซิงก์ข้อมูลกับ Google Sheets อัตโนมัติ (วางเหนือ saveAllState)
+// ============================================================================
+let isSyncing = false;
+let pendingSync = false;
 
+function setSyncStatus(state, text) {
+  const badge = document.getElementById("syncStatusBadge");
+  if (!badge) return;
+
+  badge.classList.remove("hidden", "bg-amber-50", "text-amber-700", "border-amber-200", "bg-emerald-50", "text-emerald-700", "border-emerald-200", "bg-rose-50", "text-rose-700", "border-rose-200");
+  badge.classList.add("inline-flex");
+
+  if (state === "saving") {
+    badge.classList.add("bg-amber-50", "text-amber-700", "border-amber-200");
+    badge.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${text || "กำลังบันทึก..."}`;
+  } else if (state === "saved") {
+    badge.classList.add("bg-emerald-50", "text-emerald-700", "border-emerald-200");
+    badge.innerHTML = `<i class="fa-solid fa-cloud-check"></i> ${text || "บันทึกในระบบแล้ว"}`;
+    setTimeout(() => { badge.classList.add("hidden"); }, 3000);
+  } else if (state === "error") {
+    badge.classList.add("bg-rose-50", "text-rose-700", "border-rose-200");
+    badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${text || "ซิงก์ไม่สำเร็จ"}`;
+  }
+}
+
+async function syncAllDataToServer() {
+  if (!settings.appsScriptUrl) return;
+  if (isSyncing) {
+    pendingSync = true;
+    return;
+  }
+
+  isSyncing = true;
+  setSyncStatus("saving", "กำลังบันทึกลงฐานข้อมูล...");
+
+  try {
+    const payload = {
+      action: "saveAllData",
+      settings: [settings],
+      teachers: teachers,
+      leaves: leaves,
+      periods: PERIODS,
+      leaveTypes: leaveTypes.map(name => ({ name }))
+    };
+
+    const res = await fetch(settings.appsScriptUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+
+    const json = await res.json();
+    if (json.status === "success") {
+      setSyncStatus("saved", "บันทึกถาวรแล้ว");
+    } else {
+      console.error("Sync failed:", json.message);
+      setSyncStatus("error", "บันทึกไม่เข้า");
+    }
+  } catch (err) {
+    console.error("Sync error:", err);
+    setSyncStatus("error", "เชื่อมต่อฐานข้อมูลไม่ได้");
+  } finally {
+    isSyncing = false;
+    if (pendingSync) {
+      pendingSync = false;
+      syncAllDataToServer();
+    }
+  }
+}
+
+async function loadAllDataFromServer() {
+  if (!settings.appsScriptUrl) return;
+  setSyncStatus("saving", "กำลังโหลดข้อมูลล่าสุด...");
+
+  try {
+    const res = await fetch(`${settings.appsScriptUrl}?action=getAllData`);
+    const json = await res.json();
+
+    if (json.status === "success" && json.data) {
+      const d = json.data;
+
+      if (Array.isArray(d.settings) && d.settings.length > 0) {
+        const currentUrl = settings.appsScriptUrl;
+        settings = { ...settings, ...d.settings[0] };
+        if (!settings.appsScriptUrl) settings.appsScriptUrl = currentUrl;
+        localStorage.setItem("dm_v15_settings", JSON.stringify(settings));
+      }
+      if (Array.isArray(d.teachers) && d.teachers.length > 0) {
+        teachers = d.teachers;
+        localStorage.setItem("dm_v15_teachers", JSON.stringify(teachers));
+      }
+      if (Array.isArray(d.leaves)) {
+        leaves = d.leaves;
+        localStorage.setItem("dm_v15_leaves", JSON.stringify(leaves));
+      }
+      if (Array.isArray(d.periods) && d.periods.length > 0) {
+        PERIODS = d.periods;
+        localStorage.setItem("dm_v15_periods", JSON.stringify(PERIODS));
+      }
+      if (Array.isArray(d.leaveTypes) && d.leaveTypes.length > 0) {
+        leaveTypes = d.leaveTypes.map(item => item.name).filter(Boolean);
+        localStorage.setItem("dm_v15_leavetypes", JSON.stringify(leaveTypes));
+      }
+
+      applySchoolBranding();
+      const activeMenu = document.querySelector(".nav-active");
+      const currentPageId = activeMenu ? activeMenu.id.replace("menu-", "") : "periods";
+      refreshCurrentView(currentPageId);
+      setSyncStatus("saved", "อัปเดตข้อมูลล่าสุดแล้ว");
+    } else {
+      setSyncStatus("error", "โหลดข้อมูลไม่สำเร็จ");
+    }
+  } catch (err) {
+    console.error("Load error:", err);
+    setSyncStatus("error", "ออฟไลน์ (ใช้ข้อมูลในเครื่อง)");
+  }
+}
+
+function manualRefreshFromServer() {
+  loadAllDataFromServer();
+}
 function saveAllState() {
   try {
     localStorage.setItem("dm_v15_settings", JSON.stringify(settings));
