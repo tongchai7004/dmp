@@ -1458,12 +1458,12 @@ function buildPdfHeaderHTML(docTitle) {
 
 function buildPdfSignaturesHTML() {
   return `
-    <div class="grid grid-cols-2 gap-y-10 gap-x-8 mt-10 text-center text-xs">
+    <div class="grid grid-cols-2 gap-y-12 gap-x-8 mt-12 text-center text-xs">
       ${settings.signatures.map(s => `
         <div class="flex flex-col items-center space-y-1">
-          <!-- พื้นที่สำหรับแสดงรูปลายเซ็น (ซ้อนเหนือเส้นประเล็กน้อยให้ดูสมจริง) -->
-          <div class="h-12 w-full flex items-end justify-center mb-[-10px] z-10">
-            ${s.image ? `<img src="${s.image}" alt="signature" class="max-h-12 max-w-[160px] object-contain">` : ''}
+          <!-- กล่องแสดงรูปลายเซ็น: ปรับความสูงและดึงลงมาคร่อมเส้นประ -->
+          <div class="h-20 w-full flex items-end justify-center mb-[-22px] z-10 pointer-events-none">
+            ${s.image ? `<img src="${s.image}" alt="signature" class="max-h-20 max-w-[220px] object-contain">` : ''}
           </div>
           <p class="relative z-0">ลงชื่อ...........................................................</p>
           <p>(${s.name})</p>
