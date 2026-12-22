@@ -694,7 +694,8 @@ async function loadAllDataFromServer() {
       refreshCurrentView(currentPageId);
       setSyncStatus("saved", "อัปเดตข้อมูลล่าสุดแล้ว");
     } else {
-      setSyncStatus("error", "โหลดข้อมูลไม่สำเร็จ");
+      console.error("Server error:", json.message);
+      setSyncStatus("error", "โหลดไม่สำเร็จ: " + (json.message || "ไม่ทราบสาเหตุ"));
     }
   } catch (err) {
     console.error("Load error:", err);
