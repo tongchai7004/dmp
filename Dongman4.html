@@ -553,9 +553,8 @@ let settings = JSON.parse(localStorage.getItem("dm_v15_settings")) || {
   acadYear: "2569",
   semester: "ภาคเรียนที่ 2",
   logo: DEFAULT_LOGO_SVG,
- appsScriptUrl: "https://script.google.com/macros/s/AKfycbw3Mx0P-i-cyX7M6EO9miNLiO0u9Llm7zgN9D7CJJBpWF44CwsdoZnNYHJUmRV5aepk/exec",
+appsScriptUrl: "https://script.google.com/macros/s/AKfycbwuKecKZKNHlfY6HT2-0e6FPztsFcw66CQzR_vV5Ocn9ac7fCBE-1YofrnLDL35k8Ok/exec",
   signatures: [
-
     { key: "coordinator", label: "ผู้จัดสอนแทน", name: "นายธงชัย เวียงคำ", position: "ผู้จัดสอนแทน" },
     { key: "academic", label: "หัวหน้ากลุ่มงานบริหารงานวิชาการ", name: "นางสาววิชาการ โรงเรียน", position: "หัวหน้ากลุ่มงานบริหารงานวิชาการ" },
     { key: "deputy", label: "รองผู้อำนวยการโรงเรียน", name: "นายรองบริหาร พัฒนาศึกษา", position: "รองผู้อำนวยการโรงเรียนดงมันพิทยาคม" },
@@ -694,8 +693,7 @@ async function loadAllDataFromServer() {
       refreshCurrentView(currentPageId);
       setSyncStatus("saved", "อัปเดตข้อมูลล่าสุดแล้ว");
     } else {
-      console.error("Server error:", json.message);
-      setSyncStatus("error", "โหลดไม่สำเร็จ: " + (json.message || "ไม่ทราบสาเหตุ"));
+      setSyncStatus("error", "โหลดข้อมูลไม่สำเร็จ");
     }
   } catch (err) {
     console.error("Load error:", err);
