@@ -1702,9 +1702,9 @@ function buildPdfSignaturesHTML() {
     <div class="grid grid-cols-2 gap-y-12 gap-x-8 mt-12 text-center text-xs">
       ${settings.signatures.map(s => `
         <div class="flex flex-col items-center space-y-1">
-          <!-- กล่องแสดงรูปลายเซ็น: ปรับความสูงและดึงลงมาคร่อมเส้นประ -->
-          <div class="h-20 w-full flex items-end justify-center mb-[-22px] z-10 pointer-events-none">
-            ${s.image ? `<img src="${s.image}" alt="signature" class="max-h-20 max-w-[220px] object-contain">` : ''}
+          <!-- กล่องแสดงรูปลายเซ็น: ปรับความสูงและดึงลงมาคร่อมเส้นประ (ปรับ mb-[-32px] และใช้ translate-y-2.5 เพื่อเลื่อนลายเซ็นลง) -->
+          <div class="h-20 w-full flex items-end justify-center mb-[-32px] z-10 pointer-events-none">
+            ${s.image ? `<img src="${s.image}" alt="signature" class="max-h-20 max-w-[220px] object-contain translate-y-2.5">` : ''}
           </div>
           <p class="relative z-0">ลงชื่อ...........................................................</p>
           <p>(${s.name})</p>
@@ -1714,6 +1714,7 @@ function buildPdfSignaturesHTML() {
     </div>
   `;
 }
+
 
 function openDailySubOrderPdf(leaveId) {
   lastPdfAction = () => openDailySubOrderPdf(leaveId);
